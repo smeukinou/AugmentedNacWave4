@@ -12,7 +12,7 @@
 - **Performance:** the default mode is the new fast high-quality mode. It uses **much less graphics power** than the previous enhanced mode, so the camera stays fluid. Turning sharpening off also avoids unnecessary work on VisioPark 2.
 - **No side effects:** the factory menus, climate sidebars, parking sensors, and other driving functions stay untouched. You can use Better Camera alongside the CarPlay improvements without conflict.
 
-![Better Camera examples](examples/vp2_split_preview.png)
+![Better Camera split comparison in a real NAC Wave 4](../screenshots/better_camera.jpg)
 
 ### Latest changes
 
@@ -38,7 +38,12 @@
 
 ### Screenshot
 
-- Dedicated screenshot: none in the shared folder yet — see the [screenshots gallery](../screenshots/) and the visual comparison boards in [`examples/`](examples/):
+Real capture in a NAC Wave 4, with the live split comparison (the yellow vertical line separates the original feed on the left from the enhanced rendering on the right):
+
+![Better Camera split view in a real NAC Wave 4](../screenshots/better_camera.jpg)
+
+- [screenshots/better_camera.jpg](../screenshots/better_camera.jpg)
+- See the [screenshots gallery](../screenshots/) and the visual comparison boards in [`examples/`](examples/):
   - [vp1_comparison_grid.png](examples/vp1_comparison_grid.png)
   - [vp2_comparison_grid.png](examples/vp2_comparison_grid.png)
   - [vp2_grading_comparison.png](examples/vp2_grading_comparison.png)
@@ -162,7 +167,7 @@ The camera service restarts immediately with the original rendering; no reboot i
 - **Performance :** le mode par défaut est le nouveau mode rapide de haute qualité. Il consomme **bien moins de ressources graphiques** que le mode amélioré précédent, ce qui garde la caméra fluide. Désactiver la netteté évite aussi un travail inutile sur VisioPark 2.
 - **Absence d'effets de bord :** les menus d'origine, les bandeaux de climatisation, les radars de stationnement et les autres fonctions de conduite restent intacts. Better Camera peut être utilisé avec les améliorations CarPlay sans conflit.
 
-![Exemples Better Camera](examples/vp2_split_preview.png)
+![Comparaison Better Camera dans un vrai NAC Wave 4](../screenshots/better_camera.jpg)
 
 ### Derniers changements
 
@@ -188,7 +193,12 @@ The camera service restarts immediately with the original rendering; no reboot i
 
 ### Capture d'écran
 
-- Capture dédiée : aucune dans le dossier partagé pour l'instant — voir la [galerie de captures](../screenshots/) et les planches comparatives dans [`examples/`](examples/) :
+Capture réelle dans un NAC Wave 4, avec la comparaison en direct en mode split (la ligne verticale jaune sépare le flux d'origine à gauche du rendu amélioré à droite) :
+
+![Comparaison Better Camera dans un vrai NAC Wave 4](../screenshots/better_camera.jpg)
+
+- [screenshots/better_camera.jpg](../screenshots/better_camera.jpg)
+- Voir la [galerie de captures](../screenshots/) et les planches comparatives dans [`examples/`](examples/) :
   - [vp1_comparison_grid.png](examples/vp1_comparison_grid.png)
   - [vp2_comparison_grid.png](examples/vp2_comparison_grid.png)
   - [vp2_grading_comparison.png](examples/vp2_grading_comparison.png)
