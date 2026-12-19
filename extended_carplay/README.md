@@ -16,9 +16,9 @@
 
 ### Latest changes
 
-> **Last updated:** 2026-12-16
+> **Last updated:** 2026-12-19
 >
-> **Latest changes:** the physical *Phone* button now opens the **CarPlay main page/dashboard** (now playing, map and directions, or the current app) when a CarPlay session is active, instead of forcing the phone app. Installation and rollback now handle all affected parts of the system together.
+> **Latest changes:** added support for firmware **`42.03.33.42_NAC-r0`** alongside `44.07.33.32_NAC-r0`. The scripts detect the firmware profile automatically from the system libraries and apply the matching offsets, so the same installation procedure works on both versions.
 
 ### What changes in the car
 
@@ -34,7 +34,7 @@
 
 ### Good to know
 
-- **Target firmware:** verified for **`44.07.33.32_NAC-r0`**. Run the compatibility check before installation.
+- **Target firmware:** verified for **`44.07.33.32_NAC-r0`** and **`42.03.33.42_NAC-r0`**. Run the compatibility check before installation.
 - **10" Wide-HD display:** this module is designed for Peugeot 10" Wide-HD screens where CarPlay normally leaves climate sidebars visible.
 - **Reversibility:** all changes can be undone at any time from the backup created during installation.
 
@@ -43,7 +43,7 @@
 The module is installed from a computer connected to the same network as the NAC. You only need to copy the module folder to the NAC with a file-transfer client, then run the provided scripts in order.
 
 > [!IMPORTANT]
-> Your NAC Wave 4 must already be rooted with SSH/SFTP access. The first script checks that the firmware is `44.07.33.32_NAC-r0` before changing anything.
+> Your NAC Wave 4 must already be rooted with SSH/SFTP access. The first script checks that the firmware is one of the supported versions (`44.07.33.32_NAC-r0` or `42.03.33.42_NAC-r0`) before changing anything.
 
 #### 1. Copy the `extended_carplay` folder to the NAC (SCP/SFTP)
 
@@ -134,9 +134,9 @@ reboot
 
 ### Derniers changements
 
-> **Dernière mise à jour :** 16/12/2026
+> **Dernière mise à jour :** 19/12/2026
 >
-> **Derniers changements :** le bouton physique *Téléphone* ouvre désormais la **page principale / le tableau de bord CarPlay** (lecture en cours, carte et directions, ou l'application en cours) lorsqu'une session CarPlay est active, au lieu de forcer l'application téléphone. L'installation et le rollback prennent maintenant en charge ensemble toutes les parties concernées du système.
+> **Derniers changements :** ajout du support du firmware **`42.03.33.42_NAC-r0`** en plus du `44.07.33.32_NAC-r0`. Les scripts détectent automatiquement le profil firmware à partir des bibliothèques système et appliquent les offsets correspondants, si bien que la même procédure d'installation fonctionne sur les deux versions.
 
 ### Ce qui change dans la voiture
 
@@ -152,7 +152,7 @@ reboot
 
 ### Bon à savoir
 
-- **Firmware cible :** vérifié pour **`44.07.33.32_NAC-r0`**. Lancez la vérification de compatibilité avant l'installation.
+- **Firmware cible :** vérifié pour **`44.07.33.32_NAC-r0`** et **`42.03.33.42_NAC-r0`**. Lancez la vérification de compatibilité avant l'installation.
 - **Écran 10" Wide-HD :** ce module est prévu pour les écrans Peugeot 10" Wide-HD sur lesquels CarPlay laisse normalement visibles les bandeaux de climatisation.
 - **Réversibilité :** toutes les modifications peuvent être annulées à tout moment depuis la sauvegarde créée à l'installation.
 
@@ -161,7 +161,7 @@ reboot
 Le module s'installe depuis un ordinateur connecté au même réseau que le NAC. Il suffit de copier le dossier du module sur le NAC avec un client de transfert de fichiers, puis d'exécuter les scripts fournis dans l'ordre.
 
 > [!IMPORTANT]
-> Votre NAC Wave 4 doit déjà être rooté avec un accès SSH/SFTP. Le premier script vérifie que le firmware est bien `44.07.33.32_NAC-r0` avant toute modification.
+> Votre NAC Wave 4 doit déjà être rooté avec un accès SSH/SFTP. Le premier script vérifie que le firmware fait partie des versions prises en charge (`44.07.33.32_NAC-r0` ou `42.03.33.42_NAC-r0`) avant toute modification.
 
 #### 1. Copier le dossier `extended_carplay` sur le NAC (SCP/SFTP)
 
