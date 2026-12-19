@@ -16,6 +16,9 @@
 
 ### Latest changes
 
+- **2026-12-19:**
+  - VisioPark 1 now really applies `shader=sharp`, `easu` and `bicubic` (previously all three used the same shader).
+  - Luma-only sharpening/RCAS, optional edge-preserving `denoise=0..100`, optional limited-range expansion `range=off|limited`, and a more accurate split view (including the VP1 geometry pass).
 - **2026-12-16:**
   - New **fast high-quality camera mode** becomes the default, with **2× to 3× less graphics work** than the previous enhanced mode, for better fluidity.
   - VisioPark 2 image processing is optimised when sharpening is off.
@@ -27,6 +30,7 @@
 - **Picture mode:** fast high-quality, sharp, detail-focused, or original factory rendering.
 - **Sharpness:** adaptive sharpening, or off if you prefer a softer image.
 - **Contrast, vibrance, and black level:** fine-tune the image to your taste.
+- **Denoising and range expansion:** optional edge-preserving denoise and limited-range correction.
 - **Deinterlacing:** several levels to clean up moving lines and comb artifacts.
 - **Side-by-side comparison:** display the original and enhanced images together to see the difference live.
 - **VisioPark 1:** higher-resolution view and 360° view kept active at standstill.
@@ -115,6 +119,8 @@ rcas=70
 contrast=50
 vibrance=55
 black=12
+denoise=0
+range=off
 split=0
 deinterlace=stock
 keep_360=1
@@ -160,6 +166,9 @@ The camera service restarts immediately with the original rendering; no reboot i
 
 ### Derniers changements
 
+- **19/12/2026 :**
+  - VisioPark 1 applique désormais réellement `shader=sharp`, `easu` et `bicubic` (les trois utilisaient auparavant le même shader).
+  - Netteté/RCAS sur la luminance seule, débruitage adaptatif optionnel `denoise=0..100`, extension de plage limitée optionnelle `range=off|limited`, et vue split plus fidèle (y compris la passe de géométrie VP1).
 - **16/12/2026 :**
   - Le nouveau **mode caméra rapide de haute qualité** devient le mode par défaut, avec **2× à 3× moins de travail graphique** que le mode amélioré précédent, pour une meilleure fluidité.
   - Le traitement d'image VisioPark 2 est optimisé lorsque la netteté est désactivée.
@@ -171,6 +180,7 @@ The camera service restarts immediately with the original rendering; no reboot i
 - **Mode d'image :** rapide haute qualité, net, orienté détails, ou rendu d'origine.
 - **Netteté :** netteté adaptative, ou désactivée si vous préférez une image plus douce.
 - **Contraste, vibrance et niveau de noir :** réglage fin de l'image selon vos préférences.
+- **Débruitage et extension de plage :** débruitage adaptatif optionnel et correction de plage limitée.
 - **Désentrelacement :** plusieurs niveaux pour nettoyer les lignes en mouvement et les artefacts de peigne.
 - **Comparaison côte à côte :** affiche l'image d'origine et l'image améliorée ensemble pour voir la différence en direct.
 - **VisioPark 1 :** vue en meilleure résolution et vue 360° maintenue active à l'arrêt.
@@ -259,6 +269,8 @@ rcas=70
 contrast=50
 vibrance=55
 black=12
+denoise=0
+range=off
 split=0
 deinterlace=stock
 keep_360=1

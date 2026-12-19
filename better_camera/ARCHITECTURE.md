@@ -12,7 +12,7 @@ Sur VisioPark 1, la caméra arrière analogique arrive directement sur le NAC. *
 flowchart TD
     A["Caméra arrière analogique\n640×480 (NTSC) / 704×576 (PAL)"] --> B["libVP1.so (CCaptureVFLBase)\nDésentrelacement IPU (/dev/mxc_ipu)\n→ glTexDirectVIVMap"]
     B --> C["libvpcore_g1N / g2N / g2P.so\nPasse 1 (s4_lut) : redressement fisheye\nStock : FBO 512×390 (main) + 208×390 (360°)\nBetter Camera : FBO 819×624 + 333×624"]
-    C --> D["libvpcore_*.so\nPasse 2 (fade_factor) → Fenêtre Wayland 1280×720\nBetter Camera : Luma CAS / RCAS en 1:1"]
+    C --> D["libvpcore_*.so\nPasse 2 (fade_factor) → Fenêtre Wayland 1280×720\nBetter Camera : Luma CAS / RCAS + grading en 1:1"]
     E["libvpsm_g1N / g2N.so\nMachine à états + timeout 360°\nBetter Camera : eng_VPSM_Step (keep_360=1)"] --> C
     D --> F["DRIVE_0158SkinLogic.qml (stock)\nMasques 819×624 + 333×624\nÉcran WHD 1920×720 (bandeaux clim Z5 intacts)"]
 ```
@@ -36,7 +36,7 @@ Sur VisioPark 2, un **calculateur externe dédié (ECU VisioPark 2)** reçoit le
 ```mermaid
 flowchart TD
     A["Calculateur externe VisioPark 2\n• Redressement fisheye\n• Reconstitution 360° + timeout immobilité\n• Sortie vidéo analogique composée"] --> B["libVP2.so (CVP2Capture / CCaptureVFLBase)\nCapture /dev/video0 + IPU /dev/mxc_ipu\n→ glTexDirectVIVMap (ex. 720×480 / 704×576)"]
-    B --> C["libVP2.so (CVP2Renderer / CRenderBase)\n+ libxsg.so (glProgramBinaryOES / glShaderBinary)\nBetter Camera : Shader GLSL Bicubic / Sharp / EASU + Luma CAS"]
+    B --> C["libVP2.so (CVP2Renderer / CRenderBase)\n+ libxsg.so (glProgramBinaryOES / glShaderBinary)\nBetter Camera : GLSL Bicubic / Sharp / EASU + Luma CAS, denoise, range, grading"]
     C --> D["Fenêtre Wayland parkaid 1280×720\nZones QML 819×624 + 333×624\nÉcran WHD 1920×720 (bandeaux clim Z5 intacts)"]
 ```
 
@@ -46,7 +46,7 @@ flowchart TD
 |---|---|---|
 | **Entrée flux ECU VP2 (`/dev/video0`)** | **`720×480`** (NTSC, format `0x8fc3` = `GL_VIV_UYVY` confirmé en live via `glTexDirectVIVMap`) ou `720×576` (PAL) | Identique (désentrelacement matériel `/dev/mxc_ipu` pilotable via `deinterlace=` dans `CCaptureVFLBase::initIPU`, défaut firmware = `2` / `LOW_MOTION`) |
 | **Redressement / FBO 360° / Timeout 360°** | Calculé dans le **boîtier externe VisioPark 2** | **Non modifiable depuis le NAC** (`libVP2.so` ne fait pas le calcul 360° et n'utilise pas `libvpsm`) |
-| **Shader d'affichage (`libVP2.so` / `libxsg.so`)** | Shader binaire précompilé (`glProgramBinaryOES` / `glShaderBinary`), copie bilinéaire simple | Remplacé à la volée par GLSL ES 2.0 compilé sur GPU Vivante (`libGLSLC.so`) : **`shader=bicubic`** (défaut) / `sharp` / `easu` + `rcas` (Luma CAS) |
+| **Shader d'affichage (`libVP2.so` / `libxsg.so`)** | Shader binaire précompilé (`glProgramBinaryOES` / `glShaderBinary`), copie bilinéaire simple | Remplacé à la volée par GLSL ES 2.0 compilé sur GPU Vivante (`libGLSLC.so`) : **`shader=bicubic`** (défaut) / `sharp` / `easu` / `stock` + `rcas` (Luma CAS), `denoise`, `range` et grading ; `u_textureSize` est fourni par `CRenderBase::drawQuad` |
 | **Fenêtre Wayland `parkaid`** | `1280×720` (centrée `x=320..1600`) | Identique (`1280×720`) |
 
 ---
@@ -62,4 +62,4 @@ flowchart TD
 | `/usr/lib/ovip/Vehicle/libvpcore_g1N.so` | `ccfddb853b7bcd0d83e975f22e14084bd164b8ec7b9bc8fc97be74d29af739eb` |
 | `/usr/lib/ovip/Vehicle/libvpcore_g2N.so` | `855491ba375e18817ab2c4c111338ddb771a69b6020c73da4f275009dfd883cd` |
 | `/usr/lib/ovip/Vehicle/libvpcore_g2P.so` | `f3946b3e239be504a3e44a42fe945567e950a4b0d3e9014a535d8c098fdf07cf` |
-| `libbetter_camera.so` (compilé GLIBC 2.4, VP1+VP2) | `cd5d4d7e2dcb2495925f861e7b2297aa4fc5a8c9dfdd2376ca7af5cdcbff972c` |
+| `libbetter_camera.so` (compilé GLIBC 2.4, VP1+VP2) | `557505c57d02b1899659a16313e249e0bec708c7a127719b7e376de21132d0e0` |

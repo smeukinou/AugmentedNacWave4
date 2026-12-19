@@ -49,6 +49,8 @@ static struct {
     int        contrast;    /* -50..100 */
     int        vibrance;    /* -50..100 */
     int        black;       /* 0..30 */
+    int        denoise;     /* 0..100, debruitage spatial adaptatif (luma) */
+    int        range;       /* 0=off, 1=etend la plage limitee 16..235 -> 0..255 */
     int        split;       /* 0..1 */
     int        deinterlace; /* -1=stock, 0=off, 1=medium, 2=low, 3=high */
     int        keep_360;    /* 1 = empeche l'effacement de la vue 360 a l'arret (VP1) */
@@ -61,6 +63,8 @@ static struct {
     .contrast    = 50,
     .vibrance    = 55,
     .black       = 12,
+    .denoise     = 0,
+    .range       = 0,
     .split       = 0,
     .deinterlace = -1,
     .keep_360    = 1,
@@ -113,6 +117,14 @@ static float parse_float(const char *s) {
     return v;
 }
 
+static char *trim(char *s) {
+    while (*s == ' ' || *s == '\t') s++;
+    char *e = s + strlen(s);
+    while (e > s && (e[-1] == ' ' || e[-1] == '\t')) e--;
+    *e = '\0';
+    return s;
+}
+
 static void load_config(void) {
     FILE *f = fopen("/etc/better_camera.conf", "r");
     if (!f) return;
@@ -122,7 +134,10 @@ static void load_config(void) {
         if (nl) *nl = '\0';
         char *cr = strchr(line, '\r');
         if (cr) *cr = '\0';
-        if (line[0] == '#' || line[0] == '\0') continue;
+        char *line_start = trim(line);
+        if (line_start[0] == '#' || line_start[0] == '\0') continue;
+        /* Copie dans line pour conserver les strncmp/strcmp sur une chaine trimee */
+        if (line_start != line) memmove(line, line_start, strlen(line_start) + 1);
 
         if (strncmp(line, "hires=", 6) == 0) {
             g_cfg.hires = parse_int(line + 6) ? 1 : 0;
@@ -155,6 +170,15 @@ static void load_config(void) {
             if (v < 0) v = 0;
             if (v > 30) v = 30;
             g_cfg.black = v;
+        } else if (strncmp(line, "denoise=", 8) == 0) {
+            int v = parse_int(line + 8);
+            if (v < 0) v = 0;
+            if (v > 100) v = 100;
+            g_cfg.denoise = v;
+        } else if (strncmp(line, "range=", 6) == 0) {
+            const char *v = line + 6;
+            if (strcmp(v, "limited") == 0 || strcmp(v, "1") == 0) g_cfg.range = 1;
+            else g_cfg.range = 0;
         } else if (strncmp(line, "split=", 6) == 0) {
             g_cfg.split = parse_int(line + 6) ? 1 : 0;
         } else if (strncmp(line, "deinterlace=", 12) == 0) {
@@ -199,6 +223,17 @@ typedef GLint (*pfn_glGetUniformLocation)(GLuint, const GLchar *);
 typedef void (*pfn_glUniform2f)(GLint, GLfloat, GLfloat);
 typedef void (*pfn_glUniform4f)(GLint, GLfloat, GLfloat, GLfloat, GLfloat);
 typedef void (*pfn_glUniform1f)(GLint, GLfloat);
+typedef void (*pfn_glGetUniformiv)(GLuint, GLint, GLint *);
+typedef void (*pfn_glDrawArrays)(GLenum, GLint, GLsizei);
+typedef void (*pfn_glDrawElements)(GLenum, GLsizei, GLenum, const void *);
+typedef void (*pfn_glGetShaderiv)(GLuint, GLenum, GLint *);
+typedef void (*pfn_glGetShaderInfoLog)(GLuint, GLsizei, GLsizei *, GLchar *);
+typedef void (*pfn_glGetProgramiv)(GLuint, GLenum, GLint *);
+typedef void (*pfn_glGetProgramInfoLog)(GLuint, GLsizei, GLsizei *, GLchar *);
+
+#define GL_COMPILE_STATUS 0x8B81
+#define GL_LINK_STATUS    0x8B82
+#define GL_INFO_LOG_LENGTH 0x8B84
 
 static pfn_glActiveTexture       real_glActiveTexture = NULL;
 static pfn_glBindTexture         real_glBindTexture = NULL;
@@ -224,6 +259,13 @@ static pfn_glGetUniformLocation  real_glGetUniformLocation = NULL;
 static pfn_glUniform2f           real_glUniform2f = NULL;
 static pfn_glUniform4f           real_glUniform4f = NULL;
 static pfn_glUniform1f           real_glUniform1f = NULL;
+static pfn_glGetUniformiv        real_glGetUniformiv = NULL;
+static pfn_glDrawArrays          real_glDrawArrays = NULL;
+static pfn_glDrawElements        real_glDrawElements = NULL;
+static pfn_glGetShaderiv         real_glGetShaderiv = NULL;
+static pfn_glGetShaderInfoLog    real_glGetShaderInfoLog = NULL;
+static pfn_glGetProgramiv        real_glGetProgramiv = NULL;
+static pfn_glGetProgramInfoLog   real_glGetProgramInfoLog = NULL;
 
 static void *g_libgles = NULL;
 
@@ -264,14 +306,21 @@ static void init_gl_syms(void) {
     real_glUniform2f           = (pfn_glUniform2f)resolve_gl("glUniform2f");
     real_glUniform4f           = (pfn_glUniform4f)resolve_gl("glUniform4f");
     real_glUniform1f           = (pfn_glUniform1f)resolve_gl("glUniform1f");
+    real_glGetUniformiv        = (pfn_glGetUniformiv)resolve_gl("glGetUniformiv");
+    real_glDrawArrays          = (pfn_glDrawArrays)resolve_gl("glDrawArrays");
+    real_glDrawElements        = (pfn_glDrawElements)resolve_gl("glDrawElements");
+    real_glGetShaderiv         = (pfn_glGetShaderiv)resolve_gl("glGetShaderiv");
+    real_glGetShaderInfoLog    = (pfn_glGetShaderInfoLog)resolve_gl("glGetShaderInfoLog");
+    real_glGetProgramiv        = (pfn_glGetProgramiv)resolve_gl("glGetProgramiv");
+    real_glGetProgramInfoLog   = (pfn_glGetProgramInfoLog)resolve_gl("glGetProgramInfoLog");
 }
 
 __attribute__((constructor))
 static void on_load(void) {
     unsetenv("LD_PRELOAD");
     load_config();
-    log_msg("better_camera loaded (VP1+VP2): hires=%d scale=%.2f shader=%d rcas=%d contrast=%d vibrance=%d black=%d split=%d deint=%d keep_360=%d",
-            g_cfg.hires, g_cfg.scale, (int)g_cfg.shader, g_cfg.rcas, g_cfg.contrast, g_cfg.vibrance, g_cfg.black, g_cfg.split, g_cfg.deinterlace, g_cfg.keep_360);
+    log_msg("better_camera loaded (VP1+VP2): hires=%d scale=%.2f shader=%d rcas=%d contrast=%d vibrance=%d black=%d denoise=%d range=%d split=%d deint=%d keep_360=%d",
+            g_cfg.hires, g_cfg.scale, (int)g_cfg.shader, g_cfg.rcas, g_cfg.contrast, g_cfg.vibrance, g_cfg.black, g_cfg.denoise, g_cfg.range, g_cfg.split, g_cfg.deinterlace, g_cfg.keep_360);
 }
 
 static int caller_is_visiopark(void *ret_addr) {
@@ -321,6 +370,9 @@ typedef struct {
     GLint   loc_rcas;
     GLint   loc_mode;
     GLint   loc_grade;
+    GLint   loc_extra;
+    GLint   loc_split;
+    GLint   loc_sampler;
 } PrgInfo;
 
 static TexInfo g_tex[MAX_TEX];
@@ -392,6 +444,9 @@ static PrgInfo *find_prg(GLuint id, int create) {
         g_prg[empty].loc_rcas = -1;
         g_prg[empty].loc_mode = -1;
         g_prg[empty].loc_grade = -1;
+        g_prg[empty].loc_extra = -1;
+        g_prg[empty].loc_split = -1;
+        g_prg[empty].loc_sampler = -1;
         return &g_prg[empty];
     }
     return NULL;
@@ -399,12 +454,134 @@ static PrgInfo *find_prg(GLuint id, int create) {
 
 /* ---- Shaders GLSL ES 2.0 ameliores -------------------------------------- */
 
-static const char *GLSL_LUT_SHARP =
+/*
+ * Fonctions GLSL communes de reconstruction / debruitage / nettete.
+ * Le sampler est passe en token pour pouvoir l'utiliser avec s_texture (VP1)
+ * ou u_texture (VP2) sans dupliquer tout le code.
+ */
+#define BC_STR_(x) #x
+#define BC_STR(x) BC_STR_(x)
+
+#define BC_SAMPLING_FUNCS(S) \
+    "float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\n" \
+    "vec3 sample_bicubic(vec2 uv, vec2 d) {\n" \
+    "    vec2 sz = 1.0 / d;\n" \
+    "    vec2 p = uv * sz - 0.5;\n" \
+    "    vec2 i = floor(p);\n" \
+    "    vec2 f = p - i;\n" \
+    "    vec2 f2 = f * f;\n" \
+    "    vec2 f3 = f2 * f;\n" \
+    "    vec2 w0 = f * (-0.5 + f - 0.5 * f2);\n" \
+    "    vec2 w1 = 1.0 - 2.5 * f2 + 1.5 * f3;\n" \
+    "    vec2 w2 = 0.5 * f + 2.0 * f2 - 1.5 * f3;\n" \
+    "    vec2 w3 = -0.5 * f2 + 0.5 * f3;\n" \
+    "    vec2 w12 = w1 + w2;\n" \
+    "    vec2 off12 = w2 / max(w12, vec2(0.0001));\n" \
+    "    vec2 tc0  = (i - 0.5) * d;\n" \
+    "    vec2 tc12 = (i + 0.5 + off12) * d;\n" \
+    "    vec2 tc3  = (i + 2.5) * d;\n" \
+    "    float wt = w12.x * w0.y;\n" \
+    "    float wl = w0.x  * w12.y;\n" \
+    "    float wc = w12.x * w12.y;\n" \
+    "    float wr = w3.x  * w12.y;\n" \
+    "    float wb = w12.x * w3.y;\n" \
+    "    vec3 res = texture2D(" BC_STR(S) ", vec2(tc12.x, tc0.y)).rgb * wt\n" \
+    "             + texture2D(" BC_STR(S) ", vec2(tc0.x,  tc12.y)).rgb * wl\n" \
+    "             + texture2D(" BC_STR(S) ", vec2(tc12.x, tc12.y)).rgb * wc\n" \
+    "             + texture2D(" BC_STR(S) ", vec2(tc3.x,  tc12.y)).rgb * wr\n" \
+    "             + texture2D(" BC_STR(S) ", vec2(tc12.x, tc3.y)).rgb * wb;\n" \
+    "    return clamp(res / max(wt + wl + wc + wr + wb, 0.0001), 0.0, 1.0);\n" \
+    "}\n" \
+    "vec3 sample_easu(vec2 uv, vec2 d) {\n" \
+    "    vec2 sz = 1.0 / d;\n" \
+    "    vec2 p = uv * sz - 0.5;\n" \
+    "    vec2 fp = fract(p);\n" \
+    "    vec2 base = (floor(p) + 0.5) * d;\n" \
+    "    vec3 b = texture2D(" BC_STR(S) ", base + vec2( 0.0, -d.y)).rgb;\n" \
+    "    vec3 c = texture2D(" BC_STR(S) ", base + vec2( d.x, -d.y)).rgb;\n" \
+    "    vec3 e = texture2D(" BC_STR(S) ", base + vec2(-d.x,  0.0)).rgb;\n" \
+    "    vec3 f = texture2D(" BC_STR(S) ", base).rgb;\n" \
+    "    vec3 g = texture2D(" BC_STR(S) ", base + vec2( d.x,  0.0)).rgb;\n" \
+    "    vec3 h = texture2D(" BC_STR(S) ", base + vec2(2.0*d.x, 0.0)).rgb;\n" \
+    "    vec3 i = texture2D(" BC_STR(S) ", base + vec2(-d.x,  d.y)).rgb;\n" \
+    "    vec3 j = texture2D(" BC_STR(S) ", base + vec2( 0.0,  d.y)).rgb;\n" \
+    "    vec3 k = texture2D(" BC_STR(S) ", base + vec2( d.x,  d.y)).rgb;\n" \
+    "    vec3 l = texture2D(" BC_STR(S) ", base + vec2(2.0*d.x, d.y)).rgb;\n" \
+    "    vec3 n = texture2D(" BC_STR(S) ", base + vec2( 0.0, 2.0*d.y)).rgb;\n" \
+    "    vec3 o = texture2D(" BC_STR(S) ", base + vec2( d.x, 2.0*d.y)).rgb;\n" \
+    "    float gx = abs(luma(g) - luma(e)) + abs(luma(h) - luma(f)) + abs(luma(k) - luma(i)) + abs(luma(l) - luma(j));\n" \
+    "    float gy = abs(luma(j) - luma(b)) + abs(luma(k) - luma(c)) + abs(luma(n) - luma(f)) + abs(luma(o) - luma(g));\n" \
+    "    vec3 bil = mix(mix(f, g, fp.x), mix(j, k, fp.x), fp.y);\n" \
+    "    vec3 horz = (e + f + g + h) * 0.25;\n" \
+    "    vec3 vert = (b + f + j + n) * 0.25;\n" \
+    "    vec3 dir_ref = (gx > gy) ? vert : horz;\n" \
+    "    vec3 mn4 = min(min(f, g), min(j, k));\n" \
+    "    vec3 mx4 = max(max(f, g), max(j, k));\n" \
+    "    float edge = clamp(abs(gx - gy) * 1.5, 0.0, 0.65);\n" \
+    "    return clamp(bil + (bil - dir_ref) * edge, mn4, mx4);\n" \
+    "}\n" \
+    "vec3 bc_denoise(vec3 e, vec3 b, vec3 l, vec3 r, vec3 h, float amount) {\n" \
+    "    float le = luma(e);\n" \
+    "    float wb = 1.0 / (1.0 + abs(luma(b) - le) * 40.0);\n" \
+    "    float wl = 1.0 / (1.0 + abs(luma(l) - le) * 40.0);\n" \
+    "    float wr = 1.0 / (1.0 + abs(luma(r) - le) * 40.0);\n" \
+    "    float wh = 1.0 / (1.0 + abs(luma(h) - le) * 40.0);\n" \
+    "    vec3 avg = (b * wb + l * wl + r * wr + h * wh) / max(wb + wl + wr + wh, 0.0001);\n" \
+    "    return mix(e, avg, clamp(amount, 0.0, 1.0));\n" \
+    "}\n" \
+    "vec3 bc_sharpen(vec3 e, vec3 b, vec3 l, vec3 r, vec3 h, float amount) {\n" \
+    "    float le = luma(e);\n" \
+    "    float lb = luma(b), ll = luma(l), lr = luma(r), lh = luma(h);\n" \
+    "    float blur = (lb + ll + lr + lh) * 0.25;\n" \
+    "    float mn = min(le, min(min(lb, lh), min(ll, lr)));\n" \
+    "    float mx = max(le, max(max(lb, lh), max(ll, lr)));\n" \
+    "    float ln = clamp(le + (le - blur) * amount, mn, mx);\n" \
+    "    return clamp(e + vec3(ln - le), 0.0, 1.0);\n" \
+    "}\n" \
+    "vec3 bc_rcas(vec3 e, vec3 b, vec3 l, vec3 r, vec3 h, float amount) {\n" \
+    "    float le = luma(e), lb = luma(b), ll = luma(l), lr = luma(r), lh = luma(h);\n" \
+    "    float mn = min(le, min(min(lb, lh), min(ll, lr)));\n" \
+    "    float mx = max(le, max(max(lb, lh), max(ll, lr)));\n" \
+    "    float amp = clamp(min(mn, 1.0 - mx) / max(mx, 0.001), 0.0, 1.0);\n" \
+    "    float w = -sqrt(amp) * (0.20 * amount);\n" \
+    "    float diff = (lb + ll + lr + lh - 4.0 * le) * w / (1.0 + 4.0 * w);\n" \
+    "    return clamp(e + vec3(diff * 2.0), 0.0, 1.0);\n" \
+    "}\n"
+
+#define BC_GRADE_GLSL \
+    "vec3 bc_grade(vec3 e, vec4 g, vec4 x) {\n" \
+    "    if (x.y > 0.5) {\n" \
+    "        e = clamp((e - vec3(0.062745098)) * 1.164383562, 0.0, 1.0);\n" \
+    "    }\n" \
+    "    if (g.z > 0.0001) {\n" \
+    "        float bp = g.z;\n" \
+    "        e = clamp((e - vec3(bp)) / (1.0 - bp), 0.0, 1.0);\n" \
+    "    }\n" \
+    "    if (abs(g.x) > 0.001) {\n" \
+    "        vec3 sc = e * e * (3.0 - 2.0 * e);\n" \
+    "        e = clamp(mix(e, sc, g.x), 0.0, 1.0);\n" \
+    "    }\n" \
+    "    if (abs(g.y) > 0.001) {\n" \
+    "        float mx = max(e.r, max(e.g, e.b));\n" \
+    "        float mn = min(e.r, min(e.g, e.b));\n" \
+    "        float sat = mx - mn;\n" \
+    "        float lv = luma(e);\n" \
+    "        e = clamp(mix(vec3(lv), e, 1.0 + g.y * (1.0 - sat)), 0.0, 1.0);\n" \
+    "    }\n" \
+    "    return e;\n" \
+    "}\n"
+
+/* VP1 passe 1 : remap fisheye + mode de reconstruction (stock/sharp/easu/bicubic) + debruitage */
+static const char *GLSL_LUT_ENHANCED_NTSC =
     "precision mediump float;\n"
     "varying vec2 v_texCoord;\n"
     "uniform sampler2D s_texture;\n"
     "uniform sampler2D s4_lut;\n"
     "uniform vec2 u_bc_texel;\n"
+    "uniform float u_bc_mode;\n"
+    "uniform vec4 u_bc_extra;\n"
+    "uniform float u_bc_split_x;\n"
+    BC_SAMPLING_FUNCS(s_texture)
     "void main() {\n"
     "    vec4 texLut = texture2D(s4_lut, v_texCoord);\n"
     "    if (texLut.r > 0.996 && texLut.g > 0.996 && texLut.b > 0.996 && texLut.a > 0.996) {\n"
@@ -415,25 +592,38 @@ static const char *GLSL_LUT_SHARP =
     "    texMap.x = (texLut.r * 0.012470657 + texLut.g * 3.192488263);\n"
     "    texMap.y = (texLut.b * 0.016636221 + texLut.a * 4.258872651);\n"
     "    vec2 d = (u_bc_texel.x > 0.0) ? u_bc_texel : vec2(1.0/640.0, 1.0/480.0);\n"
-    "    vec3 c = texture2D(s_texture, texMap).rgb;\n"
-    "    vec3 n = texture2D(s_texture, texMap + vec2(0.0, -d.y)).rgb;\n"
-    "    vec3 s = texture2D(s_texture, texMap + vec2(0.0,  d.y)).rgb;\n"
-    "    vec3 w = texture2D(s_texture, texMap + vec2(-d.x, 0.0)).rgb;\n"
-    "    vec3 e = texture2D(s_texture, texMap + vec2( d.x, 0.0)).rgb;\n"
-    "    vec3 mn = min(c, min(min(n, s), min(w, e)));\n"
-    "    vec3 mx = max(c, max(max(n, s), max(w, e)));\n"
-    "    vec3 blur = (n + s + w + e) * 0.25;\n"
-    "    vec3 res = clamp(c + (c - blur) * 0.45, mn, mx);\n"
-    "    gl_FragColor = vec4(res, 1.0);\n"
+    "    bool split_left = (u_bc_split_x > 0.0 && gl_FragCoord.x < u_bc_split_x);\n"
+    "    vec3 e;\n"
+    "    if (split_left) {\n"
+    "        e = texture2D(s_texture, texMap).rgb;\n"
+    "    } else {\n"
+    "        if (u_bc_mode > 2.5) e = sample_bicubic(texMap, d);\n"
+    "        else if (u_bc_mode > 1.5) e = sample_easu(texMap, d);\n"
+    "        else e = texture2D(s_texture, texMap).rgb;\n"
+    "        bool is_sharp = (u_bc_mode > 0.5 && u_bc_mode < 1.5);\n"
+    "        if (u_bc_extra.x > 0.001 || is_sharp) {\n"
+    "            vec3 b = texture2D(s_texture, texMap + vec2(0.0, -d.y)).rgb;\n"
+    "            vec3 l = texture2D(s_texture, texMap + vec2(-d.x, 0.0)).rgb;\n"
+    "            vec3 r = texture2D(s_texture, texMap + vec2( d.x, 0.0)).rgb;\n"
+    "            vec3 h = texture2D(s_texture, texMap + vec2(0.0,  d.y)).rgb;\n"
+    "            if (u_bc_extra.x > 0.001) e = bc_denoise(e, b, l, r, h, u_bc_extra.x);\n"
+    "            if (is_sharp) e = bc_sharpen(e, b, l, r, h, 0.65);\n"
+    "        }\n"
+    "    }\n"
+    "    gl_FragColor = vec4(e, 1.0);\n"
     "}\n";
 
 /* PAL s4_lut coefficients */
-static const char *GLSL_LUT_SHARP_PAL =
+static const char *GLSL_LUT_ENHANCED_PAL =
     "precision mediump float;\n"
     "varying vec2 v_texCoord;\n"
     "uniform sampler2D s_texture;\n"
     "uniform sampler2D s4_lut;\n"
     "uniform vec2 u_bc_texel;\n"
+    "uniform float u_bc_mode;\n"
+    "uniform vec4 u_bc_extra;\n"
+    "uniform float u_bc_split_x;\n"
+    BC_SAMPLING_FUNCS(s_texture)
     "void main() {\n"
     "    vec4 texLut = texture2D(s4_lut, v_texCoord);\n"
     "    if (texLut.r > 0.996 && texLut.g > 0.996 && texLut.b > 0.996 && texLut.a > 0.996) {\n"
@@ -444,16 +634,25 @@ static const char *GLSL_LUT_SHARP_PAL =
     "    texMap.x = (texLut.r * 0.011335349 + texLut.g * 2.901849218);\n"
     "    texMap.y = (texLut.b * 0.013858696 + texLut.a * 3.547826087);\n"
     "    vec2 d = (u_bc_texel.x > 0.0) ? u_bc_texel : vec2(1.0/704.0, 1.0/576.0);\n"
-    "    vec3 c = texture2D(s_texture, texMap).rgb;\n"
-    "    vec3 n = texture2D(s_texture, texMap + vec2(0.0, -d.y)).rgb;\n"
-    "    vec3 s = texture2D(s_texture, texMap + vec2(0.0,  d.y)).rgb;\n"
-    "    vec3 w = texture2D(s_texture, texMap + vec2(-d.x, 0.0)).rgb;\n"
-    "    vec3 e = texture2D(s_texture, texMap + vec2( d.x, 0.0)).rgb;\n"
-    "    vec3 mn = min(c, min(min(n, s), min(w, e)));\n"
-    "    vec3 mx = max(c, max(max(n, s), max(w, e)));\n"
-    "    vec3 blur = (n + s + w + e) * 0.25;\n"
-    "    vec3 res = clamp(c + (c - blur) * 0.45, mn, mx);\n"
-    "    gl_FragColor = vec4(res, 1.0);\n"
+    "    bool split_left = (u_bc_split_x > 0.0 && gl_FragCoord.x < u_bc_split_x);\n"
+    "    vec3 e;\n"
+    "    if (split_left) {\n"
+    "        e = texture2D(s_texture, texMap).rgb;\n"
+    "    } else {\n"
+    "        if (u_bc_mode > 2.5) e = sample_bicubic(texMap, d);\n"
+    "        else if (u_bc_mode > 1.5) e = sample_easu(texMap, d);\n"
+    "        else e = texture2D(s_texture, texMap).rgb;\n"
+    "        bool is_sharp = (u_bc_mode > 0.5 && u_bc_mode < 1.5);\n"
+    "        if (u_bc_extra.x > 0.001 || is_sharp) {\n"
+    "            vec3 b = texture2D(s_texture, texMap + vec2(0.0, -d.y)).rgb;\n"
+    "            vec3 l = texture2D(s_texture, texMap + vec2(-d.x, 0.0)).rgb;\n"
+    "            vec3 r = texture2D(s_texture, texMap + vec2( d.x, 0.0)).rgb;\n"
+    "            vec3 h = texture2D(s_texture, texMap + vec2(0.0,  d.y)).rgb;\n"
+    "            if (u_bc_extra.x > 0.001) e = bc_denoise(e, b, l, r, h, u_bc_extra.x);\n"
+    "            if (is_sharp) e = bc_sharpen(e, b, l, r, h, 0.65);\n"
+    "        }\n"
+    "    }\n"
+    "    gl_FragColor = vec4(e, 1.0);\n"
     "}\n";
 
 static const char *GLSL_FADE_CAS =
@@ -464,7 +663,9 @@ static const char *GLSL_FADE_CAS =
     "uniform vec2 u_bc_texel;\n"
     "uniform float u_bc_rcas;\n"
     "uniform vec4 u_bc_grade;\n"
-    "float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\n"
+    "uniform vec4 u_bc_extra;\n"
+    BC_SAMPLING_FUNCS(s_texture)
+    BC_GRADE_GLSL
     "void main() {\n"
     "    vec4 vColor = texture2D(s_texture, v_texCoord);\n"
     "    if (u_bc_grade.w > 0.5) {\n"
@@ -474,32 +675,12 @@ static const char *GLSL_FADE_CAS =
     "    vec3 e = vColor.rgb;\n"
     "    if (u_bc_rcas > 0.001 && u_bc_texel.x > 0.0) {\n"
     "        vec3 b = texture2D(s_texture, v_texCoord + vec2(0.0, -u_bc_texel.y)).rgb;\n"
-    "        vec3 d = texture2D(s_texture, v_texCoord + vec2(-u_bc_texel.x, 0.0)).rgb;\n"
-    "        vec3 f = texture2D(s_texture, v_texCoord + vec2( u_bc_texel.x, 0.0)).rgb;\n"
+    "        vec3 l = texture2D(s_texture, v_texCoord + vec2(-u_bc_texel.x, 0.0)).rgb;\n"
+    "        vec3 r = texture2D(s_texture, v_texCoord + vec2( u_bc_texel.x, 0.0)).rgb;\n"
     "        vec3 h = texture2D(s_texture, v_texCoord + vec2(0.0,  u_bc_texel.y)).rgb;\n"
-    "        float le = luma(e), lb = luma(b), ld = luma(d), lf = luma(f), lh = luma(h);\n"
-    "        float mn = min(le, min(min(lb, lh), min(ld, lf)));\n"
-    "        float mx = max(le, max(max(lb, lh), max(ld, lf)));\n"
-    "        float amp = clamp(min(mn, 1.0 - mx) / max(mx, 0.001), 0.0, 1.0);\n"
-    "        float w = -sqrt(amp) * (0.20 * u_bc_rcas);\n"
-    "        float diff = (lb + ld + lf + lh - 4.0 * le) * w / (1.0 + 4.0 * w);\n"
-    "        e = clamp(e + vec3(diff * 2.0), 0.0, 1.0);\n"
+    "        e = bc_rcas(e, b, l, r, h, u_bc_rcas);\n"
     "    }\n"
-    "    if (u_bc_grade.z > 0.0001) {\n"
-    "        float bp = u_bc_grade.z;\n"
-    "        e = clamp((e - vec3(bp)) / (1.0 - bp), 0.0, 1.0);\n"
-    "    }\n"
-    "    if (abs(u_bc_grade.x) > 0.001) {\n"
-    "        vec3 sc = e * e * (3.0 - 2.0 * e);\n"
-    "        e = clamp(mix(e, sc, u_bc_grade.x), 0.0, 1.0);\n"
-    "    }\n"
-    "    if (abs(u_bc_grade.y) > 0.001) {\n"
-    "        float mx = max(e.r, max(e.g, e.b));\n"
-    "        float mn = min(e.r, min(e.g, e.b));\n"
-    "        float sat = mx - mn;\n"
-    "        float lv = luma(e);\n"
-    "        e = clamp(mix(vec3(lv), e, 1.0 + u_bc_grade.y * (1.0 - sat)), 0.0, 1.0);\n"
-    "    }\n"
+    "    e = bc_grade(e, u_bc_grade, u_bc_extra);\n"
     "    gl_FragColor = vec4(e, vColor.a * fade_factor);\n"
     "}\n";
 
@@ -514,7 +695,7 @@ static const char *GLSL_VP2_VERT =
     "    gl_Position = u_modelViewProjectionMatrix * a_vertex;\n"
     "}\n";
 
-/* VP2 Fragment : supporte u_bc_mode (0=stock, 1=sharp, 2=easu, 3=bicubic) + u_bc_rcas + u_bc_grade (contrast, vibrance, black, split) */
+/* VP2 Fragment : u_bc_mode (0=stock, 1=sharp, 2=easu, 3=bicubic) + rcas + grade + debruitage */
 static const char *GLSL_VP2_FRAG =
     "precision mediump float;\n"
     "varying vec2 v_texCoord;\n"
@@ -523,63 +704,9 @@ static const char *GLSL_VP2_FRAG =
     "uniform float u_bc_rcas;\n"
     "uniform float u_bc_mode;\n"
     "uniform vec4 u_bc_grade;\n"
-    "float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\n"
-    "vec3 sample_bicubic(vec2 uv, vec2 d) {\n"
-    "    vec2 sz = 1.0 / d;\n"
-    "    vec2 p = uv * sz - 0.5;\n"
-    "    vec2 i = floor(p);\n"
-    "    vec2 f = p - i;\n"
-    "    vec2 f2 = f * f;\n"
-    "    vec2 f3 = f2 * f;\n"
-    "    vec2 w0 = f * (-0.5 + f - 0.5 * f2);\n"
-    "    vec2 w1 = 1.0 - 2.5 * f2 + 1.5 * f3;\n"
-    "    vec2 w2 = 0.5 * f + 2.0 * f2 - 1.5 * f3;\n"
-    "    vec2 w3 = -0.5 * f2 + 0.5 * f3;\n"
-    "    vec2 w12 = w1 + w2;\n"
-    "    vec2 off12 = w2 / max(w12, vec2(0.0001));\n"
-    "    vec2 tc0  = (i - 0.5) * d;\n"
-    "    vec2 tc12 = (i + 0.5 + off12) * d;\n"
-    "    vec2 tc3  = (i + 2.5) * d;\n"
-    "    float wt = w12.x * w0.y;\n"
-    "    float wl = w0.x  * w12.y;\n"
-    "    float wc = w12.x * w12.y;\n"
-    "    float wr = w3.x  * w12.y;\n"
-    "    float wb = w12.x * w3.y;\n"
-    "    vec3 res = texture2D(u_texture, vec2(tc12.x, tc0.y)).rgb * wt\n"
-    "             + texture2D(u_texture, vec2(tc0.x,  tc12.y)).rgb * wl\n"
-    "             + texture2D(u_texture, vec2(tc12.x, tc12.y)).rgb * wc\n"
-    "             + texture2D(u_texture, vec2(tc3.x,  tc12.y)).rgb * wr\n"
-    "             + texture2D(u_texture, vec2(tc12.x, tc3.y)).rgb * wb;\n"
-    "    return clamp(res / max(wt + wl + wc + wr + wb, 0.0001), 0.0, 1.0);\n"
-    "}\n"
-    "vec3 sample_easu(vec2 uv, vec2 d) {\n"
-    "    vec2 sz = 1.0 / d;\n"
-    "    vec2 p = uv * sz - 0.5;\n"
-    "    vec2 fp = fract(p);\n"
-    "    vec2 base = (floor(p) + 0.5) * d;\n"
-    "    vec3 b = texture2D(u_texture, base + vec2( 0.0, -d.y)).rgb;\n"
-    "    vec3 c = texture2D(u_texture, base + vec2( d.x, -d.y)).rgb;\n"
-    "    vec3 e = texture2D(u_texture, base + vec2(-d.x,  0.0)).rgb;\n"
-    "    vec3 f = texture2D(u_texture, base).rgb;\n"
-    "    vec3 g = texture2D(u_texture, base + vec2( d.x,  0.0)).rgb;\n"
-    "    vec3 h = texture2D(u_texture, base + vec2(2.0*d.x, 0.0)).rgb;\n"
-    "    vec3 i = texture2D(u_texture, base + vec2(-d.x,  d.y)).rgb;\n"
-    "    vec3 j = texture2D(u_texture, base + vec2( 0.0,  d.y)).rgb;\n"
-    "    vec3 k = texture2D(u_texture, base + vec2( d.x,  d.y)).rgb;\n"
-    "    vec3 l = texture2D(u_texture, base + vec2(2.0*d.x, d.y)).rgb;\n"
-    "    vec3 n = texture2D(u_texture, base + vec2( 0.0, 2.0*d.y)).rgb;\n"
-    "    vec3 o = texture2D(u_texture, base + vec2( d.x, 2.0*d.y)).rgb;\n"
-    "    float gx = abs(luma(g) - luma(e)) + abs(luma(h) - luma(f)) + abs(luma(k) - luma(i)) + abs(luma(l) - luma(j));\n"
-    "    float gy = abs(luma(j) - luma(b)) + abs(luma(k) - luma(c)) + abs(luma(n) - luma(f)) + abs(luma(o) - luma(g));\n"
-    "    vec3 bil = mix(mix(f, g, fp.x), mix(j, k, fp.x), fp.y);\n"
-    "    vec3 horz = (e + f + g + h) * 0.25;\n"
-    "    vec3 vert = (b + f + j + n) * 0.25;\n"
-    "    vec3 dir_ref = (gx > gy) ? vert : horz;\n"
-    "    vec3 mn4 = min(min(f, g), min(j, k));\n"
-    "    vec3 mx4 = max(max(f, g), max(j, k));\n"
-    "    float edge = clamp(abs(gx - gy) * 1.5, 0.0, 0.65);\n"
-    "    return clamp(bil + (bil - dir_ref) * edge, mn4, mx4);\n"
-    "}\n"
+    "uniform vec4 u_bc_extra;\n"
+    BC_SAMPLING_FUNCS(u_texture)
+    BC_GRADE_GLSL
     "void main() {\n"
     "    vec4 vColor = texture2D(u_texture, v_texCoord);\n"
     "    if (u_bc_grade.w > 0.5) {\n"
@@ -595,42 +722,16 @@ static const char *GLSL_VP2_FRAG =
     "        e = sample_easu(v_texCoord, d);\n"
     "    }\n"
     "    bool is_sharp = (u_bc_mode > 0.5 && u_bc_mode < 1.5);\n"
-    "    if (is_sharp || u_bc_rcas > 0.001) {\n"
+    "    if (u_bc_extra.x > 0.001 || is_sharp || u_bc_rcas > 0.001) {\n"
     "        vec3 b = texture2D(u_texture, v_texCoord + vec2(0.0, -d.y)).rgb;\n"
     "        vec3 l = texture2D(u_texture, v_texCoord + vec2(-d.x, 0.0)).rgb;\n"
     "        vec3 r = texture2D(u_texture, v_texCoord + vec2( d.x, 0.0)).rgb;\n"
     "        vec3 h = texture2D(u_texture, v_texCoord + vec2(0.0,  d.y)).rgb;\n"
-    "        if (is_sharp) {\n"
-    "            vec3 mn = min(e, min(min(b, h), min(l, r)));\n"
-    "            vec3 mx = max(e, max(max(b, h), max(l, r)));\n"
-    "            vec3 blur = (b + h + l + r) * 0.25;\n"
-    "            e = clamp(e + (e - blur) * 0.65, mn, mx);\n"
-    "        }\n"
-    "        if (u_bc_rcas > 0.001) {\n"
-    "            float le = luma(e), lb = luma(b), ll = luma(l), lr = luma(r), lh = luma(h);\n"
-    "            float mn = min(le, min(min(lb, lh), min(ll, lr)));\n"
-    "            float mx = max(le, max(max(lb, lh), max(ll, lr)));\n"
-    "            float amp = clamp(min(mn, 1.0 - mx) / max(mx, 0.001), 0.0, 1.0);\n"
-    "            float w = -sqrt(amp) * (0.20 * u_bc_rcas);\n"
-    "            float diff = (lb + ll + lr + lh - 4.0 * le) * w / (1.0 + 4.0 * w);\n"
-    "            e = clamp(e + vec3(diff * 2.2), 0.0, 1.0);\n"
-    "        }\n"
+    "        if (u_bc_extra.x > 0.001) e = bc_denoise(e, b, l, r, h, u_bc_extra.x);\n"
+    "        if (is_sharp) e = bc_sharpen(e, b, l, r, h, 0.65);\n"
+    "        if (u_bc_rcas > 0.001) e = bc_rcas(e, b, l, r, h, u_bc_rcas);\n"
     "    }\n"
-    "    if (u_bc_grade.z > 0.0001) {\n"
-    "        float bp = u_bc_grade.z;\n"
-    "        e = clamp((e - vec3(bp)) / (1.0 - bp), 0.0, 1.0);\n"
-    "    }\n"
-    "    if (abs(u_bc_grade.x) > 0.001) {\n"
-    "        vec3 sc = e * e * (3.0 - 2.0 * e);\n"
-    "        e = clamp(mix(e, sc, u_bc_grade.x), 0.0, 1.0);\n"
-    "    }\n"
-    "    if (abs(u_bc_grade.y) > 0.001) {\n"
-    "        float mx = max(e.r, max(e.g, e.b));\n"
-    "        float mn = min(e.r, min(e.g, e.b));\n"
-    "        float sat = mx - mn;\n"
-    "        float lv = luma(e);\n"
-    "        e = clamp(mix(vec3(lv), e, 1.0 + u_bc_grade.y * (1.0 - sat)), 0.0, 1.0);\n"
-    "    }\n"
+    "    e = bc_grade(e, u_bc_grade, u_bc_extra);\n"
     "    gl_FragColor = vec4(e, vColor.a);\n"
     "}\n";
 
@@ -813,7 +914,8 @@ void glScissor(GLint x, GLint y, GLsizei width, GLsizei height) {
 }
 
 static int needs_grade_shader(void) {
-    return (g_cfg.rcas > 0 || g_cfg.contrast != 0 || g_cfg.vibrance != 0 || g_cfg.black > 0 || g_cfg.split);
+    return (g_cfg.rcas > 0 || g_cfg.contrast != 0 || g_cfg.vibrance != 0 ||
+            g_cfg.black > 0 || g_cfg.denoise > 0 || g_cfg.range || g_cfg.split);
 }
 
 void glShaderSource(GLuint shader, GLsizei count, const GLchar *const *string, const GLint *length) {
@@ -846,20 +948,21 @@ void glShaderSource(GLuint shader, GLsizei count, const GLchar *const *string, c
     const char *replacement = NULL;
     ShdKind kind = SHD_NONE;
 
-    if (g_cfg.shader != SHADER_STOCK && strstr(buf, "s4_lut") && strstr(buf, "texMap")) {
+    if ((g_cfg.shader != SHADER_STOCK || g_cfg.denoise > 0) &&
+        strstr(buf, "s4_lut") && strstr(buf, "texMap")) {
         kind = SHD_LUT;
         if (strstr(buf, "2.901849")) {
-            replacement = GLSL_LUT_SHARP_PAL;
-            log_msg("shader %u: s4_lut PAL -> sharp", shader);
+            replacement = GLSL_LUT_ENHANCED_PAL;
+            log_msg("shader %u: s4_lut PAL -> enhanced (mode=%d denoise=%d)", shader, (int)g_cfg.shader, g_cfg.denoise);
         } else {
-            replacement = GLSL_LUT_SHARP;
-            log_msg("shader %u: s4_lut NTSC -> sharp", shader);
+            replacement = GLSL_LUT_ENHANCED_NTSC;
+            log_msg("shader %u: s4_lut NTSC -> enhanced (mode=%d denoise=%d)", shader, (int)g_cfg.shader, g_cfg.denoise);
         }
     } else if (needs_grade_shader() && strstr(buf, "fade_factor") && strstr(buf, "s_texture")) {
         kind = SHD_FADE;
         replacement = GLSL_FADE_CAS;
-        log_msg("shader %u: fade_factor -> Luma CAS+Grade (rcas=%d c=%d v=%d b=%d)",
-                shader, g_cfg.rcas, g_cfg.contrast, g_cfg.vibrance, g_cfg.black);
+        log_msg("shader %u: fade_factor -> Luma CAS+Grade (rcas=%d c=%d v=%d b=%d range=%d)",
+                shader, g_cfg.rcas, g_cfg.contrast, g_cfg.vibrance, g_cfg.black, g_cfg.range);
     }
 
     if (kind != SHD_NONE) {
@@ -936,8 +1039,12 @@ void glProgramBinaryOES(GLuint program, GLenum binaryFormat, const void *binary,
                 p->loc_rcas = real_glGetUniformLocation(program, "u_bc_rcas");
                 p->loc_mode = real_glGetUniformLocation(program, "u_bc_mode");
                 p->loc_grade = real_glGetUniformLocation(program, "u_bc_grade");
-                log_msg("vp2 program %u replaced (shader=%d rcas=%d c=%d v=%d b=%d split=%d)",
-                        program, (int)g_cfg.shader, g_cfg.rcas, g_cfg.contrast, g_cfg.vibrance, g_cfg.black, g_cfg.split);
+                p->loc_extra = real_glGetUniformLocation(program, "u_bc_extra");
+                p->loc_split = real_glGetUniformLocation(program, "u_bc_split_x");
+                p->loc_sampler = real_glGetUniformLocation(program, "u_texture");
+                log_msg("vp2 program %u replaced (shader=%d rcas=%d c=%d v=%d b=%d denoise=%d range=%d split=%d)",
+                        program, (int)g_cfg.shader, g_cfg.rcas, g_cfg.contrast, g_cfg.vibrance,
+                        g_cfg.black, g_cfg.denoise, g_cfg.range, g_cfg.split);
             }
             lock_release();
             return;
@@ -968,20 +1075,93 @@ void glAttachShader(GLuint program, GLuint shader) {
     real_glAttachShader(program, shader);
 }
 
+void glCompileShader(GLuint shader) {
+    init_gl_syms();
+    real_glCompileShader(shader);
+    if (real_glGetShaderiv) {
+        GLint ok = 0;
+        real_glGetShaderiv(shader, GL_COMPILE_STATUS, &ok);
+        if (!ok) {
+            char info[512];
+            info[0] = '\0';
+            if (real_glGetShaderInfoLog) {
+                GLsizei n = 0;
+                real_glGetShaderInfoLog(shader, (GLsizei)(sizeof(info) - 1), &n, info);
+                info[sizeof(info) - 1] = '\0';
+            }
+            log_msg("glCompileShader FAILED shader=%u: %s", shader, info);
+        }
+    }
+}
+
 void glLinkProgram(GLuint program) {
     init_gl_syms();
     real_glLinkProgram(program);
+    if (real_glGetProgramiv) {
+        GLint ok = 0;
+        real_glGetProgramiv(program, GL_LINK_STATUS, &ok);
+        if (!ok) {
+            char info[512];
+            info[0] = '\0';
+            if (real_glGetProgramInfoLog) {
+                GLsizei n = 0;
+                real_glGetProgramInfoLog(program, (GLsizei)(sizeof(info) - 1), &n, info);
+                info[sizeof(info) - 1] = '\0';
+            }
+            log_msg("glLinkProgram FAILED program=%u: %s", program, info);
+        }
+    }
     lock_acquire();
     PrgInfo *p = find_prg(program, 0);
     if (p && p->kind != SHD_NONE) {
         p->loc_texel = real_glGetUniformLocation(program, "u_bc_texel");
+        p->loc_split = real_glGetUniformLocation(program, "u_bc_split_x");
         p->loc_rcas  = real_glGetUniformLocation(program, "u_bc_rcas");
         p->loc_mode  = real_glGetUniformLocation(program, "u_bc_mode");
         p->loc_grade = real_glGetUniformLocation(program, "u_bc_grade");
-        log_msg("program %u linked (kind=%d loc_texel=%d loc_rcas=%d loc_mode=%d loc_grade=%d)",
-                program, (int)p->kind, p->loc_texel, p->loc_rcas, p->loc_mode, p->loc_grade);
+        p->loc_extra = real_glGetUniformLocation(program, "u_bc_extra");
+        p->loc_sampler = real_glGetUniformLocation(program, "s_texture");
+        if (p->loc_sampler < 0)
+            p->loc_sampler = real_glGetUniformLocation(program, "u_texture");
+        log_msg("program %u linked (kind=%d loc_texel=%d loc_rcas=%d loc_mode=%d loc_grade=%d loc_extra=%d loc_split=%d)",
+                program, (int)p->kind, p->loc_texel, p->loc_rcas, p->loc_mode, p->loc_grade, p->loc_extra, p->loc_split);
     }
     lock_release();
+}
+
+/* Met a jour les uniforms dependant de la texture/FBO courants, au draw. */
+static void apply_dynamic_uniforms_locked(void) {
+    PrgInfo *p = find_prg(g_cur_prog, 0);
+    if (!p || p->kind == SHD_NONE) return;
+
+    if (p->loc_texel >= 0 && real_glUniform2f) {
+        int unit = 0;
+        if (p->loc_sampler >= 0 && real_glGetUniformiv) {
+            GLint u = 0;
+            real_glGetUniformiv(g_cur_prog, p->loc_sampler, &u);
+            if (u >= 0 && u < 16) unit = (int)u;
+        }
+        TexInfo *t = find_tex(g_bound_tex[unit], 0);
+        if (t && t->cur_w > 0 && t->cur_h > 0) {
+            real_glUniform2f(p->loc_texel, 1.0f / (GLfloat)t->cur_w, 1.0f / (GLfloat)t->cur_h);
+        }
+    }
+    if (p->loc_split >= 0 && real_glUniform1f) {
+        GLfloat sx = 0.0f;
+        if (g_cfg.split) {
+            int w = 0;
+            if (g_bound_fbo == 0) {
+                w = 9999; /* cible ecran : le split x=450 s'applique */
+            } else {
+                FboInfo *f = find_fbo(g_bound_fbo, 0);
+                TexInfo *t = f ? find_tex(f->tex_id, 0) : NULL;
+                if (t) w = t->cur_w > 0 ? t->cur_w : t->orig_w;
+            }
+            /* La vue principale fait >= 512 px de large ; le panneau 360 ~200-333 px. */
+            if (w >= 500) sx = 450.0f;
+        }
+        real_glUniform1f(p->loc_split, sx);
+    }
 }
 
 void glUseProgram(GLuint program) {
@@ -1004,14 +1184,32 @@ void glUseProgram(GLuint program) {
                              (GLfloat)g_cfg.black * 0.004f,
                              (GLfloat)g_cfg.split);
         }
-        if (p->loc_texel >= 0 && real_glUniform2f) {
-            TexInfo *t = find_tex(g_bound_tex[0], 0);
-            if (t && t->cur_w > 0 && t->cur_h > 0) {
-                real_glUniform2f(p->loc_texel, 1.0f / (GLfloat)t->cur_w, 1.0f / (GLfloat)t->cur_h);
-            }
+        if (p->loc_extra >= 0 && real_glUniform4f) {
+            real_glUniform4f(p->loc_extra,
+                             (GLfloat)g_cfg.denoise / 100.0f,
+                             (GLfloat)g_cfg.range,
+                             0.0f,
+                             0.0f);
         }
+        apply_dynamic_uniforms_locked();
     }
     lock_release();
+}
+
+void glDrawArrays(GLenum mode, GLint first, GLsizei count) {
+    init_gl_syms();
+    lock_acquire();
+    apply_dynamic_uniforms_locked();
+    lock_release();
+    if (real_glDrawArrays) real_glDrawArrays(mode, first, count);
+}
+
+void glDrawElements(GLenum mode, GLsizei count, GLenum type, const void *indices) {
+    init_gl_syms();
+    lock_acquire();
+    apply_dynamic_uniforms_locked();
+    lock_release();
+    if (real_glDrawElements) real_glDrawElements(mode, count, type, indices);
 }
 
 void glDeleteProgram(GLuint program) {
