@@ -22,7 +22,7 @@ flowchart TD
 | Étape | Stock | Avec `better_camera` |
 |---|---|---|
 | **Entrée capteur (texture OpenGL)** | `640×480` (NTSC) / `704×576` (PAL) | Identique (`640×480` / `704×576`) |
-| **FBO vue principale (`s4_lut`)** | `512×390` (perte verticale `480/576 → 390`) | **`819×624`** (`scale=1.6`, 1:1 avec l'écran) |
+| **FBO vue principale (`s4_lut`)** | `512×390` (perte verticale `480/576 → 390`) ; vue zoomée `512×288` | **`819×624`** (`scale=1.6`, 1:1 avec l'écran) ; la vue zoomée est normalisée sur `512×390` avant scale pour remplir toute la zone |
 | **FBO panneau 360° (`s4_lut`)** | `208×390` | **`333×624`** (`scale=1.6`, 1:1 avec l'écran) |
 | **Fenêtre Wayland `parkaid`** | `1280×720` (centrée `x=320..1600`) | Identique (`1280×720`) |
 | **Zones affichées (QML `DRIVE_0158`)** | `819×624` (gauche) + `333×624` (droite) | Identiques (bandeaux clim Z5 préservés) |
@@ -62,4 +62,4 @@ flowchart TD
 | `/usr/lib/ovip/Vehicle/libvpcore_g1N.so` | `ccfddb853b7bcd0d83e975f22e14084bd164b8ec7b9bc8fc97be74d29af739eb` |
 | `/usr/lib/ovip/Vehicle/libvpcore_g2N.so` | `855491ba375e18817ab2c4c111338ddb771a69b6020c73da4f275009dfd883cd` |
 | `/usr/lib/ovip/Vehicle/libvpcore_g2P.so` | `f3946b3e239be504a3e44a42fe945567e950a4b0d3e9014a535d8c098fdf07cf` |
-| `libbetter_camera.so` (compilé GLIBC 2.4, VP1+VP2) | `557505c57d02b1899659a16313e249e0bec708c7a127719b7e376de21132d0e0` |
+| `libbetter_camera.so` (compilé GLIBC 2.4, VP1+VP2) | `3cd82f5c499184bf75c74a6d26159ac0dc2bda0a8ce540e51543fa703b691e01` |

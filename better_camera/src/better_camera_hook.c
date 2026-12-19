@@ -32,6 +32,11 @@ typedef void           GLvoid;
 #define GL_FRAMEBUFFER        0x8D40
 #define GL_COLOR_ATTACHMENT0  0x8CE0
 
+/* Dimensions de reference des zones VisioPark 1 (avant facteur scale) */
+#define VP1_MAIN_BASE_W       512.0f
+#define VP1_MAIN_BASE_H       390.0f
+#define VP1_MAIN_MIN_W        400
+
 /* ---- Configuration (/etc/better_camera.conf) ---------------------------- */
 
 typedef enum {
@@ -821,13 +826,23 @@ void glTexImage2D(GLenum target, GLint level, GLint internalformat,
             t->scaled = 0;
             /*
              * En stock, libvpcore cree les FBO des vues avec pixels == NULL
-             * a l'echelle 1x (ex: 512x390, 208x390, 200x390, 195x390).
-             * Avec hires=1, on passe directement a l'echelle de la dalle WHD (x1.6 -> 819x624).
+             * a l'echelle 1x (ex: 512x390 standard, 512x288 vue zoomee,
+             * 208x390 / 200x390 / 195x390 panneaux).
+             * Avec hires=1, on passe a l'echelle de la dalle WHD (x1.6).
+             * La vue zoomee 512x288 est etiree verticalement par le firmware
+             * pour remplir la zone principale 819x624 : il faut donc normaliser
+             * les FBO principaux sur la base 512x390 avant scale, sinon
+             * 512x288 -> 819x461 et la vue n'occupe que ~74% de la hauteur.
              */
             if (g_cfg.hires && is_vp && pixels == NULL &&
                 width >= 128 && width <= 640 && height >= 128 && height <= 480) {
-                out_w = (GLsizei)round_pos((float)width * g_cfg.scale);
-                out_h = (GLsizei)round_pos((float)height * g_cfg.scale);
+                if (width >= VP1_MAIN_MIN_W) {
+                    out_w = (GLsizei)round_pos(VP1_MAIN_BASE_W * g_cfg.scale);
+                    out_h = (GLsizei)round_pos(VP1_MAIN_BASE_H * g_cfg.scale);
+                } else {
+                    out_w = (GLsizei)round_pos((float)width * g_cfg.scale);
+                    out_h = (GLsizei)round_pos((float)height * g_cfg.scale);
+                }
                 t->scaled = 1;
                 log_msg("hires: tex %u %dx%d -> %dx%d", t->id, width, height, out_w, out_h);
             }
