@@ -10,6 +10,7 @@ Ce guide explique en détail **chaque paramètre** de `/etc/better_camera.conf`,
 # Better Camera (VisioPark HD 819x624) - NAC Wave4
 # Apres modification, redemarrez : systemctl restart ovip-parking-aid.service
 hires=1
+hires_zoom=0
 scale=1.6
 shader=bicubic
 rcas=70
@@ -39,7 +40,8 @@ trace=1
 | **`range`** | `off` \| `limited` | `off` | **Actif** | **Actif** | Étend la plage vidéo limitée BT.601 (`16..235` → `0..255`) avant la colorimétrie. |
 | **`split`** | `0` ou `1` | `0` | **Actif** | **Actif** | Mode comparaison en direct : barre jaune (`x = 450 px`), gauche = brut sans traitement Better Camera, droite = tous les réglages actifs. |
 | **`deinterlace`** | `stock` \| `off` \| `medium` \| `low` \| `high` | `stock` | **Actif** (`initIPU`) | **Actif** (`initIPU`) | Contrôle le désentrelacement matériel IPU i.MX6 (`/dev/mxc_ipu`). Par défaut le firmware initialise à `low` (`2`). |
-| **`hires`** | `0` ou `1` | `1` | **Actif** (`512×390` → `819×624`, y compris la vue zoomée `512×288`) | *Sans effet* | Agrandit les FBO intermédiaires sur VP1 pour supprimer le double flou bilinéaire ; les FBO de la vue principale sont normalisés sur la zone `819×624`. |
+| **`hires`** | `0` ou `1` | `1` | **Actif** (`512×390` → `819×624`) | *Sans effet* | Agrandit les FBO intermédiaires sur VP1 pour supprimer le double flou bilinéaire. |
+| **`hires_zoom`** | `0` ou `1` | `0` | **Actif** (vue zoomée `512×288` uniquement) | *Sans effet* | `0` : garde le FBO natif de la vue zoomée (comme `hires=0` pour cette vue) pour éviter la surcharge GPU ; `1` : force l'agrandissement `819×624` (remplissage complet, mais plus coûteux). |
 | **`scale`** | `1.0` .. `3.0` | `1.6` | **Actif** (`×1.6` = écran 10" WHD) | *Sans effet* | Facteur d'échelle des FBO `hires` sur VP1. |
 | **`keep_360`** | `0` ou `1` | `1` | **Actif** (`eng_VPSM_Step`) | **Impossible depuis le NAC** | Empêche la disparition par timeout de la vue 360° à l'arrêt. Sur VP2, ce timeout est géré par le **boîtier externe VisioPark 2**. |
 | **`trace`** | `0` ou `1` | `1` | **Actif** | **Actif** | Active le journal `/tmp/better_camera.log` (`0` pour désactiver en usage quotidien). |
@@ -110,6 +112,7 @@ Toutes les planches ci-dessous sont calculées avec les **formules exactes** des
 ### Profil Défaut / Poussé (très net et contrasté — défaut actuel)
 ```ini
 hires=1
+hires_zoom=0
 scale=1.6
 shader=bicubic
 rcas=70
@@ -127,6 +130,7 @@ trace=0
 ### Profil Nuit / Doux (préserve au maximum les ombres)
 ```ini
 hires=1
+hires_zoom=0
 scale=1.6
 shader=bicubic
 rcas=60
@@ -149,6 +153,7 @@ Ajoutez simplement `split=1` et redémarrez `ovip-parking-aid.service`.
 mount -o remount,rw /
 cat > /etc/better_camera.conf <<'EOF'
 hires=1
+hires_zoom=0
 scale=1.6
 shader=bicubic
 rcas=70

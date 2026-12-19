@@ -51,7 +51,7 @@ Screenshot directory: [`screenshots/`](screenshots/)
 
 ### Latest changes
 
-- **`better_camera`** (2026-12-19): VisioPark 1 now really applies `sharp`, `easu` and `bicubic`; luma-only sharpening/RCAS, optional edge-preserving denoise (`denoise=0..100`), limited-range expansion (`range=off|limited`), a more accurate split view, and fixed `hires=1` sizing of the zoomed rear view.
+- **`better_camera`** (2026-12-19): VisioPark 1 now really applies `sharp`, `easu` and `bicubic`; luma-only sharpening/RCAS, optional edge-preserving denoise (`denoise=0..100`), limited-range expansion (`range=off|limited`), a more accurate split view, fixed `hires=1` sizing of the zoomed rear view, and new `hires_zoom=0|1` option.
 - **`new_radio_icons`** (2026-12-18): **DAB+ corrections** — adds MTI (`F83A`) and Radio Mega (`F8A8`) for Valence/Montélimar, updates Virgin Radio and Tsugi Radio logos, and fixes several incorrect station logo mappings.
 - **`better_camera`** (2026-12-16): new default **fast high-quality camera mode** — gives smoother curves and guide lines while using much less graphics power than the previous enhanced mode, so the camera stays fluid. Sharpening can also be turned off without wasting graphics work on VisioPark 2. The deinterlacing option is now fully documented and adjustable.
 - **`extended_carplay`** (2026-12-16): the physical *Phone* button now opens the **CarPlay main page/dashboard** when CarPlay is active, instead of forcing the phone app.
@@ -141,7 +141,7 @@ Dossier des captures : [`screenshots/`](screenshots/)
 
 ### Derniers changements
 
-- **`better_camera`** (19/12/2026) : VisioPark 1 applique désormais réellement `sharp`, `easu` et `bicubic` ; netteté/RCAS sur la luminance seule, débruitage adaptatif optionnel (`denoise=0..100`), extension de plage limitée (`range=off|limited`), vue split plus fidèle et correction du dimensionnement `hires=1` de la vue arrière zoomée.
+- **`better_camera`** (19/12/2026) : VisioPark 1 applique désormais réellement `sharp`, `easu` et `bicubic` ; netteté/RCAS sur la luminance seule, débruitage adaptatif optionnel (`denoise=0..100`), extension de plage limitée (`range=off|limited`), vue split plus fidèle, correction du dimensionnement `hires=1` de la vue arrière zoomée et nouvelle option `hires_zoom=0|1`.
 - **`new_radio_icons`** (18/12/2026) : **corrections DAB+** — ajout de MTI (`F83A`) et Radio Mega (`F8A8`) pour Valence/Montélimar, mise à jour des logos Virgin Radio et Tsugi Radio, et correction de plusieurs associations de logos erronées.
 - **`better_camera`** (16/12/2026) : nouveau **mode caméra rapide de haute qualité** par défaut — il offre des courbes et lignes de guidage plus lisses tout en consommant bien moins de ressources graphiques que le mode amélioré précédent, ce qui garde la caméra fluide. La netteté peut aussi être désactivée sans travail graphique inutile sur VisioPark 2. L'option de désentrelacement est désormais entièrement documentée et réglable.
 - **`extended_carplay`** (16/12/2026) : le bouton physique *Téléphone* ouvre maintenant la **page principale / le tableau de bord CarPlay** lorsqu'une session CarPlay est active, au lieu de forcer l'application téléphone.

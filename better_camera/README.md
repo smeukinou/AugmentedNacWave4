@@ -19,7 +19,7 @@
 - **2026-12-19:**
   - VisioPark 1 now really applies `shader=sharp`, `easu` and `bicubic` (previously all three used the same shader).
   - Luma-only sharpening/RCAS, optional edge-preserving `denoise=0..100`, optional limited-range expansion `range=off|limited`, and a more accurate split view (including the VP1 geometry pass).
-  - Fixed `hires=1` sizing of the VisioPark 1 zoomed rear view (`512×288` stock FBO now targets the full `819×624` zone instead of `819×461`).
+  - Fixed `hires=1` sizing of the VisioPark 1 zoomed rear view (`512×288` now targets `819×624` instead of `819×461`), with a new `hires_zoom=0|1` option: `0` (default) keeps the zoomed view at its native FBO size for smoothness, `1` enables the full `819×624` upscale.
 - **2026-12-16:**
   - New **fast high-quality camera mode** becomes the default, with **2× to 3× less graphics work** than the previous enhanced mode, for better fluidity.
   - VisioPark 2 image processing is optimised when sharpening is off.
@@ -119,6 +119,7 @@ Settings are stored in `/etc/better_camera.conf`. To change them, edit the value
 mount -o remount,rw /
 cat > /etc/better_camera.conf <<'EOF'
 hires=1
+hires_zoom=0
 scale=1.6
 shader=bicubic
 rcas=70
@@ -175,7 +176,7 @@ The camera service restarts immediately with the original rendering; no reboot i
 - **19/12/2026 :**
   - VisioPark 1 applique désormais réellement `shader=sharp`, `easu` et `bicubic` (les trois utilisaient auparavant le même shader).
   - Netteté/RCAS sur la luminance seule, débruitage adaptatif optionnel `denoise=0..100`, extension de plage limitée optionnelle `range=off|limited`, et vue split plus fidèle (y compris la passe de géométrie VP1).
-  - Correction du dimensionnement `hires=1` de la vue arrière zoomée VisioPark 1 (le FBO stock `512×288` cible désormais la zone complète `819×624` au lieu de `819×461`).
+  - Correction du dimensionnement `hires=1` de la vue arrière zoomée VisioPark 1 (le FBO stock `512×288` cible désormais `819×624` au lieu de `819×461`), avec une nouvelle option `hires_zoom=0|1` : `0` (défaut) garde la vue zoomée à sa taille native pour la fluidité, `1` active l'agrandissement complet `819×624`.
 - **16/12/2026 :**
   - Le nouveau **mode caméra rapide de haute qualité** devient le mode par défaut, avec **2× à 3× moins de travail graphique** que le mode amélioré précédent, pour une meilleure fluidité.
   - Le traitement d'image VisioPark 2 est optimisé lorsque la netteté est désactivée.
@@ -275,6 +276,7 @@ Les réglages se trouvent dans `/etc/better_camera.conf`. Pour les modifier, aju
 mount -o remount,rw /
 cat > /etc/better_camera.conf <<'EOF'
 hires=1
+hires_zoom=0
 scale=1.6
 shader=bicubic
 rcas=70

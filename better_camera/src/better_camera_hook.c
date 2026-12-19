@@ -48,6 +48,7 @@ typedef enum {
 
 static struct {
     int        hires;
+    int        hires_zoom;  /* 1 = agrandit aussi les FBO principaux d'aspect non standard (vue zoomee) */
     float      scale;
     ShaderMode shader;
     int        rcas;        /* 0..100 */
@@ -62,6 +63,7 @@ static struct {
     int        trace;
 } g_cfg = {
     .hires       = 1,
+    .hires_zoom  = 0,
     .scale       = 1.6f,
     .shader      = SHADER_BICUBIC,
     .rcas        = 70,
@@ -146,6 +148,8 @@ static void load_config(void) {
 
         if (strncmp(line, "hires=", 6) == 0) {
             g_cfg.hires = parse_int(line + 6) ? 1 : 0;
+        } else if (strncmp(line, "hires_zoom=", 11) == 0) {
+            g_cfg.hires_zoom = parse_int(line + 11) ? 1 : 0;
         } else if (strncmp(line, "scale=", 6) == 0) {
             float s = parse_float(line + 6);
             if (s >= 1.0f && s <= 3.0f) g_cfg.scale = s;
@@ -324,8 +328,8 @@ __attribute__((constructor))
 static void on_load(void) {
     unsetenv("LD_PRELOAD");
     load_config();
-    log_msg("better_camera loaded (VP1+VP2): hires=%d scale=%.2f shader=%d rcas=%d contrast=%d vibrance=%d black=%d denoise=%d range=%d split=%d deint=%d keep_360=%d",
-            g_cfg.hires, g_cfg.scale, (int)g_cfg.shader, g_cfg.rcas, g_cfg.contrast, g_cfg.vibrance, g_cfg.black, g_cfg.denoise, g_cfg.range, g_cfg.split, g_cfg.deinterlace, g_cfg.keep_360);
+    log_msg("better_camera loaded (VP1+VP2): hires=%d hires_zoom=%d scale=%.2f shader=%d rcas=%d contrast=%d vibrance=%d black=%d denoise=%d range=%d split=%d deint=%d keep_360=%d",
+            g_cfg.hires, g_cfg.hires_zoom, g_cfg.scale, (int)g_cfg.shader, g_cfg.rcas, g_cfg.contrast, g_cfg.vibrance, g_cfg.black, g_cfg.denoise, g_cfg.range, g_cfg.split, g_cfg.deinterlace, g_cfg.keep_360);
 }
 
 static int caller_is_visiopark(void *ret_addr) {
@@ -837,14 +841,30 @@ void glTexImage2D(GLenum target, GLint level, GLint internalformat,
             if (g_cfg.hires && is_vp && pixels == NULL &&
                 width >= 128 && width <= 640 && height >= 128 && height <= 480) {
                 if (width >= VP1_MAIN_MIN_W) {
-                    out_w = (GLsizei)round_pos(VP1_MAIN_BASE_W * g_cfg.scale);
-                    out_h = (GLsizei)round_pos(VP1_MAIN_BASE_H * g_cfg.scale);
+                    int non_standard_aspect =
+                        (height > (int)VP1_MAIN_BASE_H + 8) ||
+                        (height < (int)VP1_MAIN_BASE_H - 8);
+                    if (non_standard_aspect && !g_cfg.hires_zoom) {
+                        /* Vue zoomee 512x288 par ex. : on garde le FBO natif
+                         * (comme hires=0 pour cette vue) pour eviter la surcharge
+                         * GPU et les artefacts de mise a l'echelle. */
+                        out_w = width;
+                        out_h = height;
+                        t->scaled = 0;
+                        log_msg("hires: tex %u %dx%d kept native (non-standard main aspect, hires_zoom=0)",
+                                t->id, width, height);
+                    } else {
+                        out_w = (GLsizei)round_pos(VP1_MAIN_BASE_W * g_cfg.scale);
+                        out_h = (GLsizei)round_pos(VP1_MAIN_BASE_H * g_cfg.scale);
+                        t->scaled = 1;
+                        log_msg("hires: tex %u %dx%d -> %dx%d", t->id, width, height, out_w, out_h);
+                    }
                 } else {
                     out_w = (GLsizei)round_pos((float)width * g_cfg.scale);
                     out_h = (GLsizei)round_pos((float)height * g_cfg.scale);
+                    t->scaled = 1;
+                    log_msg("hires: tex %u %dx%d -> %dx%d", t->id, width, height, out_w, out_h);
                 }
-                t->scaled = 1;
-                log_msg("hires: tex %u %dx%d -> %dx%d", t->id, width, height, out_w, out_h);
             }
             t->cur_w = out_w;
             t->cur_h = out_h;
