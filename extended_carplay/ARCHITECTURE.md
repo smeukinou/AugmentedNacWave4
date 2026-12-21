@@ -1,4 +1,4 @@
-# Architecture CarPlay & Analyse Firmware — NAC Wave4 (`44.07.33.32_NAC-r0`)
+# Architecture CarPlay & Analyse Firmware — NAC Wave4 (`44.07.33.32_NAC-r0` & `42.03.33.42_NAC-r0`)
 
 Ce document détaille le fonctionnement interne du rendu Apple CarPlay sur NAC Wave4 (écran 10" Wide-HD `1920×720`, profil `[WHD]`) et justifie précisément chacune des modifications nécessaires pour obtenir un affichage plein écran `1920×720`.
 
@@ -54,17 +54,20 @@ flowchart TD
 
 ---
 
-## 3. Empreintes SHA-256 de référence (`44.07.33.32_NAC-r0`)
+## 3. Empreintes SHA-256 de référence (`44.07.33.32_NAC-r0` et `42.03.33.42_NAC-r0`)
 
-### Fichiers originaux
+Les scripts détectent automatiquement le profil firmware à partir des SHA-256 des 4 bibliothèques originales. Une combinaison inconnue ou mélangée est refusée.
 
-| Fichier | SHA-256 original |
-|---|---|
-| `ScreenAreas.ini` | `921bcf5eb653b0c239ccefa9ca2998487bea262ecb106c15538fbfd9ba9247d1` |
-| `libCarPlayHMILib.so.1.0.0` | `6841e16cdba3536285cbc9f2ebaaed29dffe1567aa2b7b9b72217464b6288245` |
-| `libCarPlayAL.so.1.0.0` | `d413022b0a324ac14c890c90892cc3ba246786a1d2e7e36a366f03d4d7c18377` |
-| `libHMIInternalApplication.so.1.0.0` | `aa2364a06f826f4562da9aa063e6909fadd9ac30287f1a8337671b18101483b6` |
-| `libPhoneHMILib.so.1.0.0` | `414cd00aae1e177f056e219dcc5126bf91e9754926c4bbaacb1c85a927c066eb` |
+### Fichiers originaux (par firmware)
+
+| Fichier | SHA-256 original 44.07.33.32 | SHA-256 original 42.03.33.42 |
+|---|---|---|
+| `libCarPlayHMILib.so.1.0.0` | `6841e16cdba3536285cbc9f2ebaaed29dffe1567aa2b7b9b72217464b6288245` | `e9e63c9a369f923691f75073532d3d464c5fc92b0c33d9d8c139b5ee89eba8e6` |
+| `libCarPlayAL.so.1.0.0` | `d413022b0a324ac14c890c90892cc3ba246786a1d2e7e36a366f03d4d7c18377` | `de3fa63d87b7902cdeabe7d64ed0e5f12f29a92526f7d13ff0f23793ec74c732` |
+| `libHMIInternalApplication.so.1.0.0` | `aa2364a06f826f4562da9aa063e6909fadd9ac30287f1a8337671b18101483b6` | `a1092fe43d2ccc8c2fb9f824946c3ad30d01286b643ac5325d3cb11f28d4c1b9` |
+| `libPhoneHMILib.so.1.0.0` | `414cd00aae1e177f056e219dcc5126bf91e9754926c4bbaacb1c85a927c066eb` | `8e95f80e3590219f92a06226c1a725d7306d06f4debbeeec255d3c23a69bb95d` |
+
+> `ScreenAreas.ini` n'est ni modifié ni vérifié par les scripts (vestige de l'ancienne approche).
 
 ### Détail des patchs binaires ARM (little-endian)
 
@@ -112,6 +115,20 @@ Lorsqu'une session CarPlay est active, l'appui sur la touche physique *Télépho
 | `HMIAdaptor::sltShowCarPlayMainScreen(bool)` | `0x37d17b20` | `0x057b20` | `34609605` (`ldreq r6, [r6, #0x34]`) | `30609605` (`ldreq r6, [r6, #0x30]` — appelle `requestShowCPMainScreen()`) |
 
 - **SHA-256 post-patch** : `97d9ab1669c5a998755b7da526dedebc3f0ad0b3e55718bd0b4874b9e4ad9bc7`
+
+### Variante firmware `42.03.33.42_NAC-r0`
+
+Les blocs ARM patchés sont identiques à ceux du 44.07 ; seuls les offsets et quelques octets originaux diffèrent (notamment le `BL` final de `getVisibleArea` : `075effeb` en 42.03 contre `8158ffeb` en 44.07).
+
+| Fichier | Fonction | Offset 42.03 | Original (hex) | Patché (hex) | SHA-256 post-patch |
+|---|---|---|---|---|---|
+| `libCarPlayHMILib.so.1.0.0` | `isOffsetNeeded()` | `0x031ef8` | `0170a093` | `0070a093` | `917fee1acec675791bf4136f781aa15d4f66770507a8aac82464617abd00d59c` |
+| | `getVisibleArea(bool)` | `0x03de64` | `0120a01308109ce50220a0030500a0e1cce18de5075effeb` | bloc 24 o identique au 44.07 | |
+| | `getScreenSize(ScreenStatus)` | `0x041734` | `f04f2de981df4de2ec6b9fe5137e8de2e83b9fe560808de2` | bloc 24 o identique au 44.07 | |
+| `libCarPlayAL.so.1.0.0` | `setScreenType` 12,3" | `0x0b936c` | `b780a0e3` | `128ea0e3` | `950a43cf6b5749dc0ac19bd9c60105d358f659d1d7d32aa1bf528fd64c1cecac` |
+| | `setScreenType` 10,25" | `0x0ba004` | `9980a0e3` | `f380a0e3` | |
+| `libHMIInternalApplication.so.1.0.0` | `isStatusLineAllowed()` | `0x01dd0c` | bloc 48 o byte-identique au 44.07 | bloc 48 o identique au 44.07 | `363824b54d7e00b7912abb760b5cc531b3ad0b357bcada79eefcb888784507c0` |
+| `libPhoneHMILib.so.1.0.0` | `sltShowCarPlayMainScreen(bool)` | `0x057b6c` | `34609605` | `30609605` | `a1660005a43683c82f8c7d21c7610343f9153a3c91f08c2e07215938f0f4fb51` |
 
 ---
 
