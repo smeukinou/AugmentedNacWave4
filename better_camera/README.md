@@ -10,16 +10,21 @@
 
 - **Stability:** the factory system is left in place. The module checks compatibility before installation, keeps a backup, and can be removed cleanly to restore the original camera image — without restarting the whole system.
 - **Performance:** the default mode is the new fast high-quality mode. It uses **much less graphics power** than the previous enhanced mode, so the camera stays fluid. Turning sharpening off also avoids unnecessary work on VisioPark 2.
-- **No side effects:** the factory menus, climate sidebars, parking sensors, and other driving functions stay untouched. You can use Better Camera alongside the CarPlay improvements without conflict.
+- **No side effects:** the factory menus, climate sidebars, parking sensors, and other driving functions stay untouched.
 
 ![Better Camera split comparison in a real NAC Wave 4](../screenshots/better_camera.jpg)
 
 ### Latest changes
 
+- **2026-12-22:**
+  - **Fullscreen on wide displays (VisioPark 1 & VisioPark 2):** hides the two climate sidebars while the camera is active, widens the main view while keeping **100% of the camera image visible (no cropping)**, keeps the 360° panel at its native size with aligned car/radar overlays and accurate trajectory guidelines, and stays smooth at **30 FPS**.
+  - **Double-click Car piano key → Front Camera (VisioPark 2):** press the physical Car piano key twice quickly to open the front camera directly; a single press still opens the Car menu as usual.
+  - **Fixed VisioPark 1 color artifacts on 360° and zoomed views.**
+  - **Updated defaults** for fluid **30 FPS** rendering with stronger contrast, vibrance, and limited-range expansion.
 - **2026-12-19:**
-  - VisioPark 1 now really applies `shader=sharp`, `easu` and `bicubic` (previously all three used the same shader).
-  - Luma-only sharpening/RCAS, optional edge-preserving `denoise=0..100`, optional limited-range expansion `range=off|limited`, and a more accurate split view (including the VP1 geometry pass).
-  - Fixed `hires=1` sizing of the VisioPark 1 zoomed rear view (`512×288` now targets `819×624` instead of `819×461`), with a new `hires_zoom=0|1` option: `0` (default) keeps the zoomed view at its native FBO size for smoothness, `1` enables the full `819×624` upscale.
+  - VisioPark 1 now applies all image modes (`sharp`, `easu`, and `bicubic`) properly.
+  - Added optional denoising, optional limited-range expansion, and a more accurate side-by-side comparison mode.
+  - Improved sizing of the VisioPark 1 zoomed rear view with an option to keep it native for smoothness or upscale it fully.
 - **2026-12-16:**
   - New **fast high-quality camera mode** becomes the default, with **2× to 3× less graphics work** than the previous enhanced mode, for better fluidity.
   - VisioPark 2 image processing is optimised when sharpening is off.
@@ -121,17 +126,20 @@ cat > /etc/better_camera.conf <<'EOF'
 hires=1
 hires_zoom=0
 scale=1.6
-shader=bicubic
-rcas=70
-contrast=50
-vibrance=55
+shader=stock
+rcas=0
+contrast=90
+vibrance=85
 black=12
 denoise=0
-range=off
+range=limited
 split=0
-deinterlace=stock
+deinterlace=low
 keep_360=1
-trace=1
+fullscreen=1
+double_click_camera=1
+double_click_ms=600
+trace=0
 EOF
 sync
 mount -o remount,ro /
@@ -142,15 +150,12 @@ Every setting (picture modes, sharpness, contrast, vibrance, black level, deinte
 
 #### Rollback (restore the original camera)
 
-`/tmp` is cleared when the NAC restarts. If the `better_camera` folder is no longer in `/tmp`, copy it to `/tmp` again with WinSCP (step 1). The backup itself stays in `/Data/mnt-wt/better_camera_backup`. Then run:
+`01_backup.sh` also saves a persistent copy of `99_rollback.sh` in `/Data/mnt-wt/better_camera_backup/`, so you can roll back at any time even after `/tmp` is cleared (no need to re-upload the installer folder):
 
 ```sh
-cd /tmp/better_camera/scripts
-chmod +x *
-./99_rollback.sh
+sh /Data/mnt-wt/better_camera_backup/99_rollback.sh
+reboot
 ```
-
-The camera service restarts immediately with the original rendering; no reboot is required.
 
 ### Documentation
 
@@ -167,16 +172,21 @@ The camera service restarts immediately with the original rendering; no reboot i
 
 - **Stabilité :** le système d'origine est conservé. Le module vérifie la compatibilité avant l'installation, garde une sauvegarde et peut être retiré proprement pour restaurer l'image caméra d'origine — sans redémarrer tout le système.
 - **Performance :** le mode par défaut est le nouveau mode rapide de haute qualité. Il consomme **bien moins de ressources graphiques** que le mode amélioré précédent, ce qui garde la caméra fluide. Désactiver la netteté évite aussi un travail inutile sur VisioPark 2.
-- **Absence d'effets de bord :** les menus d'origine, les bandeaux de climatisation, les radars de stationnement et les autres fonctions de conduite restent intacts. Better Camera peut être utilisé avec les améliorations CarPlay sans conflit.
+- **Absence d'effets de bord :** les menus d'origine, les bandeaux de climatisation, les radars de stationnement et les autres fonctions de conduite restent intacts.
 
 ![Comparaison Better Camera dans un vrai NAC Wave 4](../screenshots/better_camera.jpg)
 
 ### Derniers changements
 
+- **22/12/2026 :**
+  - **Plein écran sur dalle large (VisioPark 1 et VisioPark 2) :** masque les deux bandeaux latéraux de climatisation pendant l'affichage de la caméra, élargit la vue principale tout en gardant **100 % de l'image visible (aucun rognage)**, conserve le panneau 360° à sa taille d'origine avec les aides visuelles et lignes de trajectoire alignées, et reste fluide à **30 FPS**.
+  - **Double-clic sur la touche piano Voiture → Caméra avant (VisioPark 2) :** appuyer deux fois rapidement sur la touche piano physique Voiture ouvre directement la caméra avant ; un appui simple continue d'ouvrir le menu Voiture comme d'origine.
+  - **Correction des défauts de couleurs en VisioPark 1 sur les vues 360° et zoomée.**
+  - **Nouveaux réglages par défaut** pour une fluidité constante à **30 FPS** avec un rendu plus contrasté et vibrant.
 - **19/12/2026 :**
-  - VisioPark 1 applique désormais réellement `shader=sharp`, `easu` et `bicubic` (les trois utilisaient auparavant le même shader).
-  - Netteté/RCAS sur la luminance seule, débruitage adaptatif optionnel `denoise=0..100`, extension de plage limitée optionnelle `range=off|limited`, et vue split plus fidèle (y compris la passe de géométrie VP1).
-  - Correction du dimensionnement `hires=1` de la vue arrière zoomée VisioPark 1 (le FBO stock `512×288` cible désormais `819×624` au lieu de `819×461`), avec une nouvelle option `hires_zoom=0|1` : `0` (défaut) garde la vue zoomée à sa taille native pour la fluidité, `1` active l'agrandissement complet `819×624`.
+  - VisioPark 1 applique désormais correctement tous les modes d'image (`sharp`, `easu` et `bicubic`).
+  - Ajout du débruitage optionnel, de l'extension de plage limitée optionnelle et d'un mode comparaison côte à côte plus fidèle.
+  - Amélioration du dimensionnement de la vue arrière zoomée VisioPark 1 (native par défaut pour la fluidité, ou agrandie en option).
 - **16/12/2026 :**
   - Le nouveau **mode caméra rapide de haute qualité** devient le mode par défaut, avec **2× à 3× moins de travail graphique** que le mode amélioré précédent, pour une meilleure fluidité.
   - Le traitement d'image VisioPark 2 est optimisé lorsque la netteté est désactivée.
@@ -278,17 +288,20 @@ cat > /etc/better_camera.conf <<'EOF'
 hires=1
 hires_zoom=0
 scale=1.6
-shader=bicubic
-rcas=70
-contrast=50
-vibrance=55
+shader=stock
+rcas=0
+contrast=90
+vibrance=85
 black=12
 denoise=0
-range=off
+range=limited
 split=0
-deinterlace=stock
+deinterlace=low
 keep_360=1
-trace=1
+fullscreen=1
+double_click_camera=1
+double_click_ms=600
+trace=0
 EOF
 sync
 mount -o remount,ro /
@@ -299,15 +312,12 @@ Chaque réglage (modes d'image, netteté, contraste, vibrance, niveau de noir, d
 
 #### Rollback (restaurer la caméra d'origine)
 
-`/tmp` est vidé lorsque le NAC redémarre. Si le dossier `better_camera` n'est plus dans `/tmp`, copiez-le de nouveau dans `/tmp` avec WinSCP (étape 1). La sauvegarde reste dans `/Data/mnt-wt/better_camera_backup`. Exécutez ensuite :
+`01_backup.sh` enregistre également une copie persistante de `99_rollback.sh` dans `/Data/mnt-wt/better_camera_backup/`, ce qui permet de revenir en arrière à tout moment même après vidage de `/tmp` (sans avoir à recopier le dossier d'installation) :
 
 ```sh
-cd /tmp/better_camera/scripts
-chmod +x *
-./99_rollback.sh
+sh /Data/mnt-wt/better_camera_backup/99_rollback.sh
+reboot
 ```
-
-Le service caméra redémarre immédiatement avec le rendu d'origine ; aucun redémarrage n'est nécessaire.
 
 ### Documentation
 

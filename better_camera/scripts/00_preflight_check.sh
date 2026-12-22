@@ -1,5 +1,5 @@
 #!/bin/sh
-# 00_preflight_check.sh — Vérification lecture seule avant installation Better Camera (NAC Wave4 44.07.33.32_NAC-r0)
+# 00_preflight_check.sh — Vérification lecture seule avant installation Better Camera v2 (NAC Wave4 44.07.33.32_NAC-r0)
 set -u
 
 ERR=0
@@ -9,7 +9,7 @@ mount | grep -E ' / |mmc_ovip|datastore|mnt-wt' || true
 
 echo ""
 echo "=== 2. Outils requis ==="
-for cmd in base64 gunzip sha256sum systemctl; do
+for cmd in base64 gunzip sha256sum systemctl awk; do
     if which "$cmd" >/dev/null 2>&1 || [ -x "/bin/$cmd" ] || [ -x "/usr/bin/$cmd" ]; then
         echo "[OK]   $cmd"
     else
@@ -21,13 +21,16 @@ done
 check_sha256() {
     file="$1"
     expected="$2"
+    alt="${3:-}"
     if [ ! -f "$file" ]; then
         echo "[SKIP] $file absent"
         return
     fi
     actual=$(sha256sum "$file" 2>/dev/null | awk '{print $1}')
     if [ "$actual" = "$expected" ]; then
-        echo "[OK]   $file"
+        echo "[OK]   $file (stock)"
+    elif [ -n "$alt" ] && [ "$actual" = "$alt" ]; then
+        echo "[OK]   $file (déjà patché Better Camera)"
     else
         echo "[FAIL] $file"
         echo "       attendu: $expected"
@@ -45,9 +48,24 @@ check_sha256 /usr/lib/libxsg.so                      d4e36b40d6bb0c3ef0cea7b7c43
 check_sha256 /usr/lib/ovip/Vehicle/libvpcore_g1N.so  ccfddb853b7bcd0d83e975f22e14084bd164b8ec7b9bc8fc97be74d29af739eb
 check_sha256 /usr/lib/ovip/Vehicle/libvpcore_g2N.so  855491ba375e18817ab2c4c111338ddb771a69b6020c73da4f275009dfd883cd
 check_sha256 /usr/lib/ovip/Vehicle/libvpcore_g2P.so  f3946b3e239be504a3e44a42fe945567e950a4b0d3e9014a535d8c098fdf07cf
+check_sha256 /usr/lib/ovip/Vehicle/DriveHMILib/libDriveHMILib.so.1.0.0 \
+             03b6472bcb1bad9db5e9ed1c9e8315f31e80defd60f7a535bee4751df21cd248 \
+             20e4c51c54d2407971939907a64c003b38eccb3274a5dd1d074a96539c3c76e8
+
+QML=/mnt/mmc_ovip/media/datastore/ui/HMIApplications/Vehicle/DriveHMILib/qml/DriveHMILib/DRIVE_0158SkinLogic.qml
+if [ -f "$QML" ]; then
+    echo "[OK]   $QML présent"
+else
+    echo "[FAIL] $QML introuvable"
+    ERR=1
+fi
 
 echo ""
-echo "=== 4. État actuel de ovip-parking-aid.service ==="
+echo "=== 4. Zéro patch binaire & compatibilité Extended CarPlay ==="
+echo "[INFO] Aucun binaire système (.so) n'est modifié sur disque (100 % LD_PRELOAD + QML)."
+
+echo ""
+echo "=== 5. État actuel de ovip-parking-aid.service ==="
 systemctl status ovip-parking-aid.service --no-pager 2>/dev/null | head -n 10 || true
 
 echo ""

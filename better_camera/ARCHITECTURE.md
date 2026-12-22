@@ -24,8 +24,9 @@ flowchart TD
 | **Entrée capteur (texture OpenGL)** | `640×480` (NTSC) / `704×576` (PAL) | Identique (`640×480` / `704×576`) |
 | **FBO vue principale (`s4_lut`)** | `512×390` (perte verticale `480/576 → 390`) ; vue zoomée `512×288` | **`819×624`** (`scale=1.6`, 1:1 avec l'écran) ; vue zoomée native par défaut (`hires_zoom=0`), ou normalisée `819×624` avec `hires_zoom=1` |
 | **FBO panneau 360° (`s4_lut`)** | `208×390` | **`333×624`** (`scale=1.6`, 1:1 avec l'écran) |
-| **Fenêtre Wayland `parkaid`** | `1280×720` (centrée `x=320..1600`) | Identique (`1280×720`) |
-| **Zones affichées (QML `DRIVE_0158`)** | `819×624` (gauche) + `333×624` (droite) | Identiques (bandeaux clim Z5 préservés) |
+| **Fenêtre Wayland `parkaid`** | `1280×720` (centrée `x=320..1600`) | **`1920×720`** plein écran WHD (`fullscreen=1`, bandeaux clim Z5 masqués via `libbetter_camera_hmi.so` sans modifier `libHMIInternalApplication.so`) |
+| **Zones affichées (QML `DRIVE_0158`)** | `819×624` (gauche) + `333×624` (droite) | **`1536×624`** (vue principale `x=12..1548`, lignes de trajectoire verrouillées pixel-pour-pixel) + **`333×624`** (panneau 360° natif 1:1, `x=1575..1908`) ; barre du bas `96 px` préservée |
+| **Correction couleurs VP1 (360° & zoom)** | — | L'upscaling `hires` s'applique **uniquement** dans `glFramebufferTexture2D` sur les vrais FBO (jamais sur les LUT `s4_lut` ni les textures uploadées via `glTexSubImage2D`) |
 
 ---
 
@@ -47,7 +48,8 @@ flowchart TD
 | **Entrée flux ECU VP2 (`/dev/video0`)** | **`720×480`** (NTSC, format `0x8fc3` = `GL_VIV_UYVY` confirmé en live via `glTexDirectVIVMap`) ou `720×576` (PAL) | Identique (désentrelacement matériel `/dev/mxc_ipu` pilotable via `deinterlace=` dans `CCaptureVFLBase::initIPU`, défaut firmware = `2` / `LOW_MOTION`) |
 | **Redressement / FBO 360° / Timeout 360°** | Calculé dans le **boîtier externe VisioPark 2** | **Non modifiable depuis le NAC** (`libVP2.so` ne fait pas le calcul 360° et n'utilise pas `libvpsm`) |
 | **Shader d'affichage (`libVP2.so` / `libxsg.so`)** | Shader binaire précompilé (`glProgramBinaryOES` / `glShaderBinary`), copie bilinéaire simple | Remplacé à la volée par GLSL ES 2.0 compilé sur GPU Vivante (`libGLSLC.so`) : **`shader=bicubic`** (défaut) / `sharp` / `easu` / `stock` + `rcas` (Luma CAS), `denoise`, `range` et grading ; `u_textureSize` est fourni par `CRenderBase::drawQuad` |
-| **Fenêtre Wayland `parkaid`** | `1280×720` (centrée `x=320..1600`) | Identique (`1280×720`) |
+| **Fenêtre Wayland `parkaid`** | `1280×720` (centrée `x=320..1600`) | **`1920×720`** plein écran WHD (`fullscreen=1`, `CRenderBase::drawQuad` remappe la vue principale en `1536×624` sans rognage UV et le panneau 360° en `333×624` natif ; shader fusionné 5 taps) |
+| **Raccourci double-clic touche piano Voiture & `getVisibleArea`** | — (menu Voiture `DRIVE_0001` uniquement ; `getVisibleArea` = `1280×720`) | `libbetter_camera_drive.so` (`LD_PRELOAD` sur `ovip-sys-veh-drive-app.service`, **0 patch binaire** sur `libDriveHMILib.so.1.0.0`) : (1) retourne `QRect(0, 0, 1919, 719)` dans `HMITransitionHandler::getVisibleArea()` quand `fullscreen=1` ; (2) intercepte `CmdManager::sltInputCmdReceived` (`INTER_HMI_OPEN_DRIVE = 22`) avec garde automatique VP2 (`getGsrv2Presence() == 1 \|\| getPvcMenuConfiguration() != 0`, 100 % transparent sur VP1) puis déclenche `CHMIPASAdaptor::setPVCVideoStatus(1)` (+ `HMITransitionHandler::setAcvnVParkByDrvr(true)` si `getGsrv2Presence() == 1`) sur double-clic ≤ `double_click_ms` |
 
 ---
 
@@ -62,4 +64,9 @@ flowchart TD
 | `/usr/lib/ovip/Vehicle/libvpcore_g1N.so` | `ccfddb853b7bcd0d83e975f22e14084bd164b8ec7b9bc8fc97be74d29af739eb` |
 | `/usr/lib/ovip/Vehicle/libvpcore_g2N.so` | `855491ba375e18817ab2c4c111338ddb771a69b6020c73da4f275009dfd883cd` |
 | `/usr/lib/ovip/Vehicle/libvpcore_g2P.so` | `f3946b3e239be504a3e44a42fe945567e950a4b0d3e9014a535d8c098fdf07cf` |
-| `libbetter_camera.so` (compilé GLIBC 2.4, VP1+VP2) | `cc49591c271c3d4d8d4fef06957027ce0c2f3eaa44a8180b71b21f71e085d604` |
+| `/usr/lib/ovip/Vehicle/DriveHMILib/libDriveHMILib.so.1.0.0` (stock, non modifié) | `03b6472bcb1bad9db5e9ed1c9e8315f31e80defd60f7a535bee4751df21cd248` |
+| `DRIVE_0158SkinLogic.qml` (stock) | `7e98c33d35bcdbb65cea18cd7afc046ef8594cbd00448af4f764211478f1fe50` |
+| `DRIVE_0158SkinLogic.qml` (plein écran `1920×720`) | `5cb648bd6f0af2a6ecde8b409649486ac04ee1bc771a8bd7fe518d8b777b998f` |
+| `libbetter_camera.so` (compilé GLIBC 2.4/2.17, VP1+VP2, shaders spécialisés + cache `glUniform1i` + profileur `eglSwapBuffers`) | `b89ed9efbf849629b7e8d979227d8ef6dec6f83495d385ff5b5c74c4ce0c2d55` |
+| `libbetter_camera_hmi.so` (compilé GLIBC 2.4, masquage Z5 sur `DRIVE_0158`) | `1a86c39719752832238ecb007bf84b82f8e016d3e7352722743d6f515188e24a` |
+| `libbetter_camera_drive.so` (compilé GLIBC 2.4/2.17, `getVisibleArea` 1920×720 + double-clic VP2) | `b974e96b451fbeec34ba819913af62f89b65c49eee1d56419dc8dfbf267fcae8` |
