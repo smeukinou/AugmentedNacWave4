@@ -41,6 +41,7 @@ Photos taken in a real NAC Wave 4:
 
 | Preview | Screenshot | Related module |
 |---|---|---|
+| <a href="screenshots/better_camera.jpg"><img src="screenshots/better_camera.jpg" alt="Better Camera split view" width="320"></a> | [screenshots/better_camera.jpg](screenshots/better_camera.jpg) | [`better_camera`](better_camera/README.md) — live split comparison of the enhanced parking camera |
 | <a href="screenshots/extended_carplay.jpeg"><img src="screenshots/extended_carplay.jpeg" alt="Extended CarPlay full screen" width="320"></a> | [screenshots/extended_carplay.jpeg](screenshots/extended_carplay.jpeg) | [`extended_carplay`](extended_carplay/README.md) — full-screen CarPlay |
 | <a href="screenshots/new_radio_icons.jpeg"><img src="screenshots/new_radio_icons.jpeg" alt="New radio icons" width="320"></a> | [screenshots/new_radio_icons.jpeg](screenshots/new_radio_icons.jpeg) | [`new_radio_icons`](new_radio_icons/README.md) — French radio station logos |
 
@@ -50,6 +51,7 @@ Screenshot directory: [`screenshots/`](screenshots/)
 
 ### Latest changes
 
+- **`better_camera`** (2026-12-19): VisioPark 1 now really applies `sharp`, `easu` and `bicubic`; luma-only sharpening/RCAS, optional edge-preserving denoise (`denoise=0..100`), limited-range expansion (`range=off|limited`), a more accurate split view, fixed `hires=1` sizing of the zoomed rear view, and new `hires_zoom=0|1` option.
 - **`new_radio_icons`** (2026-12-18): **DAB+ corrections** — adds MTI (`F83A`) and Radio Mega (`F8A8`) for Valence/Montélimar, updates Virgin Radio and Tsugi Radio logos, and fixes several incorrect station logo mappings.
 - **`better_camera`** (2026-12-16): new default **fast high-quality camera mode** — gives smoother curves and guide lines while using much less graphics power than the previous enhanced mode, so the camera stays fluid. Sharpening can also be turned off without wasting graphics work on VisioPark 2. The deinterlacing option is now fully documented and adjustable.
 - **`extended_carplay`** (2026-12-19): **firmware `42.03.33.42_NAC-r0` support** — the scripts detect the firmware profile automatically and apply the matching offsets, in addition to the existing `44.07.33.32_NAC-r0` support.
@@ -129,6 +131,7 @@ Photos prises dans un vrai NAC Wave 4 :
 
 | Aperçu | Capture | Module concerné |
 |---|---|---|
+| <a href="screenshots/better_camera.jpg"><img src="screenshots/better_camera.jpg" alt="Comparaison Better Camera" width="320"></a> | [screenshots/better_camera.jpg](screenshots/better_camera.jpg) | [`better_camera`](better_camera/README.md) — comparaison en direct de la caméra de stationnement améliorée |
 | <a href="screenshots/extended_carplay.jpeg"><img src="screenshots/extended_carplay.jpeg" alt="Extended CarPlay plein écran" width="320"></a> | [screenshots/extended_carplay.jpeg](screenshots/extended_carplay.jpeg) | [`extended_carplay`](extended_carplay/README.md) — CarPlay plein écran |
 | <a href="screenshots/new_radio_icons.jpeg"><img src="screenshots/new_radio_icons.jpeg" alt="Nouveaux logos radio" width="320"></a> | [screenshots/new_radio_icons.jpeg](screenshots/new_radio_icons.jpeg) | [`new_radio_icons`](new_radio_icons/README.md) — logos des radios françaises |
 
@@ -138,6 +141,7 @@ Dossier des captures : [`screenshots/`](screenshots/)
 
 ### Derniers changements
 
+- **`better_camera`** (19/12/2026) : VisioPark 1 applique désormais réellement `sharp`, `easu` et `bicubic` ; netteté/RCAS sur la luminance seule, débruitage adaptatif optionnel (`denoise=0..100`), extension de plage limitée (`range=off|limited`), vue split plus fidèle, correction du dimensionnement `hires=1` de la vue arrière zoomée et nouvelle option `hires_zoom=0|1`.
 - **`new_radio_icons`** (18/12/2026) : **corrections DAB+** — ajout de MTI (`F83A`) et Radio Mega (`F8A8`) pour Valence/Montélimar, mise à jour des logos Virgin Radio et Tsugi Radio, et correction de plusieurs associations de logos erronées.
 - **`better_camera`** (16/12/2026) : nouveau **mode caméra rapide de haute qualité** par défaut — il offre des courbes et lignes de guidage plus lisses tout en consommant bien moins de ressources graphiques que le mode amélioré précédent, ce qui garde la caméra fluide. La netteté peut aussi être désactivée sans travail graphique inutile sur VisioPark 2. L'option de désentrelacement est désormais entièrement documentée et réglable.
 - **`extended_carplay`** (19/12/2026) : **prise en charge du firmware `42.03.33.42_NAC-r0`** — les scripts détectent automatiquement le profil firmware et appliquent les offsets correspondants, en plus du support existant du `44.07.33.32_NAC-r0`.
