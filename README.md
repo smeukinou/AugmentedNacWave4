@@ -27,7 +27,7 @@ The project is built around three promises:
 
 | Module | What you will notice in the car | Firmware | Learn more |
 |---|---|---|---|
-| [`better_camera/`](better_camera/README.md) | **Enhanced fullscreen parking camera** for VisioPark 1 and VisioPark 2: hides the two climate sidebars during camera view with no cropping, smooth 30 FPS rendering, stronger contrast and vibrance, reduced interlacing artifacts, 360° view kept on at standstill, and **double-click the Car piano key to open the front camera** (VisioPark 2). Menus stay untouched. | `44.07.33.32_NAC-r0` | [README](better_camera/README.md) · [User Guide](better_camera/USER_GUIDE.md) · [Installation & Configuration](better_camera/README.md#installation-and-configuration) · [Technical Architecture](better_camera/ARCHITECTURE.md) |
+| [`better_camera/`](better_camera/README.md) | **Enhanced fullscreen parking camera** for VisioPark 1 and VisioPark 2: hides the two climate sidebars during camera view with no cropping, **sharp rendering at a locked 30 FPS** (`fullscreen=2`, `sharp`, `rcas=70`), stronger contrast and vibrance, reduced interlacing artifacts, 360° view kept on at standstill, and **double-click the Car piano key to open the front camera** (VisioPark 2). Menus stay untouched. | `44.07.33.32_NAC-r0` | [README](better_camera/README.md) · [User Guide](better_camera/USER_GUIDE.md) · [Installation & Configuration](better_camera/README.md#installation-and-configuration) · [Technical Architecture](better_camera/ARCHITECTURE.md) |
 | [`enable-tmc/`](enable-tmc/README.md) | **Traffic information (Pay-TMC) is available again** after each start, instead of being silently disabled. It appears wherever FM Pay-TMC traffic is broadcast and enabled. | `44.07.33.32_NAC-r0` | [README](enable-tmc/README.md) · [Installation](enable-tmc/README.md#installation) · [Technical Architecture](enable-tmc/ARCHITECTURE.md) |
 | [`extended_carplay/`](extended_carplay/README.md) | **Apple CarPlay fills the whole 10" screen** instead of leaving two climate sidebars — more room for maps and apps. The physical *Phone* button opens the CarPlay home/dashboard instead of forcing the phone app. | `44.07.33.32_NAC-r0`, `42.03.33.42_NAC-r0` | [README](extended_carplay/README.md) · [Installation](extended_carplay/README.md#installation) · [Technical Architecture](extended_carplay/ARCHITECTURE.md) · [i-Cockpit Cluster Video](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md) |
 | [`fix_carplay_sound/`](fix_carplay_sound/README.md) | **Siri and CarPlay navigation guidance are clearly louder** at the same volume setting, while CarPlay music and the car's built-in voice volume stay unchanged. | `44.07.33.32_NAC-r0` | [README](fix_carplay_sound/README.md) · [Installation](fix_carplay_sound/README.md#installation) |
@@ -39,11 +39,11 @@ The project is built around three promises:
 
 Photos taken in a real NAC Wave 4:
 
-| Preview | Screenshot | Related module |
-|---|---|---|
-| <a href="screenshots/better_camera.jpg"><img src="screenshots/better_camera.jpg" alt="Better Camera split view" width="320"></a> | [screenshots/better_camera.jpg](screenshots/better_camera.jpg) | [`better_camera`](better_camera/README.md) — live split comparison of the enhanced parking camera |
-| <a href="screenshots/extended_carplay.jpeg"><img src="screenshots/extended_carplay.jpeg" alt="Extended CarPlay full screen" width="320"></a> | [screenshots/extended_carplay.jpeg](screenshots/extended_carplay.jpeg) | [`extended_carplay`](extended_carplay/README.md) — full-screen CarPlay |
-| <a href="screenshots/new_radio_icons.jpeg"><img src="screenshots/new_radio_icons.jpeg" alt="New radio icons" width="320"></a> | [screenshots/new_radio_icons.jpeg](screenshots/new_radio_icons.jpeg) | [`new_radio_icons`](new_radio_icons/README.md) — French radio station logos |
+| Preview | Related module |
+|---|---|
+| <a href="screenshots/better_camera.jpg"><img src="screenshots/better_camera.jpg" alt="Better Camera split view" width="320"></a> | [`better_camera`](better_camera/README.md) — live split comparison of the enhanced parking camera |
+| <a href="screenshots/extended_carplay.jpeg"><img src="screenshots/extended_carplay.jpeg" alt="Extended CarPlay full screen" width="320"></a> | [`extended_carplay`](extended_carplay/README.md) — full-screen CarPlay |
+| <a href="screenshots/new_radio_icons.jpeg"><img src="screenshots/new_radio_icons.jpeg" alt="New radio icons" width="320"></a> | [`new_radio_icons`](new_radio_icons/README.md) — French radio station logos |
 
 Screenshot directory: [`screenshots/`](screenshots/)
 
@@ -51,6 +51,7 @@ Screenshot directory: [`screenshots/`](screenshots/)
 
 ### Latest changes
 
+- **`better_camera`** (2026-12-23): **massive speed improvement (up to +50% FPS — solid 30 FPS in fullscreen)** on VisioPark 2 (jumping from 15–20 FPS to a locked 30 FPS even with sharpening and full color grading enabled), new defaults (`fullscreen=2`, `shader=sharp`, `rcas=70`, `light_360=1`), and new tuning options (`fullscreen=2` fast fullscreen, `light_360`, and `rcas_taps=2|3`).
 - **`better_camera`** (2026-12-22): **fullscreen on wide displays** (VisioPark 1 & 2, hiding the two climate sidebars during camera view with no cropping and an aligned 360° panel at 30 FPS), **double-click Car piano key → Front Camera** on VisioPark 2 (`double_click_camera=1`), fixed VisioPark 1 color artifacts on 360° and zoomed views, and updated defaults for fluid 30 FPS rendering with stronger contrast, vibrance, and limited-range expansion.
 - **`better_camera`** (2026-12-19): VisioPark 1 now really applies `sharp`, `easu` and `bicubic`; luma-only sharpening/RCAS, optional edge-preserving denoise (`denoise=0..100`), limited-range expansion (`range=off|limited`), a more accurate split view, fixed `hires=1` sizing of the zoomed rear view, and new `hires_zoom=0|1` option.
 - **`new_radio_icons`** (2026-12-18): **DAB+ corrections** — adds MTI (`F83A`) and Radio Mega (`F8A8`) for Valence/Montélimar, updates Virgin Radio and Tsugi Radio logos, and fixes several incorrect station logo mappings.
@@ -118,7 +119,7 @@ Le projet repose sur trois engagements :
 
 | Module | Ce que vous verrez dans la voiture | Firmware | En savoir plus |
 |---|---|---|---|
-| [`better_camera/`](better_camera/README.md) | **Caméra de stationnement améliorée en plein écran** pour VisioPark 1 et VisioPark 2 : masque les deux bandeaux de climatisation pendant la caméra sans rognage, rendu fluide à 30 FPS, contraste et vibrance renforcés, moins d'artefacts d'entrelacement, vue 360° maintenue active à l'arrêt et **double-clic sur la touche piano Voiture pour ouvrir la caméra avant** (VisioPark 2). Les menus restent intacts. | `44.07.33.32_NAC-r0` | [README](better_camera/README.md) · [Guide utilisateur](better_camera/USER_GUIDE.md) · [Installation et configuration](better_camera/README.md#installation-et-configuration) · [Architecture technique](better_camera/ARCHITECTURE.md) |
+| [`better_camera/`](better_camera/README.md) | **Caméra de stationnement améliorée en plein écran** pour VisioPark 1 et VisioPark 2 : masque les deux bandeaux de climatisation pendant la caméra sans rognage, **rendu net et fluide à 30 FPS constants** (`fullscreen=2`, `sharp`, `rcas=70`), contraste et vibrance renforcés, moins d'artefacts d'entrelacement, vue 360° maintenue active à l'arrêt et **double-clic sur la touche piano Voiture pour ouvrir la caméra avant** (VisioPark 2). Les menus restent intacts. | `44.07.33.32_NAC-r0` | [README](better_camera/README.md) · [Guide utilisateur](better_camera/USER_GUIDE.md) · [Installation et configuration](better_camera/README.md#installation-et-configuration) · [Architecture technique](better_camera/ARCHITECTURE.md) |
 | [`enable-tmc/`](enable-tmc/README.md) | **Les informations trafic (Pay-TMC) sont de nouveau disponibles** à chaque démarrage, au lieu d'être silencieusement désactivées. Elles s'affichent là où le Pay-TMC FM est diffusé et activé. | `44.07.33.32_NAC-r0` | [README](enable-tmc/README.md) · [Installation](enable-tmc/README.md#installation-1) · [Architecture technique](enable-tmc/ARCHITECTURE.md) |
 | [`extended_carplay/`](extended_carplay/README.md) | **Apple CarPlay occupe tout l'écran 10"** au lieu de laisser deux bandeaux de climatisation — plus de place pour les cartes et les applications. Le bouton physique *Téléphone* ouvre la page principale / le tableau de bord CarPlay au lieu de forcer l'application téléphone. | `44.07.33.32_NAC-r0`, `42.03.33.42_NAC-r0` | [README](extended_carplay/README.md) · [Installation](extended_carplay/README.md#installation-1) · [Architecture technique](extended_carplay/ARCHITECTURE.md) · [Vidéo combiné i-Cockpit](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md) |
 | [`fix_carplay_sound/`](fix_carplay_sound/README.md) | **Siri et le guidage CarPlay sont nettement plus forts** au même réglage de volume, tandis que la musique CarPlay et la voix interne de la voiture restent inchangées. | `44.07.33.32_NAC-r0` | [README](fix_carplay_sound/README.md) · [Installation](fix_carplay_sound/README.md#installation-1) |
@@ -130,11 +131,11 @@ Le projet repose sur trois engagements :
 
 Photos prises dans un vrai NAC Wave 4 :
 
-| Aperçu | Capture | Module concerné |
-|---|---|---|
-| <a href="screenshots/better_camera.jpg"><img src="screenshots/better_camera.jpg" alt="Comparaison Better Camera" width="320"></a> | [screenshots/better_camera.jpg](screenshots/better_camera.jpg) | [`better_camera`](better_camera/README.md) — comparaison en direct de la caméra de stationnement améliorée |
-| <a href="screenshots/extended_carplay.jpeg"><img src="screenshots/extended_carplay.jpeg" alt="Extended CarPlay plein écran" width="320"></a> | [screenshots/extended_carplay.jpeg](screenshots/extended_carplay.jpeg) | [`extended_carplay`](extended_carplay/README.md) — CarPlay plein écran |
-| <a href="screenshots/new_radio_icons.jpeg"><img src="screenshots/new_radio_icons.jpeg" alt="Nouveaux logos radio" width="320"></a> | [screenshots/new_radio_icons.jpeg](screenshots/new_radio_icons.jpeg) | [`new_radio_icons`](new_radio_icons/README.md) — logos des radios françaises |
+| Aperçu | Module concerné |
+|---|---|
+| <a href="screenshots/better_camera.jpg"><img src="screenshots/better_camera.jpg" alt="Comparaison Better Camera" width="320"></a> | [`better_camera`](better_camera/README.md) — comparaison en direct de la caméra de stationnement améliorée |
+| <a href="screenshots/extended_carplay.jpeg"><img src="screenshots/extended_carplay.jpeg" alt="Extended CarPlay plein écran" width="320"></a> | [`extended_carplay`](extended_carplay/README.md) — CarPlay plein écran |
+| <a href="screenshots/new_radio_icons.jpeg"><img src="screenshots/new_radio_icons.jpeg" alt="Nouveaux logos radio" width="320"></a> | [`new_radio_icons`](new_radio_icons/README.md) — logos des radios françaises |
 
 Dossier des captures : [`screenshots/`](screenshots/)
 
@@ -142,6 +143,7 @@ Dossier des captures : [`screenshots/`](screenshots/)
 
 ### Derniers changements
 
+- **`better_camera`** (23/12/2026) : **amélioration massive de la vitesse (jusqu'à +50 % de FPS — 30 FPS constants en plein écran)** sur VisioPark 2 (passage de 15–20 FPS à 30 FPS constants même avec la netteté et la colorimétrie complète activées), nouveaux réglages par défaut (`fullscreen=2`, `shader=sharp`, `rcas=70`, `light_360=1`), et nouvelles options (`fullscreen=2` plein écran rapide, `light_360` et `rcas_taps=2|3`).
 - **`better_camera`** (22/12/2026) : **plein écran sur dalle large** (VisioPark 1 et 2, masquage des deux bandeaux de climatisation pendant la caméra sans rognage avec panneau 360° aligné à 30 FPS), **double-clic sur la touche piano Voiture → Caméra avant** sur VisioPark 2 (`double_click_camera=1`), correction des défauts de couleurs VisioPark 1 sur les vues 360° et zoomée, et nouveaux réglages par défaut pour un rendu fluide à 30 FPS avec contraste, vibrance et extension de plage limitée renforcés.
 - **`better_camera`** (19/12/2026) : VisioPark 1 applique désormais réellement `sharp`, `easu` et `bicubic` ; netteté/RCAS sur la luminance seule, débruitage adaptatif optionnel (`denoise=0..100`), extension de plage limitée (`range=off|limited`), vue split plus fidèle, correction du dimensionnement `hires=1` de la vue arrière zoomée et nouvelle option `hires_zoom=0|1`.
 - **`new_radio_icons`** (18/12/2026) : **corrections DAB+** — ajout de MTI (`F83A`) et Radio Mega (`F8A8`) pour Valence/Montélimar, mise à jour des logos Virgin Radio et Tsugi Radio, et correction de plusieurs associations de logos erronées.

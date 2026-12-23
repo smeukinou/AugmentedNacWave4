@@ -16,6 +16,10 @@
 
 ### Latest changes
 
+- **2026-12-23:**
+  - **Massive speed improvement (up to +50% FPS — solid 30 FPS in fullscreen):** fullscreen rendering is dramatically faster on VisioPark 2, jumping from 15–20 FPS up to a rock-solid **30 FPS** even with sharpening (`sharp` + `rcas=70`) and full color grading enabled.
+  - **New default configuration (`fullscreen=2`, `shader=sharp`, `rcas=70`, `light_360=1`):** delivers sharper fullscreen picture quality at a locked **30 FPS**.
+  - **New tuning options:** added `fullscreen=2` (fast fullscreen), `light_360` (lighter processing on the 360° panel), and `rcas_taps` (`2` or `3` taps for sharpening).
 - **2026-12-22:**
   - **Fullscreen on wide displays (VisioPark 1 & VisioPark 2):** hides the two climate sidebars while the camera is active, widens the main view while keeping **100% of the camera image visible (no cropping)**, keeps the 360° panel at its native size with aligned car/radar overlays and accurate trajectory guidelines, and stays smooth at **30 FPS**.
   - **Double-click Car piano key → Front Camera (VisioPark 2):** press the physical Car piano key twice quickly to open the front camera directly; a single press still opens the Car menu as usual.
@@ -126,8 +130,9 @@ cat > /etc/better_camera.conf <<'EOF'
 hires=1
 hires_zoom=0
 scale=1.6
-shader=stock
-rcas=0
+shader=sharp
+rcas=70
+rcas_taps=3
 contrast=90
 vibrance=85
 black=12
@@ -136,7 +141,8 @@ range=limited
 split=0
 deinterlace=low
 keep_360=1
-fullscreen=1
+light_360=1
+fullscreen=2
 double_click_camera=1
 double_click_ms=600
 trace=0
@@ -178,6 +184,10 @@ reboot
 
 ### Derniers changements
 
+- **23/12/2026 :**
+  - **Amélioration massive de la vitesse (jusqu'à +50 % de FPS — 30 FPS constants en plein écran) :** le rendu plein écran en VisioPark 2 passe de 15–20 FPS à **30 FPS constants**, y compris avec l'accentuation de netteté (`sharp` + `rcas=70`) et la colorimétrie complète activées.
+  - **Nouvelle configuration par défaut (`fullscreen=2`, `shader=sharp`, `rcas=70`, `light_360=1`) :** offre une image plein écran nettement plus piquée tout en maintenant **30 FPS** sans ralentissement.
+  - **Nouvelles options de réglage :** ajout de `fullscreen=2` (plein écran rapide), `light_360` (traitement allégé sur le panneau 360°) et `rcas_taps` (`2` ou `3` pour la netteté).
 - **22/12/2026 :**
   - **Plein écran sur dalle large (VisioPark 1 et VisioPark 2) :** masque les deux bandeaux latéraux de climatisation pendant l'affichage de la caméra, élargit la vue principale tout en gardant **100 % de l'image visible (aucun rognage)**, conserve le panneau 360° à sa taille d'origine avec les aides visuelles et lignes de trajectoire alignées, et reste fluide à **30 FPS**.
   - **Double-clic sur la touche piano Voiture → Caméra avant (VisioPark 2) :** appuyer deux fois rapidement sur la touche piano physique Voiture ouvre directement la caméra avant ; un appui simple continue d'ouvrir le menu Voiture comme d'origine.
@@ -288,8 +298,9 @@ cat > /etc/better_camera.conf <<'EOF'
 hires=1
 hires_zoom=0
 scale=1.6
-shader=stock
-rcas=0
+shader=sharp
+rcas=70
+rcas_taps=3
 contrast=90
 vibrance=85
 black=12
@@ -298,7 +309,8 @@ range=limited
 split=0
 deinterlace=low
 keep_360=1
-fullscreen=1
+light_360=1
+fullscreen=2
 double_click_camera=1
 double_click_ms=600
 trace=0
