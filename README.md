@@ -44,8 +44,6 @@ Photos taken in a real NAC Wave 4:
 |---|---|
 | <a href="screenshots/better_camera2.png"><img src="screenshots/better_camera2.png" alt="Better Camera fullscreen view" width="320"></a> | [`better_camera`](better_camera/README.md) — fullscreen parking camera without climate sidebars, with 360° panel |
 | <a href="screenshots/better-icockpit-cp-gmap2.jpg"><img src="screenshots/better-icockpit-cp-gmap2.jpg" alt="Better i-Cockpit CarPlay Navigation view" width="320"></a> | [`better_icockpit_cp`](better_icockpit_cp/README.md) — dual-screen CarPlay in *Navigation* view with native Turn-by-Turn maneuvers and ETA |
-| <a href="screenshots/better-icockpit-cp-gmap1.jpg"><img src="screenshots/better-icockpit-cp-gmap1.jpg" alt="Better i-Cockpit CarPlay Personal view" width="320"></a> | [`better_icockpit_cp`](better_icockpit_cp/README.md) — dual-screen CarPlay in *Personal* view with native Turn-by-Turn |
-| <a href="screenshots/better-icockpit-cp-gmap-popup.jpg"><img src="screenshots/better-icockpit-cp-gmap-popup.jpg" alt="Better i-Cockpit CarPlay Popup view" width="320"></a> | [`better_icockpit_cp`](better_icockpit_cp/README.md) — dual-screen CarPlay in *Popup* view with native Turn-by-Turn |
 | <a href="screenshots/extended_carplay.jpeg"><img src="screenshots/extended_carplay.jpeg" alt="Extended CarPlay full screen" width="320"></a> | [`extended_carplay`](extended_carplay/README.md) — full-screen CarPlay |
 | <a href="screenshots/new_radio_icons.jpeg"><img src="screenshots/new_radio_icons.jpeg" alt="New radio icons" width="320"></a> | [`new_radio_icons`](new_radio_icons/README.md) — French radio station logos |
 
@@ -143,8 +141,6 @@ Photos prises dans un vrai NAC Wave 4 :
 |---|---|
 | <a href="screenshots/better_camera2.png"><img src="screenshots/better_camera2.png" alt="Better Camera plein écran" width="320"></a> | [`better_camera`](better_camera/README.md) — caméra de stationnement plein écran sans les bandeaux de climatisation, avec panneau 360° |
 | <a href="screenshots/better-icockpit-cp-gmap2.jpg"><img src="screenshots/better-icockpit-cp-gmap2.jpg" alt="Better i-Cockpit CarPlay vue Navigation" width="320"></a> | [`better_icockpit_cp`](better_icockpit_cp/README.md) — CarPlay double écran en vue *Navigation* avec guidage Turn-by-Turn et ETA natifs |
-| <a href="screenshots/better-icockpit-cp-gmap1.jpg"><img src="screenshots/better-icockpit-cp-gmap1.jpg" alt="Better i-Cockpit CarPlay vue Personnel" width="320"></a> | [`better_icockpit_cp`](better_icockpit_cp/README.md) — CarPlay double écran en vue *Personnel* avec Turn-by-Turn natif |
-| <a href="screenshots/better-icockpit-cp-gmap-popup.jpg"><img src="screenshots/better-icockpit-cp-gmap-popup.jpg" alt="Better i-Cockpit CarPlay vue Popup" width="320"></a> | [`better_icockpit_cp`](better_icockpit_cp/README.md) — CarPlay double écran en vue *Popup* avec Turn-by-Turn natif |
 | <a href="screenshots/extended_carplay.jpeg"><img src="screenshots/extended_carplay.jpeg" alt="Extended CarPlay plein écran" width="320"></a> | [`extended_carplay`](extended_carplay/README.md) — CarPlay plein écran |
 | <a href="screenshots/new_radio_icons.jpeg"><img src="screenshots/new_radio_icons.jpeg" alt="Nouveaux logos radio" width="320"></a> | [`new_radio_icons`](new_radio_icons/README.md) — logos des radios françaises |
 
