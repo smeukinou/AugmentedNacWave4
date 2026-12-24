@@ -6,7 +6,7 @@
 
 ### Executive summary
 
-**AugmentedNacWave4** is a set of optional, reversible improvements for **PSA Continental NAC Wave 4** car infotainment systems. Each improvement solves one concrete annoyance in the car — camera image quality, CarPlay screen size, CarPlay voice volume, traffic information, or radio station logos — without taking over the system or changing how the car normally behaves.
+**AugmentedNacWave4** is a set of optional, reversible improvements for **PSA Continental NAC Wave 4** car infotainment systems. Each improvement solves one concrete annoyance in the car — camera image quality, CarPlay screen size, dual-screen CarPlay in the i-Cockpit cluster, CarPlay voice volume, traffic information, or radio station logos — without taking over the system or changing how the car normally behaves.
 
 The project is built around three promises:
 
@@ -17,7 +17,7 @@ The project is built around three promises:
 > [!WARNING]
 > **Before you start:**
 > - **Rooted unit required:** your NAC Wave 4 must already be rooted with SSH/SFTP access.
-> - **Firmware compatibility:** the camera, traffic, and CarPlay sound modules are verified for firmware **`44.07.33.32_NAC-r0`** only. Extended CarPlay is verified for **`44.07.33.32_NAC-r0`** and **`42.03.33.42_NAC-r0`**. Each module includes a compatibility check to run before installing.
+> - **Firmware compatibility:** the camera, i-Cockpit dual-screen CarPlay, traffic, and CarPlay sound modules are verified for firmware **`44.07.33.32_NAC-r0`** only. Extended CarPlay is verified for **`44.07.33.32_NAC-r0`** and **`42.03.33.42_NAC-r0`**. Each module includes a compatibility check to run before installing.
 > - **Always keep a backup:** every module includes a backup and rollback procedure so you can undo it at any time.
 > - **Language:** all `README.md` files are bilingual, English first then French. The detailed technical architecture guides remain in French.
 
@@ -28,6 +28,7 @@ The project is built around three promises:
 | Module | What you will notice in the car | Firmware | Learn more |
 |---|---|---|---|
 | [`better_camera/`](better_camera/README.md) | **Enhanced fullscreen parking camera** for VisioPark 1 and VisioPark 2: hides the two climate sidebars during camera view with no cropping, **sharp rendering at a locked 30 FPS** (`fullscreen=2`, `sharp`, `rcas=70`), stronger contrast and vibrance, reduced interlacing artifacts, 360° view kept on at standstill, and **double-click the Car piano key to open the front camera** (VisioPark 2). Menus stay untouched. | `44.07.33.32_NAC-r0` | [README](better_camera/README.md) · [User Guide](better_camera/USER_GUIDE.md) · [Installation & Configuration](better_camera/README.md#installation-and-configuration) · [Technical Architecture](better_camera/ARCHITECTURE.md) |
+| [`better_icockpit_cp/`](better_icockpit_cp/README.md) | **Dual-screen CarPlay & native Turn-by-Turn in the i-Cockpit cluster**: projects a hardware-accelerated CarPlay navigation stream into the Cirocco instrument cluster (*Navigation*, *Personal*, *Popup*, and *Driving / Dials* views) alongside native maneuver arrows, street names, and ETA, plus High-Fidelity Touch on the central display. Requires [`extended_carplay`](extended_carplay/README.md). | `44.07.33.32_NAC-r0` | [README](better_icockpit_cp/README.md) · [Installation](better_icockpit_cp/README.md#installation) · [Configuration](better_icockpit_cp/README.md#configuration-etcbetter_icockpit_cpconf) |
 | [`enable-tmc/`](enable-tmc/README.md) | **Traffic information (Pay-TMC) is available again** after each start, instead of being silently disabled. It appears wherever FM Pay-TMC traffic is broadcast and enabled. | `44.07.33.32_NAC-r0` | [README](enable-tmc/README.md) · [Installation](enable-tmc/README.md#installation) · [Technical Architecture](enable-tmc/ARCHITECTURE.md) |
 | [`extended_carplay/`](extended_carplay/README.md) | **Apple CarPlay fills the whole 10" screen** instead of leaving two climate sidebars — more room for maps and apps. The physical *Phone* button opens the CarPlay home/dashboard instead of forcing the phone app. | `44.07.33.32_NAC-r0`, `42.03.33.42_NAC-r0` | [README](extended_carplay/README.md) · [Installation](extended_carplay/README.md#installation) · [Technical Architecture](extended_carplay/ARCHITECTURE.md) · [i-Cockpit Cluster Video](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md) |
 | [`fix_carplay_sound/`](fix_carplay_sound/README.md) | **Siri and CarPlay navigation guidance are clearly louder** at the same volume setting, while CarPlay music and the car's built-in voice volume stay unchanged. | `44.07.33.32_NAC-r0` | [README](fix_carplay_sound/README.md) · [Installation](fix_carplay_sound/README.md#installation) |
@@ -42,6 +43,9 @@ Photos taken in a real NAC Wave 4:
 | Preview | Related module |
 |---|---|
 | <a href="screenshots/better_camera2.png"><img src="screenshots/better_camera2.png" alt="Better Camera fullscreen view" width="320"></a> | [`better_camera`](better_camera/README.md) — fullscreen parking camera without climate sidebars, with 360° panel |
+| <a href="screenshots/better-icockpit-cp-gmap2.jpg"><img src="screenshots/better-icockpit-cp-gmap2.jpg" alt="Better i-Cockpit CarPlay Navigation view" width="320"></a> | [`better_icockpit_cp`](better_icockpit_cp/README.md) — dual-screen CarPlay in *Navigation* view with native Turn-by-Turn maneuvers and ETA |
+| <a href="screenshots/better-icockpit-cp-gmap1.jpg"><img src="screenshots/better-icockpit-cp-gmap1.jpg" alt="Better i-Cockpit CarPlay Personal view" width="320"></a> | [`better_icockpit_cp`](better_icockpit_cp/README.md) — dual-screen CarPlay in *Personal* view with native Turn-by-Turn |
+| <a href="screenshots/better-icockpit-cp-gmap-popup.jpg"><img src="screenshots/better-icockpit-cp-gmap-popup.jpg" alt="Better i-Cockpit CarPlay Popup view" width="320"></a> | [`better_icockpit_cp`](better_icockpit_cp/README.md) — dual-screen CarPlay in *Popup* view with native Turn-by-Turn |
 | <a href="screenshots/extended_carplay.jpeg"><img src="screenshots/extended_carplay.jpeg" alt="Extended CarPlay full screen" width="320"></a> | [`extended_carplay`](extended_carplay/README.md) — full-screen CarPlay |
 | <a href="screenshots/new_radio_icons.jpeg"><img src="screenshots/new_radio_icons.jpeg" alt="New radio icons" width="320"></a> | [`new_radio_icons`](new_radio_icons/README.md) — French radio station logos |
 
@@ -50,6 +54,8 @@ Screenshot directory: [`screenshots/`](screenshots/)
 ---
 
 ### Latest changes
+
+- **`better_icockpit_cp`** (2026-12-24): first release — **dual-screen Apple CarPlay & native i-Cockpit Turn-by-Turn** (`44.07.33.32_NAC-r0`, Cirocco cluster). Runs a 100% hardware-accelerated dual VPU H.264 + zero-copy Vivante GLES2 pipeline up to 60 FPS, adapts dynamically to *Navigation*, *Personal*, *Popup*, and *Driving / Dials* views (auto-hiding in *Dials* when no maneuver is imminent), exports native Turn-by-Turn arrows, street names, and ETA to the cluster, and enables High-Fidelity Touch on the central screen.
 
 - **`better_camera`** (2026-12-23): **massive speed improvement (up to +50% FPS — solid 30 FPS in fullscreen)** on VisioPark 2 (jumping from 15–20 FPS to a locked 30 FPS even with sharpening and full color grading enabled), new defaults (`fullscreen=2`, `shader=sharp`, `rcas=70`, `light_360=1`), and new tuning options (`fullscreen=2` fast fullscreen, `light_360`, and `rcas_taps=2|3`).
 - **`better_camera`** (2026-12-22): **fullscreen on wide displays** (VisioPark 1 & 2, hiding the two climate sidebars during camera view with no cropping and an aligned 360° panel at 30 FPS), **double-click Car piano key → Front Camera** on VisioPark 2 (`double_click_camera=1`), fixed VisioPark 1 color artifacts on 360° and zoomed views, and updated defaults for fluid 30 FPS rendering with stronger contrast, vibrance, and limited-range expansion.
@@ -80,6 +86,7 @@ Modules are independent: you can install only the ones you want, in any order, a
 For installers and advanced users, detailed technical references are available in French:
 
 - Camera: [`better_camera/README.md`](better_camera/README.md) · [`better_camera/USER_GUIDE.md`](better_camera/USER_GUIDE.md) · [`better_camera/ARCHITECTURE.md`](better_camera/ARCHITECTURE.md)
+- i-Cockpit dual-screen CarPlay: [`better_icockpit_cp/README.md`](better_icockpit_cp/README.md)
 - Traffic: [`enable-tmc/README.md`](enable-tmc/README.md) · [`enable-tmc/ARCHITECTURE.md`](enable-tmc/ARCHITECTURE.md)
 - CarPlay display: [`extended_carplay/README.md`](extended_carplay/README.md) · [`extended_carplay/ARCHITECTURE.md`](extended_carplay/ARCHITECTURE.md) · [`extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md`](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md)
 - CarPlay sound: [`fix_carplay_sound/README.md`](fix_carplay_sound/README.md)
@@ -98,7 +105,7 @@ For installers and advanced users, detailed technical references are available i
 
 ### Résumé exécutif
 
-**AugmentedNacWave4** regroupe des améliorations optionnelles et réversibles pour les systèmes multimédia **PSA Continental NAC Wave 4**. Chaque amélioration corrige une gêne concrète dans la voiture — qualité de l'image caméra, taille de l'écran CarPlay, volume des voix CarPlay, information trafic ou logos de radios — sans prendre le contrôle du système ni modifier le comportement habituel de la voiture.
+**AugmentedNacWave4** regroupe des améliorations optionnelles et réversibles pour les systèmes multimédia **PSA Continental NAC Wave 4**. Chaque amélioration corrige une gêne concrète dans la voiture — qualité de l'image caméra, taille de l'écran CarPlay, CarPlay double écran dans le combiné i-Cockpit, volume des voix CarPlay, information trafic ou logos de radios — sans prendre le contrôle du système ni modifier le comportement habituel de la voiture.
 
 Le projet repose sur trois engagements :
 
@@ -109,7 +116,7 @@ Le projet repose sur trois engagements :
 > [!WARNING]
 > **Avant de commencer :**
 > - **Unité rootée requise :** votre NAC Wave 4 doit déjà être rooté avec un accès SSH/SFTP.
-> - **Compatibilité firmware :** les modules caméra, trafic et son CarPlay sont vérifiés uniquement pour le firmware **`44.07.33.32_NAC-r0`**. Extended CarPlay est vérifié pour **`44.07.33.32_NAC-r0`** et **`42.03.33.42_NAC-r0`**. Chaque module inclut une vérification de compatibilité à lancer avant l'installation.
+> - **Compatibilité firmware :** les modules caméra, CarPlay double écran i-Cockpit, trafic et son CarPlay sont vérifiés uniquement pour le firmware **`44.07.33.32_NAC-r0`**. Extended CarPlay est vérifié pour **`44.07.33.32_NAC-r0`** et **`42.03.33.42_NAC-r0`**. Chaque module inclut une vérification de compatibilité à lancer avant l'installation.
 > - **Toujours conserver une sauvegarde :** chaque module inclut une procédure de sauvegarde et de rollback pour pouvoir tout annuler à tout moment.
 > - **Langue :** tous les `README.md` sont bilingues, anglais puis français. Les guides techniques d'architecture détaillés restent en français.
 
@@ -120,6 +127,7 @@ Le projet repose sur trois engagements :
 | Module | Ce que vous verrez dans la voiture | Firmware | En savoir plus |
 |---|---|---|---|
 | [`better_camera/`](better_camera/README.md) | **Caméra de stationnement améliorée en plein écran** pour VisioPark 1 et VisioPark 2 : masque les deux bandeaux de climatisation pendant la caméra sans rognage, **rendu net et fluide à 30 FPS constants** (`fullscreen=2`, `sharp`, `rcas=70`), contraste et vibrance renforcés, moins d'artefacts d'entrelacement, vue 360° maintenue active à l'arrêt et **double-clic sur la touche piano Voiture pour ouvrir la caméra avant** (VisioPark 2). Les menus restent intacts. | `44.07.33.32_NAC-r0` | [README](better_camera/README.md) · [Guide utilisateur](better_camera/USER_GUIDE.md) · [Installation et configuration](better_camera/README.md#installation-et-configuration) · [Architecture technique](better_camera/ARCHITECTURE.md) |
+| [`better_icockpit_cp/`](better_icockpit_cp/README.md) | **CarPlay double écran et Turn-by-Turn natif sur combiné i-Cockpit** : projette un flux CarPlay accéléré matériellement dans le combiné Cirocco (vues *Navigation*, *Personnel*, *Popup* et *Conduite / Cadrans*) avec flèches de manœuvre, noms de rues et ETA natifs, ainsi que le tactile haute précision sur l'écran central. Requiert [`extended_carplay`](extended_carplay/README.md). | `44.07.33.32_NAC-r0` | [README](better_icockpit_cp/README.md) · [Installation](better_icockpit_cp/README.md#installation-1) · [Configuration](better_icockpit_cp/README.md#configuration-etcbetter_icockpit_cpconf-1) |
 | [`enable-tmc/`](enable-tmc/README.md) | **Les informations trafic (Pay-TMC) sont de nouveau disponibles** à chaque démarrage, au lieu d'être silencieusement désactivées. Elles s'affichent là où le Pay-TMC FM est diffusé et activé. | `44.07.33.32_NAC-r0` | [README](enable-tmc/README.md) · [Installation](enable-tmc/README.md#installation-1) · [Architecture technique](enable-tmc/ARCHITECTURE.md) |
 | [`extended_carplay/`](extended_carplay/README.md) | **Apple CarPlay occupe tout l'écran 10"** au lieu de laisser deux bandeaux de climatisation — plus de place pour les cartes et les applications. Le bouton physique *Téléphone* ouvre la page principale / le tableau de bord CarPlay au lieu de forcer l'application téléphone. | `44.07.33.32_NAC-r0`, `42.03.33.42_NAC-r0` | [README](extended_carplay/README.md) · [Installation](extended_carplay/README.md#installation-1) · [Architecture technique](extended_carplay/ARCHITECTURE.md) · [Vidéo combiné i-Cockpit](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md) |
 | [`fix_carplay_sound/`](fix_carplay_sound/README.md) | **Siri et le guidage CarPlay sont nettement plus forts** au même réglage de volume, tandis que la musique CarPlay et la voix interne de la voiture restent inchangées. | `44.07.33.32_NAC-r0` | [README](fix_carplay_sound/README.md) · [Installation](fix_carplay_sound/README.md#installation-1) |
@@ -134,6 +142,9 @@ Photos prises dans un vrai NAC Wave 4 :
 | Aperçu | Module concerné |
 |---|---|
 | <a href="screenshots/better_camera2.png"><img src="screenshots/better_camera2.png" alt="Better Camera plein écran" width="320"></a> | [`better_camera`](better_camera/README.md) — caméra de stationnement plein écran sans les bandeaux de climatisation, avec panneau 360° |
+| <a href="screenshots/better-icockpit-cp-gmap2.jpg"><img src="screenshots/better-icockpit-cp-gmap2.jpg" alt="Better i-Cockpit CarPlay vue Navigation" width="320"></a> | [`better_icockpit_cp`](better_icockpit_cp/README.md) — CarPlay double écran en vue *Navigation* avec guidage Turn-by-Turn et ETA natifs |
+| <a href="screenshots/better-icockpit-cp-gmap1.jpg"><img src="screenshots/better-icockpit-cp-gmap1.jpg" alt="Better i-Cockpit CarPlay vue Personnel" width="320"></a> | [`better_icockpit_cp`](better_icockpit_cp/README.md) — CarPlay double écran en vue *Personnel* avec Turn-by-Turn natif |
+| <a href="screenshots/better-icockpit-cp-gmap-popup.jpg"><img src="screenshots/better-icockpit-cp-gmap-popup.jpg" alt="Better i-Cockpit CarPlay vue Popup" width="320"></a> | [`better_icockpit_cp`](better_icockpit_cp/README.md) — CarPlay double écran en vue *Popup* avec Turn-by-Turn natif |
 | <a href="screenshots/extended_carplay.jpeg"><img src="screenshots/extended_carplay.jpeg" alt="Extended CarPlay plein écran" width="320"></a> | [`extended_carplay`](extended_carplay/README.md) — CarPlay plein écran |
 | <a href="screenshots/new_radio_icons.jpeg"><img src="screenshots/new_radio_icons.jpeg" alt="Nouveaux logos radio" width="320"></a> | [`new_radio_icons`](new_radio_icons/README.md) — logos des radios françaises |
 
@@ -142,6 +153,8 @@ Dossier des captures : [`screenshots/`](screenshots/)
 ---
 
 ### Derniers changements
+
+- **`better_icockpit_cp`** (24/12/2026) : première version — **CarPlay double écran et Turn-by-Turn natif sur combiné i-Cockpit** (`44.07.33.32_NAC-r0`, combiné Cirocco). Pipeline 100 % matériel double VPU H.264 + Vivante GLES2 zero-copy jusqu'à 60 FPS, adaptation dynamique aux vues *Navigation*, *Personnel*, *Popup* et *Conduite / Cadrans* (masquage automatique en vue *Cadrans* hors manœuvre imminente), export natif des flèches Turn-by-Turn, noms de rues et ETA vers le combiné, et tactile haute précision sur l'écran central.
 
 - **`better_camera`** (23/12/2026) : **amélioration massive de la vitesse (jusqu'à +50 % de FPS — 30 FPS constants en plein écran)** sur VisioPark 2 (passage de 15–20 FPS à 30 FPS constants même avec la netteté et la colorimétrie complète activées), nouveaux réglages par défaut (`fullscreen=2`, `shader=sharp`, `rcas=70`, `light_360=1`), et nouvelles options (`fullscreen=2` plein écran rapide, `light_360` et `rcas_taps=2|3`).
 - **`better_camera`** (22/12/2026) : **plein écran sur dalle large** (VisioPark 1 et 2, masquage des deux bandeaux de climatisation pendant la caméra sans rognage avec panneau 360° aligné à 30 FPS), **double-clic sur la touche piano Voiture → Caméra avant** sur VisioPark 2 (`double_click_camera=1`), correction des défauts de couleurs VisioPark 1 sur les vues 360° et zoomée, et nouveaux réglages par défaut pour un rendu fluide à 30 FPS avec contraste, vibrance et extension de plage limitée renforcés.
@@ -172,6 +185,7 @@ Les modules sont indépendants : vous pouvez installer uniquement ceux que vous 
 Pour les installateurs et utilisateurs avancés, les références techniques détaillées sont disponibles en français :
 
 - Caméra : [`better_camera/README.md`](better_camera/README.md) · [`better_camera/USER_GUIDE.md`](better_camera/USER_GUIDE.md) · [`better_camera/ARCHITECTURE.md`](better_camera/ARCHITECTURE.md)
+- CarPlay double écran i-Cockpit : [`better_icockpit_cp/README.md`](better_icockpit_cp/README.md)
 - Trafic : [`enable-tmc/README.md`](enable-tmc/README.md) · [`enable-tmc/ARCHITECTURE.md`](enable-tmc/ARCHITECTURE.md)
 - CarPlay plein écran : [`extended_carplay/README.md`](extended_carplay/README.md) · [`extended_carplay/ARCHITECTURE.md`](extended_carplay/ARCHITECTURE.md) · [`extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md`](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md)
 - Son CarPlay : [`fix_carplay_sound/README.md`](fix_carplay_sound/README.md)
