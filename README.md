@@ -42,7 +42,9 @@ Photos taken in a real NAC Wave 4:
 | Preview | Related module |
 |---|---|
 | <a href="screenshots/better_camera.jpg"><img src="screenshots/better_camera.jpg" alt="Better Camera split view" width="320"></a> | [`better_camera`](better_camera/README.md) — live split comparison of the enhanced parking camera |
+| <a href="screenshots/better_camera2.png"><img src="screenshots/better_camera2.png" alt="Better Camera fullscreen view" width="320"></a> | [`better_camera`](better_camera/README.md) — fullscreen parking camera without climate sidebars, with 360° panel |
 | <a href="screenshots/extended_carplay.jpeg"><img src="screenshots/extended_carplay.jpeg" alt="Extended CarPlay full screen" width="320"></a> | [`extended_carplay`](extended_carplay/README.md) — full-screen CarPlay |
+| [🎥 Watch video (`extended-carplay2.mov`)](screenshots/extended-carplay2.mov) | [`extended_carplay`](extended_carplay/README.md) — full-screen CarPlay demo video |
 | <a href="screenshots/new_radio_icons.jpeg"><img src="screenshots/new_radio_icons.jpeg" alt="New radio icons" width="320"></a> | [`new_radio_icons`](new_radio_icons/README.md) — French radio station logos |
 
 Screenshot directory: [`screenshots/`](screenshots/)
@@ -134,7 +136,9 @@ Photos prises dans un vrai NAC Wave 4 :
 | Aperçu | Module concerné |
 |---|---|
 | <a href="screenshots/better_camera.jpg"><img src="screenshots/better_camera.jpg" alt="Comparaison Better Camera" width="320"></a> | [`better_camera`](better_camera/README.md) — comparaison en direct de la caméra de stationnement améliorée |
+| <a href="screenshots/better_camera2.png"><img src="screenshots/better_camera2.png" alt="Better Camera plein écran" width="320"></a> | [`better_camera`](better_camera/README.md) — caméra de stationnement plein écran sans les bandeaux de climatisation, avec panneau 360° |
 | <a href="screenshots/extended_carplay.jpeg"><img src="screenshots/extended_carplay.jpeg" alt="Extended CarPlay plein écran" width="320"></a> | [`extended_carplay`](extended_carplay/README.md) — CarPlay plein écran |
+| [🎥 Voir la vidéo (`extended-carplay2.mov`)](screenshots/extended-carplay2.mov) | [`extended_carplay`](extended_carplay/README.md) — vidéo de démonstration de CarPlay plein écran |
 | <a href="screenshots/new_radio_icons.jpeg"><img src="screenshots/new_radio_icons.jpeg" alt="Nouveaux logos radio" width="320"></a> | [`new_radio_icons`](new_radio_icons/README.md) — logos des radios françaises |
 
 Dossier des captures : [`screenshots/`](screenshots/)

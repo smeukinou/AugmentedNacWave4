@@ -28,9 +28,10 @@
 - **Everything else unchanged:** HD navigation, parking cameras, Android Auto, the browser, and other functions continue to work normally.
 - **Fully reversible:** rollback restores the original screen layout and button behaviour.
 
-### Screenshot
+### Screenshot & video
 
 - [screenshots/extended_carplay.jpeg](../screenshots/extended_carplay.jpeg) — full-screen CarPlay on the 10" Wide-HD display.
+- [screenshots/extended-carplay2.mov](../screenshots/extended-carplay2.mov) — demo video of full-screen CarPlay on the 10" Wide-HD display.
 
 ### Good to know
 
@@ -146,9 +147,10 @@ reboot
 - **Tout le reste inchangé :** la navigation HD, les caméras de stationnement, Android Auto, le navigateur et les autres fonctions continuent de fonctionner normalement.
 - **Entièrement réversible :** le rollback restaure la disposition d'écran et le comportement des boutons d'origine.
 
-### Capture d'écran
+### Capture d'écran et vidéo
 
 - [screenshots/extended_carplay.jpeg](../screenshots/extended_carplay.jpeg) — CarPlay plein écran sur l'écran 10" Wide-HD.
+- [screenshots/extended-carplay2.mov](../screenshots/extended-carplay2.mov) — vidéo de démonstration de CarPlay plein écran sur l'écran 10" Wide-HD.
 
 ### Bon à savoir
 

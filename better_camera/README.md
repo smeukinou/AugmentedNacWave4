@@ -46,13 +46,18 @@
 - **VisioPark 1:** higher-resolution view and 360° view kept active at standstill.
 - **VisioPark 2:** improved rendering of the external camera feed.
 
-### Screenshot
+### Screenshots
 
 Real capture in a NAC Wave 4, with the live split comparison (the yellow vertical line separates the original feed on the left from the enhanced rendering on the right):
 
 ![Better Camera split view in a real NAC Wave 4](../screenshots/better_camera.jpg)
 
+Fullscreen mode on a wide display (climate sidebars hidden, 360° panel on the right):
+
+![Better Camera fullscreen view in a real NAC Wave 4](../screenshots/better_camera2.png)
+
 - [screenshots/better_camera.jpg](../screenshots/better_camera.jpg)
+- [screenshots/better_camera2.png](../screenshots/better_camera2.png)
 - See the [screenshots gallery](../screenshots/) and the visual comparison boards in [`examples/`](examples/):
   - [vp1_comparison_grid.png](examples/vp1_comparison_grid.png)
   - [vp2_comparison_grid.png](examples/vp2_comparison_grid.png)
@@ -214,13 +219,18 @@ reboot
 - **VisioPark 1 :** vue en meilleure résolution et vue 360° maintenue active à l'arrêt.
 - **VisioPark 2 :** meilleur rendu du flux de la caméra externe.
 
-### Capture d'écran
+### Captures d'écran
 
 Capture réelle dans un NAC Wave 4, avec la comparaison en direct en mode split (la ligne verticale jaune sépare le flux d'origine à gauche du rendu amélioré à droite) :
 
 ![Comparaison Better Camera dans un vrai NAC Wave 4](../screenshots/better_camera.jpg)
 
+Mode plein écran sur dalle large (bandeaux de climatisation masqués, panneau 360° à droite) :
+
+![Better Camera plein écran dans un vrai NAC Wave 4](../screenshots/better_camera2.png)
+
 - [screenshots/better_camera.jpg](../screenshots/better_camera.jpg)
+- [screenshots/better_camera2.png](../screenshots/better_camera2.png)
 - Voir la [galerie de captures](../screenshots/) et les planches comparatives dans [`examples/`](examples/) :
   - [vp1_comparison_grid.png](examples/vp1_comparison_grid.png)
   - [vp2_comparison_grid.png](examples/vp2_comparison_grid.png)
