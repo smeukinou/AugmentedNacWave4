@@ -1773,6 +1773,24 @@
     "raw_key": "DAB_1459",
     "source": "reuse_name"
   },
+  "1A45": {
+    "name": "ENERGY",
+    "muxes": 1,
+    "raw_key": "DAB_1A45",
+    "source": "override_radiode",
+    "matched": "radiode:energymuenchen",
+    "url": "https://station-images-prod.radio-assets.com/300/energymuenchen.png?version=1f4ff8463feba179b5e7d2acaad97f20c63b798b",
+    "size": [
+      300,
+      214
+    ],
+    "crop": [
+      0,
+      0,
+      300,
+      214
+    ]
+  },
   "1A64": {
     "name": "ERF Plus",
     "muxes": 1,

@@ -64,10 +64,49 @@ def rounded_mask(w: int, h: int) -> Image.Image:
     return mask
 
 
-def render_256_rgba(src_path: Path, light_tile_for_dark: bool = False) -> Image.Image:
+def border_colour(rgb: Image.Image) -> tuple[int, int, int]:
+    """Most common colour on the outer edge of an opaque image (its background)."""
+    w, h = rgb.size
+    edge = [rgb.getpixel((x, y)) for x in range(w) for y in (0, h - 1)]
+    edge += [rgb.getpixel((x, y)) for y in range(h) for x in (0, w - 1)]
+    # Quantise a little so JPEG noise does not split the background colour.
+    buckets: dict[tuple[int, int, int], list[tuple[int, int, int]]] = {}
+    for px in edge:
+        buckets.setdefault((px[0] // 8, px[1] // 8, px[2] // 8), []).append(px)
+    # The exact colour seen most often inside the most common bucket.
+    best = max(buckets.values(), key=len)
+    return max(set(best), key=best.count)
+
+
+def render_full_tile(im: Image.Image, transparent: bool, rgba: Image.Image) -> Image.Image:
+    """Opaque 256x256 tile filled edge to edge, square corners (firmware look)."""
+    if not transparent:
+        rgb = rgba.convert("RGB")
+        if rgb.width != rgb.height:
+            # Pad a rectangular logo to a square with its own background colour.
+            side = max(rgb.size)
+            square = Image.new("RGB", (side, side), border_colour(rgb))
+            square.paste(rgb, ((side - rgb.width) // 2, (side - rgb.height) // 2))
+            rgb = square
+        return rgb.resize((SIZE, SIZE), Image.Resampling.LANCZOS).convert("RGBA")
+    # Transparent logo: crop to its visible part and put it on a full opaque tile,
+    # white behind dark logos, the radio screen's dark blue behind light ones.
+    bbox = rgba.getchannel("A").getbbox()
+    logo = rgba.crop(bbox) if bbox else rgba
+    bg = (255, 255, 255, 255) if is_mostly_dark(logo) else DARK_BG + (255,)
+    logo = fit(logo, SIZE - 2 * TILE_PADDING)
+    canvas = Image.new("RGBA", (SIZE, SIZE), bg)
+    canvas.alpha_composite(logo, ((SIZE - logo.width) // 2, (SIZE - logo.height) // 2))
+    return canvas
+
+
+def render_256_rgba(src_path: Path, light_tile_for_dark: bool = False, full_tile: bool = False) -> Image.Image:
     im = Image.open(src_path)
     transparent = has_transparency(im)
     rgba = im.convert("RGBA")
+
+    if full_tile:
+        return render_full_tile(im, transparent, rgba)
 
     if transparent and light_tile_for_dark and is_mostly_dark(rgba):
         # Dark logo on transparent background: place it on a white rounded tile.
@@ -134,7 +173,7 @@ def main() -> None:
             raw_path = find_raw_file(country, canonical)
             if raw_path is None:
                 return None
-            rendered_cache[canonical] = render_256_rgba(raw_path, country.light_tile_for_dark)
+            rendered_cache[canonical] = render_256_rgba(raw_path, country.light_tile_for_dark, country.full_tile)
         return rendered_cache[canonical]
 
     for pi, logo_key in pi_rows:

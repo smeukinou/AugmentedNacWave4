@@ -256,7 +256,7 @@ LABEL_OVERRIDES: dict[str, tuple[str, str] | None] = {
     "rock fm": None,
     "charivari wue": None,        # Radio Charivari Würzburg, not on radio.de
     "charivari ro": None,         # Radio Charivari Rosenheim, not on radio.de
-    "energy": None,               # national ENERGY: radio.de only has city versions
+    "energy": ("radiode", "energymuenchen"),  # national ENERGY: radio.de only has city versions; city bar cropped off (RAW_CROPS)
     "radiorusselsheim": None,     # radio.de image is a photo, not the logo
     "eins": None,                 # radio.de match is a street-sign photo
 }
@@ -446,7 +446,28 @@ def wiki_image(title: str) -> str | None:
     return None
 
 
+# Raw logos cut to a part of the downloaded image: raw key -> (left, top, right, bottom),
+# in pixels of the downloaded image.
+RAW_CROPS: dict[str, tuple[int, int, int, int]] = {
+    # National ENERGY (5C): the ENERGY Muenchen logo above its "MUENCHEN / HIT MUSIC ONLY" bar.
+    "DAB_1A45": (0, 0, 300, 214),
+}
+
+
 def save_raw(key: str, url: str) -> dict | None:
+    info = _save_raw(key, url)
+    if info and key in RAW_CROPS:
+        path = next(RAW_DIR.glob(f"{key}.*"))
+        im = Image.open(path)
+        im.load()
+        im = im.crop(RAW_CROPS[key])
+        path.unlink()
+        im.save(RAW_DIR / f"{key}.png")
+        info = {**info, "crop": list(RAW_CROPS[key]), "size": list(im.size)}
+    return info
+
+
+def _save_raw(key: str, url: str) -> dict | None:
     if url.startswith("stock:"):
         pi = url[len("stock:"):]
         for old in RAW_DIR.glob(f"{key}.*"):

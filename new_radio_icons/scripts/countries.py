@@ -30,6 +30,9 @@ class Country:
     light_tile_for_dark: bool = False
     # When no downloaded logo exists for a stock code, keep the firmware's own files.
     keep_stock_fallback: bool = False
+    # Fill the whole 256x256 tile edge to edge with square corners, like the firmware's
+    # own logos, instead of a rounded logo with a 14 px margin (the FRA look).
+    full_tile: bool = False
 
     @property
     def out_dir(self) -> Path:
@@ -64,6 +67,7 @@ COUNTRIES = {
         manifest=MODULE_ROOT / "extra_dab_sids_DEU.json",
         light_tile_for_dark=True,
         keep_stock_fallback=True,
+        full_tile=True,
     ),
 }
 
