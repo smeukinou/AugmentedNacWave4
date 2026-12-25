@@ -1,0 +1,4242 @@
+{
+  "100D": {
+    "name": "Schwarzwaldradio",
+    "muxes": 1,
+    "raw_key": "DAB_100D",
+    "source": "radiode",
+    "matched": "Schwarzwaldradio",
+    "url": "https://station-images-prod.radio-assets.com/630/schwarzwaldradio.png?version=51c81762462726efbb438b4ff622d7bc0ac14ada",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "100F": {
+    "name": "bigFM",
+    "muxes": 2,
+    "raw_key": "STOCK_D3A9",
+    "source": "reuse_prefix"
+  },
+  "1014": {
+    "name": "egoFM",
+    "muxes": 11,
+    "raw_key": "DAB_1014",
+    "source": "radiode",
+    "matched": "egoFM",
+    "url": "https://station-images-prod.radio-assets.com/300/egofm.png?version=748dcf87f1bd967201a92c0f8d1c623ffa659fa6",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1016": {
+    "name": "M94.5",
+    "muxes": 1,
+    "raw_key": "DAB_1016",
+    "source": "radiode",
+    "matched": "M94.5",
+    "url": "https://station-images-prod.radio-assets.com/300/m945.png?version=0b6d22e5f42c00eb37d31a482d03a373edc1693c",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1019": {
+    "name": "RADIO MUENCHEN",
+    "muxes": 1,
+    "raw_key": "DAB_1019",
+    "source": "radiode",
+    "matched": "Radio München",
+    "url": "https://station-images-prod.radio-assets.com/630/radiomuenchen.png?version=212e0595882c92c3ec3f984d1328929f37edb679",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "101A": {
+    "name": "ENERGY MUENCHEN",
+    "muxes": 1,
+    "raw_key": "DAB_101A",
+    "source": "radiode",
+    "matched": "ENERGY München",
+    "url": "https://station-images-prod.radio-assets.com/300/energymuenchen.png?version=1f4ff8463feba179b5e7d2acaad97f20c63b798b",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "101B": {
+    "name": "95.5 CHARIVARI",
+    "muxes": 1,
+    "raw_key": "DAB_101B",
+    "source": "radiode",
+    "matched": "95.5 Charivari ",
+    "url": "https://station-images-prod.radio-assets.com/630/955charivari.png?version=93c25de55a948c7e76cc5fd0442efed836073fef",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "101C": {
+    "name": "RADIO F",
+    "muxes": 1,
+    "raw_key": "DAB_101C",
+    "source": "radiobrowser",
+    "matched": "RADIO F",
+    "url": "https://www.radiof.de/storage/thumbs/192x192/r:1724681814/mwh1oliy10hrm.png",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "101D": {
+    "name": "RADIO 2DAY",
+    "muxes": 1,
+    "raw_key": "DAB_101D",
+    "source": "radiode",
+    "matched": "Radio 2Day",
+    "url": "https://station-images-prod.radio-assets.com/300/radio2day.png?version=d12d3a6ecca88cd24c9a508f6047737d1f557e76",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "101E": {
+    "name": "Gong 96.3",
+    "muxes": 1,
+    "raw_key": "DAB_101E",
+    "source": "radiode",
+    "matched": "Radio Gong 96.3",
+    "url": "https://station-images-prod.radio-assets.com/630/radiogong.png?version=4f6d61bb8f4b81c8af02c25377a53ab06c1e5004",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1021": {
+    "name": "Radio Paradiso",
+    "muxes": 1,
+    "raw_key": "DAB_1021",
+    "source": "radiode",
+    "matched": "Radio Paradiso NRW",
+    "url": "https://station-images-prod.radio-assets.com/630/paradisonrw.jpeg?version=20927176179ea7d0eff0a0b6e6263df3eede4f8f",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1024": {
+    "name": "98.8 KISS FM",
+    "muxes": 2,
+    "other_names": [
+      "KISS FM"
+    ],
+    "raw_key": "DAB_1024",
+    "source": "override_radiode",
+    "matched": "radiode:kissfmberlin",
+    "url": "https://station-images-prod.radio-assets.com/630/kissfmberlin.png?version=36d21cdc5736776ef9642ded6f6a040018092a89",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "102A": {
+    "name": "PELI ONE",
+    "muxes": 3,
+    "other_names": [
+      "PELI ONE Urban"
+    ],
+    "raw_key": "DAB_102A",
+    "source": "radiode",
+    "matched": "Peli One",
+    "url": "https://station-images-prod.radio-assets.com/630/pelione.png?version=28dec95b10bcf403f54fb7701e295ca835a36bad",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "102B": {
+    "name": "Metropol FM",
+    "muxes": 8,
+    "raw_key": "DAB_102B",
+    "source": "radiode",
+    "matched": "Metropol FM Hamburg",
+    "url": "https://station-images-prod.radio-assets.com/630/metropolfmhamburg.png?version=c40e120a89dc17df14a84873fb319d7dce49eade",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "103B": {
+    "name": "RADIO POTSDAM",
+    "muxes": 1,
+    "raw_key": "DAB_103B",
+    "source": "radiode",
+    "matched": "Radio Potsdam",
+    "url": "https://station-images-prod.radio-assets.com/300/radiopotsdam.png?version=c3a8ab4751597344acce92e110e1ae545a973d29",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1054": {
+    "name": "FSK Hamburg",
+    "muxes": 1,
+    "raw_key": "DAB_1054",
+    "source": "override_radiode",
+    "matched": "radiode:fsk",
+    "url": "https://station-images-prod.radio-assets.com/630/fsk.png?version=8805838c766a2bd96e36bd64bf137ac7195e99c0",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1056": {
+    "name": "TIDE.radio",
+    "muxes": 1,
+    "raw_key": "DAB_1056",
+    "source": "radiobrowser",
+    "matched": "TIDE.radio",
+    "url": "https://www.tidenet.de/assets/icons/android-icon-192x192.png",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "1057": {
+    "name": "80s80s",
+    "muxes": 1,
+    "raw_key": "DAB_1057",
+    "source": "radiode",
+    "matched": "80s80s",
+    "url": "https://station-images-prod.radio-assets.com/630/80s80s.jpeg?version=84b73ddad33a66adeadc503caaad0bbb6d226341",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "105B": {
+    "name": "ANTENNE-SYLT",
+    "muxes": 1,
+    "raw_key": "DAB_105B",
+    "source": "radiode",
+    "matched": "Antenne Sylt",
+    "url": "https://station-images-prod.radio-assets.com/300/antennesylt.png?version=96689f11df6105de4717270f38c8041483a86f6e",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1069": {
+    "name": "Radio Frankfurt",
+    "muxes": 1,
+    "raw_key": "DAB_1069",
+    "source": "radiode",
+    "matched": "Radio Frankfurt 95.1",
+    "url": "https://station-images-prod.radio-assets.com/630/radiofrankfurt.png?version=9617af88c70fce84a4b59c6f405f852089e41554",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1072": {
+    "name": "98.6 charivari",
+    "muxes": 1,
+    "raw_key": "DAB_1072",
+    "source": "radiode",
+    "matched": "98.6 charivari",
+    "url": "https://station-images-prod.radio-assets.com/300/charivari986.png?version=649f26b511d8fd10df4e4362bac0a67082896820",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1073": {
+    "name": "LOHRO",
+    "muxes": 1,
+    "raw_key": "DAB_1073",
+    "source": "radiode",
+    "matched": "LOHRO",
+    "url": "https://station-images-prod.radio-assets.com/300/lohro.png?version=50c0420bbdbf2e204daf933b19b33a93c3f41890",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1082": {
+    "name": "Okerwelle",
+    "muxes": 1,
+    "raw_key": "DAB_1082",
+    "source": "radiode",
+    "matched": "Radio Okerwelle",
+    "url": "https://station-images-prod.radio-assets.com/300/radiookerwelle.png?version=1f48f5a2ee747645bb8e0a3ba5400c07e5894f17",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1083": {
+    "name": "Leibniz.fm",
+    "muxes": 2,
+    "other_names": [
+      "Radio Jade"
+    ],
+    "raw_key": "DAB_1083",
+    "source": "radiode",
+    "matched": "leibniz.fm",
+    "url": "https://station-images-prod.radio-assets.com/630/leibnizfm.png?version=17b70277db9c362f83442a381da10d13cad7e463",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1085": {
+    "name": "Radio Ostfriesl.",
+    "muxes": 1,
+    "raw_key": "DAB_1085",
+    "source": "radiode",
+    "matched": "Radio Ostfriesland",
+    "url": "https://station-images-prod.radio-assets.com/300/radioostfriesland.png?version=58ad7591f1da5e4efc7f01a43fd113cadf0c552a",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1086": {
+    "name": "OS-Radio 104,8",
+    "muxes": 1,
+    "raw_key": "DAB_1086",
+    "source": "radiode",
+    "matched": "osradio 104,8",
+    "url": "https://station-images-prod.radio-assets.com/630/osradio.png?version=3e4e6e44b56025a5cd38ed187e181dd5476c848f",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1088": {
+    "name": "StadtRadio Goe",
+    "muxes": 1,
+    "raw_key": "DAB_1088",
+    "source": "override_radiode",
+    "matched": "radiode:stadtradiogoettingen",
+    "url": "https://station-images-prod.radio-assets.com/300/stadtradiogoettingen.png?version=a58d950549dddd0fe943d366d0414843a16976d8",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "108B": {
+    "name": "ANTENNE SCHLAGER",
+    "muxes": 2,
+    "raw_key": "DAB_108B",
+    "source": "radiode",
+    "matched": "Antenne Schlager",
+    "url": "https://station-images-prod.radio-assets.com/630/antenneschlager.jpeg?version=8786f7cb33d8ae3e63ae8b6a0f5086044e972cc4",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "109D": {
+    "name": "DOMRADIO",
+    "muxes": 2,
+    "raw_key": "DAB_109D",
+    "source": "radiode",
+    "matched": "domradio.de",
+    "url": "https://station-images-prod.radio-assets.com/300/domradio.png?version=7b6f7ec91d10ee892d9036d53689246f2157f411",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "10A7": {
+    "name": "#MUSICSTAR*",
+    "muxes": 1,
+    "raw_key": "DAB_10A7",
+    "source": "radiode",
+    "matched": "Radio MusicStar - Region Rhein-Nahe",
+    "url": "https://station-images-prod.radio-assets.com/630/radiomusicstar.jpeg?version=9d24ee86daf7bca220f9cf052bd4ebf21f2b64cb",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "10AB": {
+    "name": "NOVUMfm",
+    "muxes": 1,
+    "raw_key": "DAB_10AB",
+    "source": "radiode",
+    "matched": "NOVUMfm",
+    "url": "https://station-images-prod.radio-assets.com/630/novumfm.png?version=b11200321cb22b7ba675eac82043d0cde1ee7c7a",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "10AC": {
+    "name": "Radio Rhein FM",
+    "muxes": 1,
+    "raw_key": "DAB_10AC",
+    "source": "radiode",
+    "matched": "Radio RheinFM",
+    "url": "https://station-images-prod.radio-assets.com/630/rheinfm.png?version=1be0d81e1b3959c2abe13b9c51b5e03d4be024a4",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "10AF": {
+    "name": "Studio Nahe",
+    "muxes": 1,
+    "raw_key": "DAB_10AF",
+    "source": "radiode",
+    "matched": "Studio-Nahe",
+    "url": "https://station-images-prod.radio-assets.com/300/studionahe.png?version=8a613dceb5922c4b8f3359cbca735baa105e4a9e",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "10B2": {
+    "name": "JAM FM",
+    "muxes": 13,
+    "raw_key": "DAB_10B2",
+    "source": "override_wiki",
+    "matched": "wiki:Jam FM",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Jam_FM_Logo_2014.svg/960px-Jam_FM_Logo_2014.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      319
+    ]
+  },
+  "10C1": {
+    "name": "detektor.fm Wort",
+    "muxes": 1,
+    "raw_key": "DAB_10C1",
+    "source": "radiode",
+    "matched": "detektor.fm Wort",
+    "url": "https://station-images-prod.radio-assets.com/630/detektorfm.png?version=fafe223491cded9320784921b483406cb1d7128e",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "10C3": {
+    "name": "SCHLAGERPARADIES",
+    "muxes": 1,
+    "raw_key": "DAB_10C3",
+    "source": "radiode",
+    "matched": "Schlagerparadies",
+    "url": "https://station-images-prod.radio-assets.com/630/schlagerparadies.jpeg?version=494fa3990a7af6e0002742c6c20c801e90c79ecb",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "10C6": {
+    "name": "Leipzig 2",
+    "muxes": 1,
+    "raw_key": "DAB_10C6",
+    "source": "radiode",
+    "matched": "Radio Leipzig 2",
+    "url": "https://station-images-prod.radio-assets.com/630/radioleipzig2.png?version=e682682a7797eed8701d35a845f6796f7edefd62",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "10C9": {
+    "name": "mephisto 97.6",
+    "muxes": 1,
+    "raw_key": "DAB_10C9",
+    "source": "override_wiki",
+    "matched": "wiki:Mephisto 97.6",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Mephisto976.jpg?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": [
+      200,
+      200
+    ]
+  },
+  "10CA": {
+    "name": "SACHSEN eins L",
+    "muxes": 1,
+    "raw_key": "BRAND_SACHSEN_EINS",
+    "source": "reuse_prefix"
+  },
+  "10CE": {
+    "name": "InPulz Radio",
+    "muxes": 1,
+    "raw_key": "DAB_10CE",
+    "source": "radiode",
+    "matched": "Inpulz Dein Stadtradio für Freiberg",
+    "url": "https://station-images-prod.radio-assets.com/630/inpulz.png?version=df52ebbdb383b1400f17d08699f20495d2ec931a",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1218": {
+    "name": "Absolut TOP 2000",
+    "muxes": 1,
+    "raw_key": "DAB_1218",
+    "source": "radiode",
+    "matched": "Absolut TOP 2000er",
+    "url": "https://station-images-prod.radio-assets.com/630/absoluttop.jpeg?version=f7a58afbde9712ccf3ca994aecc04fb580ddd776",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1219": {
+    "name": "Absolut BELLA",
+    "muxes": 1,
+    "raw_key": "DAB_1219",
+    "source": "radiode",
+    "matched": "Absolut Bella",
+    "url": "https://station-images-prod.radio-assets.com/630/absolutbella.png?version=2286289076bfedd6fb8122762d426752a884af81",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "121A": {
+    "name": "Absolut CLASSICS",
+    "muxes": 1,
+    "raw_key": "DAB_121A",
+    "source": "radiode",
+    "matched": "Absolut CLASSICS",
+    "url": "https://station-images-prod.radio-assets.com/630/absolutoldieclassics.png?version=00a4f7da0e5f03a010568cab49d47c2e84fe2727",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "121B": {
+    "name": "ROCK ANTENNE",
+    "muxes": 1,
+    "raw_key": "DAB_121B",
+    "source": "radiode",
+    "matched": "ROCK ANTENNE",
+    "url": "https://station-images-prod.radio-assets.com/630/rockantenne.png?version=b8481496800b9238b74aeab1b2868fc2af92c717",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "121C": {
+    "name": "Absolut GERMANY",
+    "muxes": 1,
+    "raw_key": "DAB_121C",
+    "source": "radiode",
+    "matched": "Absolut Germany",
+    "url": "https://station-images-prod.radio-assets.com/630/absolutgermany.png?version=807ca56a0ab597f14da93a2ffca6d2a7a4b60338",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "121D": {
+    "name": "8090er OLDIE ANT",
+    "muxes": 1,
+    "raw_key": "BRAND_OLDIE_ANTENNE",
+    "source": "reuse_prefix"
+  },
+  "1229": {
+    "name": "RTL RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_1229",
+    "source": "radiobrowser",
+    "matched": "RTL RADIO",
+    "url": "https://static.rtlradio.de/img/3633/1702670/949000/o/480/480/rtl_radio_feel_good_1600x1600_live_dbhaz.png",
+    "size": [
+      480,
+      480
+    ]
+  },
+  "122A": {
+    "name": "NOSTALGIE",
+    "muxes": 1,
+    "raw_key": "DAB_122A",
+    "source": "override_radiode",
+    "matched": "radiode:nostalgiede",
+    "url": "https://station-images-prod.radio-assets.com/630/nostalgiede.png?version=75d0dfc528cdb9433cc36f2acea902ee22055da2",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1258": {
+    "name": "Beats Radio",
+    "muxes": 1,
+    "raw_key": "DAB_1258",
+    "source": "radiode",
+    "matched": "Beats Radio",
+    "url": "https://station-images-prod.radio-assets.com/630/klassikradiobeats.jpeg?version=e0ebb80df1f505f5d04d212abff5f6c82ff576cb",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1259": {
+    "name": "AIDAradio",
+    "muxes": 1,
+    "raw_key": "DAB_1259",
+    "source": "radiode",
+    "matched": "AIDAradio",
+    "url": "https://station-images-prod.radio-assets.com/630/aidaradio.png?version=2621fd2ae232efdc10603b9045f186d801bdc04a",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1298": {
+    "name": "TOGGO Radio",
+    "muxes": 1,
+    "raw_key": "DAB_1298",
+    "source": "radiode",
+    "matched": "TOGGO Radio",
+    "url": "https://station-images-prod.radio-assets.com/630/toggo.png?version=72e8b59f5255b28f79562eef29d935de5bcce95c",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1299": {
+    "name": "Brillux Radio",
+    "muxes": 1,
+    "raw_key": "DAB_1299",
+    "source": "radiode",
+    "matched": "Brillux Radio",
+    "url": "https://station-images-prod.radio-assets.com/630/brilluxradio.png?version=77616cfc0eb47b852dda2978c6cfb4f0a6b6f00b",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "12C8": {
+    "name": "BALLERMANN RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_12C8",
+    "source": "radiode",
+    "matched": "Ballermann Radio",
+    "url": "https://station-images-prod.radio-assets.com/630/ballermannradio.jpeg?version=1",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "12E9": {
+    "name": "90s90s",
+    "muxes": 1,
+    "raw_key": "DAB_12E9",
+    "source": "override_wiki",
+    "matched": "wiki:90s90s",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/90s90s_Logo_2017.svg/960px-90s90s_Logo_2017.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      960
+    ]
+  },
+  "1309": {
+    "name": "ENERGY Stuttgart",
+    "muxes": 1,
+    "raw_key": "DAB_1309",
+    "source": "radiode",
+    "matched": "ENERGY Stuttgart",
+    "url": "https://station-images-prod.radio-assets.com/300/energystuttgart.png?version=e579c82b74e0c5684534e217e0e006970cd10f72",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "130A": {
+    "name": "DIE NEUE 107.7",
+    "muxes": 1,
+    "raw_key": "DAB_130A",
+    "source": "override_radiode",
+    "matched": "radiode:dieneue1077",
+    "url": "https://station-images-prod.radio-assets.com/300/dieneue1077rockpop.png?version=72ee10a987537fb5c4617e0d2885965ffa971e92",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "131A": {
+    "name": "MEGARADIOmix",
+    "muxes": 8,
+    "other_names": [
+      "MEGARADIOmix.de"
+    ],
+    "raw_key": "DAB_131A",
+    "source": "radiode",
+    "matched": "MEGARADIOmix",
+    "url": "https://station-images-prod.radio-assets.com/630/megaradiomix.png?version=927e2cd4e40d492b3b84146070fb8da4b055a41e",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "131B": {
+    "name": "HASHTAG+",
+    "muxes": 1,
+    "raw_key": "DAB_131B",
+    "source": "radiode",
+    "matched": "radio hashtag+",
+    "url": "https://station-images-prod.radio-assets.com/630/radiohashtagplus.png?version=5a9b260122ef867c5c4fdaa72d0957c1ac0d6358",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "131F": {
+    "name": "AllgäuHIT",
+    "muxes": 1,
+    "raw_key": "DAB_131F",
+    "source": "radiode",
+    "matched": "AllgäuHIT",
+    "url": "https://station-images-prod.radio-assets.com/630/allgaeuhit.jpeg?version=350d4a41918d01e6eae26054094af105a34709e7",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "132F": {
+    "name": "ENERGY BERLIN",
+    "muxes": 2,
+    "other_names": [
+      "ENERGY HAMBURG"
+    ],
+    "raw_key": "DAB_132F",
+    "source": "radiode",
+    "matched": "ENERGY Berlin",
+    "url": "https://station-images-prod.radio-assets.com/300/energyberlin.png?version=d763df687050e7b28c3728c25cf539604eed7b5e",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1342": {
+    "name": "ENERGY BREMEN",
+    "muxes": 2,
+    "raw_key": "DAB_1342",
+    "source": "radiode",
+    "matched": "ENERGY Bremen",
+    "url": "https://station-images-prod.radio-assets.com/630/energybremen.png?version=583a3864241db22ec3a738664f79932b1f6785ad",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1343": {
+    "name": "Rad. Weser.TV HB",
+    "muxes": 1,
+    "raw_key": "DAB_1343",
+    "source": "override_radiode",
+    "matched": "radiode:wesertv",
+    "url": "https://station-images-prod.radio-assets.com/300/wesertv.png?version=a499a7ae07d93ea0a7b19aa69bc5bf039418972d",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1344": {
+    "name": "Rad.Weser.TV BHV",
+    "muxes": 1,
+    "raw_key": "DAB_1344",
+    "source": "override_radiode",
+    "matched": "radiode:wesertv",
+    "url": "https://station-images-prod.radio-assets.com/300/wesertv.png?version=a499a7ae07d93ea0a7b19aa69bc5bf039418972d",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1368": {
+    "name": "Radio Darmstadt",
+    "muxes": 1,
+    "raw_key": "DAB_1368",
+    "source": "radiode",
+    "matched": "Radio Darmstadt",
+    "url": "https://station-images-prod.radio-assets.com/630/radiodarmstadt.png?version=6466a9f182ebab038c51762dbb2a5cf9098e4e09",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1381": {
+    "name": "Radio ZuSa",
+    "muxes": 1,
+    "raw_key": "DAB_1381",
+    "source": "radiode",
+    "matched": "Radio ZuSa",
+    "url": "https://station-images-prod.radio-assets.com/300/zusade.png?version=005831f16012f79aa34b1cd8496718f7a0592446",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1382": {
+    "name": "Ems-Vechte-Welle",
+    "muxes": 1,
+    "raw_key": "DAB_1382",
+    "source": "radiode",
+    "matched": "Ems-Vechte-Welle",
+    "url": "https://station-images-prod.radio-assets.com/300/emsvechtewelle.png?version=8af69abe278898fac96b5c58ca4534079e105f8c",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "140A": {
+    "name": "Radio Seefunk",
+    "muxes": 1,
+    "raw_key": "DAB_140A",
+    "source": "radiode",
+    "matched": "Radio Seefunk",
+    "url": "https://station-images-prod.radio-assets.com/630/radioseefunk.jpeg?version=d2cc5b4e17ecca34cdf64d3321ad858d591c8d1d",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "141B": {
+    "name": "AB-Galaxy",
+    "muxes": 1,
+    "raw_key": "BRAND_RADIO_GALAXY",
+    "source": "reuse_prefix"
+  },
+  "141D": {
+    "name": "GALAXY RO",
+    "muxes": 1,
+    "raw_key": "BRAND_RADIO_GALAXY",
+    "source": "reuse_prefix"
+  },
+  "141E": {
+    "name": "Galaxy Allgäu",
+    "muxes": 1,
+    "raw_key": "BRAND_RADIO_GALAXY",
+    "source": "reuse_prefix"
+  },
+  "1437": {
+    "name": "Radio Cottbus",
+    "muxes": 1,
+    "raw_key": "DAB_1437",
+    "source": "radiode",
+    "matched": "94.5 Radio Cottbus",
+    "url": "https://station-images-prod.radio-assets.com/300/945radiocottbus.png?version=4a6fc1738b8fb60d273eb970f97b7a2d43383c80",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1441": {
+    "name": "RADIO ROLAND",
+    "muxes": 2,
+    "raw_key": "DAB_1441",
+    "source": "radiode",
+    "matched": "Radio Roland",
+    "url": "https://station-images-prod.radio-assets.com/630/radiorolandbremen.png?version=1",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1451": {
+    "name": "8090er OLDIE HH",
+    "muxes": 1,
+    "raw_key": "BRAND_OLDIE_ANTENNE",
+    "source": "reuse_prefix"
+  },
+  "1458": {
+    "name": "OLDIE ANTENNE",
+    "muxes": 3,
+    "raw_key": "BRAND_OLDIE_ANTENNE",
+    "source": "reuse_prefix"
+  },
+  "1459": {
+    "name": "ByteFM",
+    "muxes": 1,
+    "raw_key": "DAB_1459",
+    "source": "radiode",
+    "matched": "ByteFM",
+    "url": "https://station-images-prod.radio-assets.com/300/bytefm.jpeg?version=a9151f8f33a2859dd7e98658aad19cff342a85b3",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "145A": {
+    "name": "bigFM",
+    "muxes": 12,
+    "raw_key": "STOCK_D3A9",
+    "source": "reuse_prefix"
+  },
+  "145D": {
+    "name": "barba radio",
+    "muxes": 1,
+    "raw_key": "DAB_145D",
+    "source": "radiode",
+    "matched": "barba radio. Das Radio von Barbara Schöneberger.",
+    "url": "https://station-images-prod.radio-assets.com/630/barbaradio.png?version=14f602848072bc03c26b61a7dde82aeeba01ac01",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1463": {
+    "name": "RADIO UNERHÖRT",
+    "muxes": 1,
+    "raw_key": "DAB_1463",
+    "source": "radiode",
+    "matched": "Radio Unerhört Marburg",
+    "url": "https://station-images-prod.radio-assets.com/300/radiounerhoert.png?version=d2675b5a7bfb56d750014d72c0d1aee8e0c44dde",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1468": {
+    "name": "BOLLERWAGEN",
+    "muxes": 2,
+    "raw_key": "DAB_1468",
+    "source": "radiode",
+    "matched": "Radio Bollerwagen",
+    "url": "https://station-images-prod.radio-assets.com/630/bollerwagen.jpeg?version=f872d5adbacd46bd2715cd41662468a75deead42",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "146A": {
+    "name": "bigFM",
+    "muxes": 2,
+    "raw_key": "STOCK_D3A9",
+    "source": "reuse_prefix"
+  },
+  "1488": {
+    "name": "BOLLERWAGEN",
+    "muxes": 11,
+    "raw_key": "DAB_1468",
+    "source": "reuse_name"
+  },
+  "1498": {
+    "name": "BOLLERWAGEN",
+    "muxes": 3,
+    "raw_key": "DAB_1468",
+    "source": "reuse_name"
+  },
+  "149C": {
+    "name": "Radio Ennepe R",
+    "muxes": 1,
+    "raw_key": "DAB_149C",
+    "source": "radiode",
+    "matched": "Radio Ennepe Ruhr",
+    "url": "https://station-images-prod.radio-assets.com/630/radioenneperuhr.png?version=10f88abe6a199183c6bb9381d897981b17ec6523",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "149D": {
+    "name": "Radio Herford",
+    "muxes": 1,
+    "raw_key": "DAB_149D",
+    "source": "radiobrowser",
+    "matched": "Radio Herford",
+    "url": "https://www.radioherford.de/icons-hf/apple-icon-120.png",
+    "size": [
+      120,
+      120
+    ]
+  },
+  "149E": {
+    "name": "bigFM NRW",
+    "muxes": 1,
+    "raw_key": "STOCK_D3A9",
+    "source": "reuse_prefix"
+  },
+  "14AB": {
+    "name": "ANTENNE MAINZ",
+    "muxes": 1,
+    "raw_key": "DAB_14AB",
+    "source": "radiode",
+    "matched": "Antenne Mainz 106,6",
+    "url": "https://station-images-prod.radio-assets.com/630/antennemainz.png?version=1",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "14C1": {
+    "name": "Lausitz",
+    "muxes": 1,
+    "raw_key": "DAB_14C1",
+    "source": "radiode",
+    "matched": "Radio Lausitz",
+    "url": "https://station-images-prod.radio-assets.com/630/radiolausitz.png?version=184ea73c42b83814cc228c0211ad2e65894ffd4e",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "14C3": {
+    "name": "Vogtland",
+    "muxes": 1,
+    "raw_key": "DAB_14C3",
+    "source": "override_radiode",
+    "matched": "radiode:vogtlandradio",
+    "url": "https://station-images-prod.radio-assets.com/630/vogtlandradio.jpeg?version=60c10c0c08980c8246fe0a2944f4315e745db3aa",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "14C4": {
+    "name": "90s90s Sachsen C",
+    "muxes": 3,
+    "other_names": [
+      "90s90s SachsenDD",
+      "90s90s Sachsen L"
+    ],
+    "raw_key": "DAB_14C4",
+    "source": "radiode",
+    "matched": "90s90s Sachsen",
+    "url": "https://station-images-prod.radio-assets.com/630/90s90ssachsen.png?version=11d1974981a445e43c48e4d7eea95a1fd41e212b",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "14C8": {
+    "name": "BOLLERWAGEN",
+    "muxes": 4,
+    "raw_key": "DAB_1468",
+    "source": "reuse_name"
+  },
+  "14C9": {
+    "name": "Ant. SACHSEN DD",
+    "muxes": 1,
+    "raw_key": "BRAND_ANTENNE_SACHSEN",
+    "source": "reuse_prefix"
+  },
+  "14CD": {
+    "name": "Radio WSW",
+    "muxes": 1,
+    "raw_key": "DAB_14CD",
+    "source": "override_radiode",
+    "matched": "radiode:radiowsw",
+    "url": "https://station-images-prod.radio-assets.com/630/radiowsw.png?version=a5f193d0d47e5655e0d5245b53ef7caffce4b753",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "14E2": {
+    "name": "Freies Radio NMS",
+    "muxes": 1,
+    "raw_key": "DAB_14E2",
+    "source": "override_wiki",
+    "matched": "wiki:Freies Radio Neumünster",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Frnlogoschriftfinal_228vr0.tif/lossless-page1-500px-Frnlogoschriftfinal_228vr0.tif.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      500,
+      183
+    ]
+  },
+  "14E6": {
+    "name": "OSTSEEWELLE HH",
+    "muxes": 5,
+    "other_names": [
+      "OSTSEEWELLE FL",
+      "OSTSEEWELLE HEI",
+      "OSTSEEWELLE KI",
+      "OSTSEEWELLE HL"
+    ],
+    "raw_key": "BRAND_OSTSEEWELLE",
+    "source": "reuse_prefix"
+  },
+  "1511": {
+    "name": "funklust",
+    "muxes": 1,
+    "raw_key": "DAB_1511",
+    "source": "radiode",
+    "matched": "funklust",
+    "url": "https://station-images-prod.radio-assets.com/300/funklust.png?version=3ed55182cbc6e17ed662b7b8d1937a1b54e1e15b",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1512": {
+    "name": "funklust 51",
+    "muxes": 1,
+    "raw_key": "DAB_1512",
+    "source": "radiode",
+    "matched": "funklust",
+    "url": "https://station-images-prod.radio-assets.com/300/funklust.png?version=3ed55182cbc6e17ed662b7b8d1937a1b54e1e15b",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1558": {
+    "name": "AHOY Radio",
+    "muxes": 1,
+    "raw_key": "DAB_1558",
+    "source": "radiode",
+    "matched": "ahoy radio",
+    "url": "https://station-images-prod.radio-assets.com/630/ahoyradio.png?version=1",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1564": {
+    "name": "antenneWIESBADEN",
+    "muxes": 1,
+    "raw_key": "DAB_1564",
+    "source": "radiode",
+    "matched": "antenne WIESBADEN",
+    "url": "https://station-images-prod.radio-assets.com/630/antennewiesbaden.png?version=a7007d9887b51629e9af3691012cb4abc0bf31e4",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1566": {
+    "name": "The WOLF Hessen",
+    "muxes": 2,
+    "raw_key": "BRAND_THE_WOLF",
+    "source": "reuse_prefix"
+  },
+  "1598": {
+    "name": "ANTENNE NRW",
+    "muxes": 1,
+    "raw_key": "DAB_1598",
+    "source": "radiode",
+    "matched": "ANTENNE NRW",
+    "url": "https://station-images-prod.radio-assets.com/630/antennenrw.png?version=3553af19ac4e9a8852355f40921c22a526844734",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "159C": {
+    "name": "Radio Hagen",
+    "muxes": 1,
+    "raw_key": "DAB_159C",
+    "source": "radiode",
+    "matched": "Radio Hagen 107.7",
+    "url": "https://station-images-prod.radio-assets.com/630/radiohagen.png?version=fcc2a6e5974bc25464599191ba0ee233c2116e24",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "159D": {
+    "name": "Radio Lippe",
+    "muxes": 1,
+    "raw_key": "DAB_159D",
+    "source": "override_wiki",
+    "matched": "wiki:Radio Lippe",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Radio_Lippe_-_Logo.svg/960px-Radio_Lippe_-_Logo.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      671
+    ]
+  },
+  "159E": {
+    "name": "Emscher Lippe",
+    "muxes": 1,
+    "raw_key": "DAB_159E",
+    "source": "radiode",
+    "matched": "Radio Emscher Lippe",
+    "url": "https://station-images-prod.radio-assets.com/630/radioemscherlippe.png?version=c7f3c1c694b1e7139153a156e2f9f27b2b7146c9",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "15C1": {
+    "name": "Dresden",
+    "muxes": 1,
+    "raw_key": "DAB_15C1",
+    "source": "override_radiode",
+    "matched": "radiode:radiodresden",
+    "url": "https://station-images-prod.radio-assets.com/630/radiodresden.jpeg?version=965b60377bbc348390365bacc47ddf9b7d0dfd1e",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "15C9": {
+    "name": "Ant. SACHSEN Lau",
+    "muxes": 1,
+    "raw_key": "BRAND_ANTENNE_SACHSEN",
+    "source": "reuse_prefix"
+  },
+  "15CE": {
+    "name": "LAUSITZWELLE",
+    "muxes": 1,
+    "raw_key": "DAB_15CE",
+    "source": "radiode",
+    "matched": "LAUSITZWELLE",
+    "url": "https://station-images-prod.radio-assets.com/630/lausitzwelle.png?version=092a41e590c26eeccb4794312d72a5dfaf86499a",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "15DA": {
+    "name": "89.0RTL InTheMix",
+    "muxes": 1,
+    "raw_key": "DAB_15DA",
+    "source": "radiode",
+    "matched": "89.0 RTL",
+    "url": "https://station-images-prod.radio-assets.com/630/890rtl.png?version=36e4fa1fbbb9fb331278f176f2b10f40838ea45d",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "15DB": {
+    "name": "1A Deutsche Hits",
+    "muxes": 1,
+    "raw_key": "DAB_15DB",
+    "source": "radiode",
+    "matched": "1A Deutsche Hits",
+    "url": "https://station-images-prod.radio-assets.com/630/1adeutschehits.png?version=4076713fa128e703d54bc8ec5b96f4d8681fb544",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "15DC": {
+    "name": "SUNSHINE LIVE",
+    "muxes": 1,
+    "raw_key": "DAB_15DC",
+    "source": "radiode",
+    "matched": "SUNSHINE LIVE",
+    "url": "https://station-images-prod.radio-assets.com/630/sunshine-live.jpeg?version=240ca632b2f6bb7d0df90b1629f0ec8587c49f83",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "15DD": {
+    "name": "RADIO BOB!",
+    "muxes": 1,
+    "raw_key": "STOCK_D46A",
+    "source": "reuse_prefix"
+  },
+  "1611": {
+    "name": "RT1 Relax",
+    "muxes": 1,
+    "raw_key": "DAB_1611",
+    "source": "radiode",
+    "matched": "RT1 RELAX",
+    "url": "https://station-images-prod.radio-assets.com/630/rt1relax.jpeg?version=ba2c20ddecd3e42467ac780f0b7fb7664c40af9f",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1613": {
+    "name": "OLDIE WELLE",
+    "muxes": 1,
+    "raw_key": "DAB_1613",
+    "source": "radiode",
+    "matched": "Oldie Welle Ingolstadt",
+    "url": "https://station-images-prod.radio-assets.com/630/oldiewelleingolstadt.png?version=612963101d4211573f034cf2030166e9747d45c0",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "161C": {
+    "name": "charivari CHA",
+    "muxes": 1,
+    "raw_key": "BRAND_CHARIVARI_REGENSBURG",
+    "source": "reuse_prefix"
+  },
+  "161D": {
+    "name": "chillout antenne",
+    "muxes": 1,
+    "raw_key": "DAB_161D",
+    "source": "radiode",
+    "matched": "CHILLOUT ANTENNE von ANTENNE BAYERN",
+    "url": "https://station-images-prod.radio-assets.com/630/antennechillout.png?version=8824e161e6773d8a0f1a0d7319eff60393ab44b5",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "161E": {
+    "name": "Gong 96.3 IN",
+    "muxes": 1,
+    "raw_key": "DAB_161E",
+    "source": "radiode",
+    "matched": "Radio Gong 96.3",
+    "url": "https://station-images-prod.radio-assets.com/630/radiogong.png?version=4f6d61bb8f4b81c8af02c25377a53ab06c1e5004",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1658": {
+    "name": "RADIO DECK 1",
+    "muxes": 1,
+    "raw_key": "DAB_1658",
+    "source": "radiobrowser",
+    "matched": "RADIO DECK 1",
+    "url": "https://radiodeck1.de/wp-content/uploads/2025/06/cropped-Radio-Deck-1-Logo-1-1.png",
+    "size": [
+      807,
+      847
+    ]
+  },
+  "1698": {
+    "name": "Radio Holiday",
+    "muxes": 2,
+    "other_names": [
+      "NIUS Radio"
+    ],
+    "raw_key": "DAB_1698",
+    "source": "radiode",
+    "matched": "Radio Holiday",
+    "url": "https://station-images-prod.radio-assets.com/630/radioholidayde.png?version=1b18b9f984d4b84bdc4e7229913eb0327228936f",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "169C": {
+    "name": "Lippewelle Hamm",
+    "muxes": 1,
+    "raw_key": "DAB_169C",
+    "source": "radiode",
+    "matched": "Radio Lippewelle Hamm",
+    "url": "https://station-images-prod.radio-assets.com/630/radiolippewellehamm.png?version=25b0e529759e36e37ec645ad57b115451c65aeb1",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "169D": {
+    "name": "Radio Hochstift",
+    "muxes": 1,
+    "raw_key": "DAB_169D",
+    "source": "override_wiki",
+    "matched": "wiki:Radio Hochstift",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Radio_Hochstift_Logo.svg/960px-Radio_Hochstift_Logo.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      711
+    ]
+  },
+  "16C1": {
+    "name": "Leipzig",
+    "muxes": 1,
+    "raw_key": "DAB_16C1",
+    "source": "radiode",
+    "matched": "Radio Leipzig",
+    "url": "https://station-images-prod.radio-assets.com/630/radioleipzig913.png?version=67755f11fa8d4f6d75e3a4e20a7eacdbac205876",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "16C9": {
+    "name": "Ant. SACHSEN Che",
+    "muxes": 3,
+    "raw_key": "BRAND_ANTENNE_SACHSEN",
+    "source": "reuse_prefix"
+  },
+  "1702": {
+    "name": "baden.fm",
+    "muxes": 1,
+    "raw_key": "DAB_1702",
+    "source": "radiode",
+    "matched": "baden.fm",
+    "url": "https://station-images-prod.radio-assets.com/630/badenfm.png?version=615798c34c3faa49dcddb29455854f195d0b9c53",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "170B": {
+    "name": "antenne1NCKRBURG",
+    "muxes": 1,
+    "raw_key": "DAB_170B",
+    "source": "override_radiode",
+    "matched": "radiode:radioneckarburg",
+    "url": "https://station-images-prod.radio-assets.com/300/radioneckarburg.png?version=7b87ef09a019b0e78e97a21826772f9799979d97",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1711": {
+    "name": "OLDIE-WELLE NBY",
+    "muxes": 1,
+    "raw_key": "DAB_1711",
+    "source": "radiode",
+    "matched": "Oldie Welle Ingolstadt",
+    "url": "https://station-images-prod.radio-assets.com/630/oldiewelleingolstadt.png?version=612963101d4211573f034cf2030166e9747d45c0",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1713": {
+    "name": "Fantasy Augsburg",
+    "muxes": 1,
+    "raw_key": "DAB_1713",
+    "source": "radiode",
+    "matched": "Radio-Fantasy",
+    "url": "https://station-images-prod.radio-assets.com/630/radio-fantasy.png?version=0",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "171C": {
+    "name": "charivari R",
+    "muxes": 1,
+    "raw_key": "BRAND_CHARIVARI_REGENSBURG",
+    "source": "reuse_prefix"
+  },
+  "171D": {
+    "name": "Alpin FM",
+    "muxes": 1,
+    "raw_key": "DAB_171D",
+    "source": "radiode",
+    "matched": "Alpin FM",
+    "url": "https://station-images-prod.radio-assets.com/300/alpinfm.png?version=e1bb4ef5dad5ec7e03bbb05ccbde4426345a8ae9",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "171E": {
+    "name": "GONG NUERNBERG",
+    "muxes": 1,
+    "raw_key": "DAB_171E",
+    "source": "override_radiode",
+    "matched": "radiode:gong971",
+    "url": "https://station-images-prod.radio-assets.com/630/gong971.jpeg?version=42efad73276a603803c60c65535f4a4670b9fc26",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1735": {
+    "name": "Schlager Radio",
+    "muxes": 4,
+    "raw_key": "DAB_1735",
+    "source": "radiobrowser",
+    "matched": "Schlager Radio",
+    "url": "https://www.schlagerradio.de/wp-content/uploads/2026/01/schlagerradiologo_sticky.webp",
+    "size": [
+      300,
+      165
+    ]
+  },
+  "1737": {
+    "name": "STAR*SAT RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_1737",
+    "source": "radiode",
+    "matched": "STAR*SAT RADIO",
+    "url": "https://station-images-prod.radio-assets.com/300/starsat.png?version=daff1281a03bec7bb3b98e8b4a3e704829a777fa",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1738": {
+    "name": "Radio BHeins",
+    "muxes": 1,
+    "raw_key": "DAB_1738",
+    "source": "radiode",
+    "matched": "BHeins - Meine Hitgarantie",
+    "url": "https://station-images-prod.radio-assets.com/300/bheins.png?version=d4cb01be64549210e853669bf90a4cf4812844ad",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "178D": {
+    "name": "Radio38",
+    "muxes": 1,
+    "raw_key": "DAB_178D",
+    "source": "radiode",
+    "matched": "Radio38",
+    "url": "https://station-images-prod.radio-assets.com/630/radio38.png?version=8232800c35c2f15c1791e459e423ce73628d4b5a",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "178E": {
+    "name": "MEER RADIO",
+    "muxes": 2,
+    "raw_key": "DAB_178E",
+    "source": "radiode",
+    "matched": "Meer Radio",
+    "url": "https://station-images-prod.radio-assets.com/630/meerradio880.png?version=cdaba7cf64a1b2e39ebe2fe2ca22a75caa974438",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "179C": {
+    "name": "Radio Sauerland",
+    "muxes": 1,
+    "raw_key": "DAB_179C",
+    "source": "radiode",
+    "matched": "Radio Sauerland",
+    "url": "https://station-images-prod.radio-assets.com/630/radiosauerland.png?version=ec4b84c013b6af301b5605ae56826340d387fb4d",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "179D": {
+    "name": "Radio Westfalica",
+    "muxes": 1,
+    "raw_key": "DAB_179D",
+    "source": "override_wiki",
+    "matched": "wiki:Radio Westfalica",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Radio_Westfalica_logo.svg/960px-Radio_Westfalica_logo.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      642
+    ]
+  },
+  "17C1": {
+    "name": "Chemnitz",
+    "muxes": 3,
+    "raw_key": "DAB_17C1",
+    "source": "radiode",
+    "matched": "Radio Chemnitz",
+    "url": "https://station-images-prod.radio-assets.com/630/radiochemnitz.jpeg?version=7151183f31305cd9cc9a94db66e1d7a3a845b8ec",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "17C9": {
+    "name": "Ant. SACHSEN Vgt",
+    "muxes": 1,
+    "raw_key": "BRAND_ANTENNE_SACHSEN",
+    "source": "reuse_prefix"
+  },
+  "17FA": {
+    "name": "Absolut relax",
+    "muxes": 1,
+    "raw_key": "DAB_17FA",
+    "source": "radiode",
+    "matched": "Absolut relax",
+    "url": "https://station-images-prod.radio-assets.com/630/absolutrelax.png?version=570f98adaa11e572d6149a32c45bd87018cfab49",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1813": {
+    "name": "Fantasy Allgäu",
+    "muxes": 1,
+    "raw_key": "DAB_1813",
+    "source": "radiode",
+    "matched": "Radio Fantasy Allgäu",
+    "url": "https://station-images-prod.radio-assets.com/630/radiofantasyallgaeu.png?version=bf75ee069c21c3af3281b148b24b6e962fad6218",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "181C": {
+    "name": "charivari NM",
+    "muxes": 1,
+    "raw_key": "BRAND_CHARIVARI_REGENSBURG",
+    "source": "reuse_prefix"
+  },
+  "1888": {
+    "name": "NORDSEEWELLE",
+    "muxes": 9,
+    "raw_key": "DAB_1888",
+    "source": "radiode",
+    "matched": "Radio Nordseewelle",
+    "url": "https://station-images-prod.radio-assets.com/630/radionordseewelle.png?version=bb56ed62c53cd50af894c8e85805a59db95ab53e",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1889": {
+    "name": "NORDSEEWELLE 2",
+    "muxes": 3,
+    "raw_key": "DAB_1889",
+    "source": "radiode",
+    "matched": "Radio Nordseewelle 2",
+    "url": "https://station-images-prod.radio-assets.com/630/radionordseewelle2.png?version=6a1239d9e296826bced8e8cdfdc99dc32e71efe3",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1898": {
+    "name": "Radio Mixtape",
+    "muxes": 1,
+    "raw_key": "DAB_1898",
+    "source": "radiode",
+    "matched": "Radio Mixtape",
+    "url": "https://station-images-prod.radio-assets.com/630/radiomixtape.png?version=b541703abb2065f02f51e990e24e2b3d5164a4f3",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "189C": {
+    "name": "Radio Siegen",
+    "muxes": 1,
+    "raw_key": "DAB_189C",
+    "source": "radiode",
+    "matched": "Radio Siegen",
+    "url": "https://station-images-prod.radio-assets.com/630/radiosiegen.png?version=a984b67d2d98665f91bc3c26eee8065552cafa0b",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "189D": {
+    "name": "Radio Duisburg",
+    "muxes": 1,
+    "raw_key": "DAB_189D",
+    "source": "radiode",
+    "matched": "Radio Duisburg",
+    "url": "https://station-images-prod.radio-assets.com/630/radioduisburg.png?version=855abad10cfe75aa30d25de6e28d09b39567528e",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "189E": {
+    "name": "RADIO NEANDERTAL",
+    "muxes": 1,
+    "raw_key": "DAB_189E",
+    "source": "radiode",
+    "matched": "Radio Neandertal",
+    "url": "https://station-images-prod.radio-assets.com/630/radioneandertal.png?version=a5b948dbf431f9d079c6a6883030744e6afb9f72",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "18C1": {
+    "name": "Zwickau",
+    "muxes": 1,
+    "raw_key": "DAB_18C1",
+    "source": "radiode",
+    "matched": "Radio Zwickau",
+    "url": "https://station-images-prod.radio-assets.com/630/radiozwickau.png?version=9ab555d1559d70d8bff92b44797d3f6c4698c785",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "18C2": {
+    "name": "PRIMAL.FM",
+    "muxes": 1,
+    "raw_key": "DAB_18C2",
+    "source": "radiode",
+    "matched": "PRIMAL.FM",
+    "url": "https://station-images-prod.radio-assets.com/630/primalfm.png?version=19caa3a79fb66d2ed3135cd184d5dba91fc18da3",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "18C9": {
+    "name": "Ant. SACHSEN Lpz",
+    "muxes": 1,
+    "raw_key": "BRAND_ANTENNE_SACHSEN",
+    "source": "reuse_prefix"
+  },
+  "191C": {
+    "name": "charivari SAD",
+    "muxes": 1,
+    "raw_key": "BRAND_CHARIVARI_REGENSBURG",
+    "source": "reuse_prefix"
+  },
+  "199C": {
+    "name": "Hellweg Radio",
+    "muxes": 1,
+    "raw_key": "DAB_199C",
+    "source": "radiode",
+    "matched": "Hellweg Radio",
+    "url": "https://station-images-prod.radio-assets.com/630/hellwegradiowest.png?version=4930c4aa448550e18f34ffd68006fc7b23069faf",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "199D": {
+    "name": "Radio Essen",
+    "muxes": 1,
+    "raw_key": "DAB_199D",
+    "source": "radiode",
+    "matched": "Radio Essen",
+    "url": "https://station-images-prod.radio-assets.com/630/radioessen.png?version=f5d3861ae9fca1e7e40db343aa7fabf6740885bb",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "19C1": {
+    "name": "Erzgebirge.",
+    "muxes": 2,
+    "raw_key": "DAB_19C1",
+    "source": "radiode",
+    "matched": "Radio Erzgebirge",
+    "url": "https://station-images-prod.radio-assets.com/630/radioerzgebirge.png?version=2459a6a4aba3ca6edf67b3aba8fe0dc32e9db0a9",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1A11": {
+    "name": "RADIO SCHWABEN",
+    "muxes": 2,
+    "raw_key": "DAB_1A11",
+    "source": "radiode",
+    "matched": "RADIO SCHWABEN",
+    "url": "https://station-images-prod.radio-assets.com/630/radioschwaben.png?version=12fca81fb0921429ddb75bfbfe7844075167fd22",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1A12": {
+    "name": "GALAXY LA/DGF",
+    "muxes": 1,
+    "raw_key": "BRAND_RADIO_GALAXY",
+    "source": "reuse_prefix"
+  },
+  "1A13": {
+    "name": "GALAXY OBERFR.",
+    "muxes": 1,
+    "raw_key": "BRAND_RADIO_GALAXY",
+    "source": "reuse_prefix"
+  },
+  "1A14": {
+    "name": "GalaxyIngolstadt",
+    "muxes": 1,
+    "raw_key": "BRAND_RADIO_GALAXY",
+    "source": "reuse_prefix"
+  },
+  "1A15": {
+    "name": "GALAXY PA/DEG",
+    "muxes": 1,
+    "raw_key": "BRAND_RADIO_GALAXY",
+    "source": "reuse_prefix"
+  },
+  "1A16": {
+    "name": "GALAXY AM/WEN",
+    "muxes": 1,
+    "raw_key": "BRAND_RADIO_GALAXY",
+    "source": "reuse_prefix"
+  },
+  "1A17": {
+    "name": "GALAXY MITTELFRA",
+    "muxes": 1,
+    "raw_key": "BRAND_RADIO_GALAXY",
+    "source": "reuse_prefix"
+  },
+  "1A19": {
+    "name": "RADIO GALAXY",
+    "muxes": 2,
+    "raw_key": "BRAND_RADIO_GALAXY",
+    "source": "reuse_prefix"
+  },
+  "1A1C": {
+    "name": "charivari KEH",
+    "muxes": 1,
+    "raw_key": "BRAND_CHARIVARI_REGENSBURG",
+    "source": "reuse_prefix"
+  },
+  "1A2E": {
+    "name": "ByteFM",
+    "muxes": 1,
+    "raw_key": "DAB_1459",
+    "source": "reuse_name"
+  },
+  "1A45": {
+    "name": "ENERGY",
+    "muxes": 1,
+    "raw_key": "DAB_1A45",
+    "source": "override_radiode",
+    "matched": "radiode:energymuenchen",
+    "url": "https://station-images-prod.radio-assets.com/300/energymuenchen.png?version=1f4ff8463feba179b5e7d2acaad97f20c63b798b",
+    "size": [
+      300,
+      214
+    ],
+    "crop": [
+      0,
+      0,
+      300,
+      214
+    ]
+  },
+  "1A64": {
+    "name": "ERF Plus",
+    "muxes": 1,
+    "raw_key": "DAB_1A64",
+    "source": "radiobrowser",
+    "matched": "ERF Plus",
+    "url": "https://erf.de/apple-touch-icon.png?v=pbzut9eb",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "1A6A": {
+    "name": "Rheinwelle 92.5",
+    "muxes": 1,
+    "raw_key": "DAB_1A6A",
+    "source": "radiode",
+    "matched": "Radio RheinWelle",
+    "url": "https://station-images-prod.radio-assets.com/300/radiorheinwelle.png?version=e20e746f54ca002728861be9c1d577035c73c81e",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1A85": {
+    "name": "ANTENNE SCHLAGER",
+    "muxes": 12,
+    "raw_key": "DAB_108B",
+    "source": "reuse_name"
+  },
+  "1A86": {
+    "name": "THE WOLF COUNTRY",
+    "muxes": 13,
+    "other_names": [
+      "The Wolf Bremen",
+      "The WOLF",
+      "The WOLF OL",
+      "The WOLF RLP"
+    ],
+    "raw_key": "BRAND_THE_WOLF",
+    "source": "reuse_prefix"
+  },
+  "1A87": {
+    "name": "OLDIE ANTENNE",
+    "muxes": 2,
+    "raw_key": "BRAND_OLDIE_ANTENNE",
+    "source": "reuse_prefix"
+  },
+  "1A8B": {
+    "name": "Radio Tonkuhle",
+    "muxes": 1,
+    "raw_key": "DAB_1A8B",
+    "source": "radiode",
+    "matched": "Radio Tonkuhle",
+    "url": "https://station-images-prod.radio-assets.com/300/radiotonkuhle.png?version=9e676ffe0844185c6be1c6526f5635b0f1bf13a9",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1A98": {
+    "name": "KOELSCH RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_1A98",
+    "source": "radiode",
+    "matched": "Kölsch Radio",
+    "url": "https://station-images-prod.radio-assets.com/630/kolschradio.jpeg?version=0eef951550021b9e3418d7b8841066b2ed8d109f",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1A9C": {
+    "name": "Antenne Unna",
+    "muxes": 1,
+    "raw_key": "DAB_1A9C",
+    "source": "radiode",
+    "matched": "Antenne Unna",
+    "url": "https://station-images-prod.radio-assets.com/630/antenneunna.png?version=0b948ae123e7b739afb4550b4fcfa6a688e3c2bc",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1A9D": {
+    "name": "ANTENNE NR",
+    "muxes": 1,
+    "raw_key": "DAB_1A9D",
+    "source": "override_radiode",
+    "matched": "radiode:antennenr",
+    "url": "https://station-images-prod.radio-assets.com/630/antennenr.png?version=98c8d9e8f34dec6f34ddda9f95d82c8ba2843a29",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1AC2": {
+    "name": "Dresden 2",
+    "muxes": 1,
+    "raw_key": "DAB_1AC2",
+    "source": "radiode",
+    "matched": "Radio Dresden - 2",
+    "url": "https://station-images-prod.radio-assets.com/630/radiodresden2.jpeg?version=fd29555f074b591f964d15d4f3f3349af47825a6",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1AC5": {
+    "name": "apollo radio)))",
+    "muxes": 4,
+    "raw_key": "DAB_1AC5",
+    "source": "radiode",
+    "matched": "apollo radio))) - Chemnitz",
+    "url": "https://station-images-prod.radio-assets.com/300/apolloradiochemnitz.png?version=77df9e8b040352eaa969c85f26a8a14b202b4bf1",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1B13": {
+    "name": "Fantasy Classix",
+    "muxes": 1,
+    "raw_key": "DAB_1B13",
+    "source": "radiode",
+    "matched": "Radio Fantasy Classix",
+    "url": "https://station-images-prod.radio-assets.com/630/radiofantasyclassix.png?version=0df2522d8d061fdcdc5898115335d08dea2564c6",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1B2A": {
+    "name": "Radio Holiday",
+    "muxes": 1,
+    "raw_key": "DAB_1698",
+    "source": "reuse_name"
+  },
+  "1B2E": {
+    "name": "RADIO TEDDY",
+    "muxes": 16,
+    "other_names": [
+      "Radio TEDDY",
+      "Radio TEDDY NRW"
+    ],
+    "raw_key": "DAB_1B2E",
+    "source": "override_wiki",
+    "matched": "wiki:Radio Teddy",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Radio_Teddy_Logo.svg/960px-Radio_Teddy_Logo.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      973
+    ]
+  },
+  "1B82": {
+    "name": "Radio Hannover",
+    "muxes": 1,
+    "raw_key": "DAB_1B82",
+    "source": "radiode",
+    "matched": "Radio Hannover 100,0",
+    "url": "https://station-images-prod.radio-assets.com/630/hannover100.png?version=cd6116a9fed7b39609cbda1e48a851ce30d7f726",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1B86": {
+    "name": "Absolut Radio AI",
+    "muxes": 1,
+    "raw_key": "DAB_1B86",
+    "source": "radiode",
+    "matched": "Absolut Radio AI",
+    "url": "https://station-images-prod.radio-assets.com/630/absolutradioai.png?version=ef325f0b3cbfd146baae768324b628ea03412e8c",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1B87": {
+    "name": "radio-aktiv.hm",
+    "muxes": 1,
+    "raw_key": "DAB_1B87",
+    "source": "override_radiode",
+    "matched": "radiode:radioaktivde",
+    "url": "https://station-images-prod.radio-assets.com/300/radioaktivde.png?version=d6fd7b26f5fdec3869fb1f740292e41934f2fdca",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1B98": {
+    "name": "ENERGY NRW",
+    "muxes": 1,
+    "raw_key": "DAB_1B98",
+    "source": "radiode",
+    "matched": "ENERGY NRW",
+    "url": "https://station-images-prod.radio-assets.com/300/energynrw.png?version=7ab7e2a4257bfa6e830fd093f2fcfd2e9f6c3299",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1B9C": {
+    "name": "Radio MK",
+    "muxes": 1,
+    "raw_key": "DAB_1B9C",
+    "source": "override_wiki",
+    "matched": "wiki:Radio MK",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Radio_MK_Logo_neu.svg/960px-Radio_MK_Logo_neu.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      611
+    ]
+  },
+  "1B9D": {
+    "name": "Radio K.W.",
+    "muxes": 1,
+    "raw_key": "DAB_1B9D",
+    "source": "override_radiode",
+    "matched": "radiode:radiokw",
+    "url": "https://station-images-prod.radio-assets.com/630/radiokw.png?version=0d39ba12c0a7d7233ef5874248f0e9ec46d1b2b5",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1BC7": {
+    "name": "coloRadio+Zett",
+    "muxes": 1,
+    "raw_key": "DAB_1BC7",
+    "source": "radiode",
+    "matched": "coloRadio",
+    "url": "https://station-images-prod.radio-assets.com/630/coloradio.png?version=76012fd9e42ce22aa71efd1ee9a487bf4aa24f97",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1BCA": {
+    "name": "Radio Holiday",
+    "muxes": 1,
+    "raw_key": "DAB_1698",
+    "source": "reuse_name"
+  },
+  "1BCB": {
+    "name": "SACHSEN eins CH",
+    "muxes": 1,
+    "raw_key": "BRAND_SACHSEN_EINS",
+    "source": "reuse_prefix"
+  },
+  "1BCD": {
+    "name": "Radio UNiCC",
+    "muxes": 1,
+    "raw_key": "DAB_1BCD",
+    "source": "radiode",
+    "matched": "RADIO UNiCC",
+    "url": "https://station-images-prod.radio-assets.com/300/unicc.png?version=0c6dfb4e5fb1830323f276b6ea99f3c73a288f3b",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1BCF": {
+    "name": "Radio Blau",
+    "muxes": 1,
+    "raw_key": "DAB_1BCF",
+    "source": "radiobrowser",
+    "matched": "Radio Blau",
+    "url": "http://www.radioblau.de/apple-touch-icon.png?v=2018",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "1C13": {
+    "name": "max neo",
+    "muxes": 1,
+    "raw_key": "DAB_1C13",
+    "source": "radiode",
+    "matched": "max neo 106.5",
+    "url": "https://station-images-prod.radio-assets.com/300/maxneo.png?version=bbfe1f5a42d98846b9479ce3b131f4e86c1f698f",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1C2A": {
+    "name": "Radio Paloma",
+    "muxes": 4,
+    "raw_key": "DAB_1C2A",
+    "source": "override_radiode",
+    "matched": "radiode:radiopaloma",
+    "url": "https://station-images-prod.radio-assets.com/630/radiopaloma.png?version=696deeb403edb9927447857804db015b696cf2e1",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1C98": {
+    "name": "Radio Paradiso",
+    "muxes": 1,
+    "raw_key": "DAB_1021",
+    "source": "reuse_name"
+  },
+  "1C9C": {
+    "name": "Radio Vest",
+    "muxes": 1,
+    "raw_key": "DAB_1C9C",
+    "source": "radiode",
+    "matched": "Radio Vest",
+    "url": "https://station-images-prod.radio-assets.com/630/radiovest.png?version=2c9b20869afe2ef4537b9fa6def315cfb8d52ada",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1C9D": {
+    "name": "Radio Mülheim",
+    "muxes": 1,
+    "raw_key": "DAB_1C9D",
+    "source": "radiode",
+    "matched": "Radio Mülheim",
+    "url": "https://station-images-prod.radio-assets.com/630/radiomuelheim.png?version=718ae2394c1de62effcbd782e67fc94ffacb9603",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1CA4": {
+    "name": "Antenne KH",
+    "muxes": 1,
+    "raw_key": "DAB_1CA4",
+    "source": "override_radiode",
+    "matched": "radiode:antennebkn",
+    "url": "https://station-images-prod.radio-assets.com/630/antennebkn.png?version=7a0fc62f7535591a8b97bb7f95d4171b11fc922b",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1CC2": {
+    "name": "Chemnitz 2",
+    "muxes": 1,
+    "raw_key": "DAB_1CC2",
+    "source": "radiode",
+    "matched": "Radio Chemnitz - 2",
+    "url": "https://station-images-prod.radio-assets.com/630/radiochemnitz2.jpeg?version=347287090cc44d879a7ab0d37d6e9497cc46621f",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1D12": {
+    "name": "Fantasy Lounge",
+    "muxes": 1,
+    "raw_key": "DAB_1D12",
+    "source": "radiode",
+    "matched": "Radio Fantasy Lounge",
+    "url": "https://station-images-prod.radio-assets.com/630/radiofantasylounge.png?version=ff5987e0be0680ec9e6af700eb4af881f3dd5f2c",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1D17": {
+    "name": "RADIO AUGSBURG",
+    "muxes": 1,
+    "raw_key": "DAB_1D17",
+    "source": "radiode",
+    "matched": "Radio Augsburg",
+    "url": "https://station-images-prod.radio-assets.com/630/radioaugsburg.png?version=6b2d13ed9dc2c9c92f8addcf71f377e24d16a510",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1D2B": {
+    "name": "NIUS - Das Radio",
+    "muxes": 14,
+    "raw_key": "DAB_1D2B",
+    "source": "radiode",
+    "matched": "NIUS",
+    "url": "https://station-images-prod.radio-assets.com/630/nius.png?version=d38928a90b88c72f54d3a8463b63c4cb001cb6af",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1D9A": {
+    "name": "ROCK ANTENNE",
+    "muxes": 1,
+    "raw_key": "DAB_121B",
+    "source": "reuse_name"
+  },
+  "1D9B": {
+    "name": "Radio Bochum",
+    "muxes": 1,
+    "raw_key": "DAB_1D9B",
+    "source": "radiode",
+    "matched": "Radio Bochum",
+    "url": "https://station-images-prod.radio-assets.com/630/radiobochum.png?version=bcf0de55c2f6cbec98d19f5d447bec7c87533abc",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1D9C": {
+    "name": "Radio Bielefeld",
+    "muxes": 1,
+    "raw_key": "DAB_1D9C",
+    "source": "override_wiki",
+    "matched": "wiki:Radio Bielefeld",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Radio_Bielefeld_logo.svg/960px-Radio_Bielefeld_logo.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      643
+    ]
+  },
+  "1D9D": {
+    "name": "Radio Oberhausen",
+    "muxes": 1,
+    "raw_key": "DAB_1D9D",
+    "source": "radiode",
+    "matched": "Radio Oberhausen",
+    "url": "https://station-images-prod.radio-assets.com/630/radiooberhausen.png?version=83902852c5456a5d6fe09c6f95a97af1b8475bd3",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1D9E": {
+    "name": "StreamD",
+    "muxes": 1,
+    "raw_key": "DAB_1D9E",
+    "source": "radiode",
+    "matched": "StreamD",
+    "url": "https://station-images-prod.radio-assets.com/300/streamd.png?version=003e8227dac481e8bd281fcdceecfd25ef07b75f",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1DB2": {
+    "name": "NIUS - Das Radio",
+    "muxes": 1,
+    "raw_key": "DAB_1D2B",
+    "source": "reuse_name"
+  },
+  "1DB8": {
+    "name": "BOLLERWAGEN",
+    "muxes": 1,
+    "raw_key": "DAB_1468",
+    "source": "reuse_name"
+  },
+  "1E98": {
+    "name": "RADIO 21 Rock",
+    "muxes": 1,
+    "raw_key": "STOCK_D38A",
+    "source": "reuse_prefix"
+  },
+  "1E9B": {
+    "name": "Radio 91.2",
+    "muxes": 1,
+    "raw_key": "DAB_1E9B",
+    "source": "radiode",
+    "matched": "Radio 91.2",
+    "url": "https://station-images-prod.radio-assets.com/630/radio912.png?version=048390ce0885c5d3dcc196cf97b08a667d934836",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1E9C": {
+    "name": "Radio Gütersloh",
+    "muxes": 1,
+    "raw_key": "DAB_1E9C",
+    "source": "radiode",
+    "matched": "Radio Gütersloh",
+    "url": "https://station-images-prod.radio-assets.com/630/radioguetersloh.png?version=0",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1E9D": {
+    "name": "Radio Herne",
+    "muxes": 1,
+    "raw_key": "DAB_1E9D",
+    "source": "radiode",
+    "matched": "Radio Herne",
+    "url": "https://station-images-prod.radio-assets.com/630/radioherne.png?version=9c4cf58e22b157607510cfb571d6207fb592e7ed",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1E9E": {
+    "name": "*Radio MusicStar",
+    "muxes": 3,
+    "raw_key": "DAB_1E9E",
+    "source": "radiode",
+    "matched": "Radio MusicStar - Region Rhein-Nahe",
+    "url": "https://station-images-prod.radio-assets.com/630/radiomusicstar.jpeg?version=9d24ee86daf7bca220f9cf052bd4ebf21f2b64cb",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1EB9": {
+    "name": "TRIGGER.FM",
+    "muxes": 1,
+    "raw_key": "DAB_1EB9",
+    "source": "radiode",
+    "matched": "Trigger.FM",
+    "url": "https://station-images-prod.radio-assets.com/630/triggerfm.png?version=5f9549fa8b749683c5aa568ac61b25a89ce17c99",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1EBA": {
+    "name": "RADIO SALUE",
+    "muxes": 1,
+    "raw_key": "DAB_1EBA",
+    "source": "radiode",
+    "matched": "RADIO SALUE",
+    "url": "https://station-images-prod.radio-assets.com/300/radiosalue.png?version=98138a7b18b5122c72532caef7809629ceb7bd5d",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1EBC": {
+    "name": "bigFM",
+    "muxes": 1,
+    "raw_key": "STOCK_D3A9",
+    "source": "reuse_prefix"
+  },
+  "1EBD": {
+    "name": ">Radio Holiday",
+    "muxes": 1,
+    "raw_key": "DAB_1698",
+    "source": "reuse_name"
+  },
+  "1EBE": {
+    "name": "CityRadio SB",
+    "muxes": 1,
+    "raw_key": "DAB_1EBE",
+    "source": "override_radiode",
+    "matched": "radiode:cityradiosaarbruecken",
+    "url": "https://station-images-prod.radio-assets.com/630/cityradiosaarbruecken.png?version=c81f3c1b616224c8e56a96d78c30891b46874279",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1F13": {
+    "name": "PIRATE RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_1F13",
+    "source": "radiode",
+    "matched": "Pirate Radio",
+    "url": "https://station-images-prod.radio-assets.com/630/pirategong.png?version=8557ce953055b21aea10138d8781cc2f4ba45e4a",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1F17": {
+    "name": "089Kult",
+    "muxes": 1,
+    "raw_key": "DAB_1F17",
+    "source": "radiode",
+    "matched": "089Kult",
+    "url": "https://station-images-prod.radio-assets.com/630/gong089kult.png?version=1c7eaab0b03b58015b6d52d81bc37fd71b40a464",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1F18": {
+    "name": "FIESTA MANIA",
+    "muxes": 1,
+    "raw_key": "DAB_1F18",
+    "source": "radiode",
+    "matched": "Fiesta Mania Radio",
+    "url": "https://station-images-prod.radio-assets.com/630/fiestamania.png?version=979bd15d4fcd376bdc91e305a77395597ebd6d8d",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1FBC": {
+    "name": "SAARFUNK_1",
+    "muxes": 1,
+    "raw_key": "DAB_1FBC",
+    "source": "radiode",
+    "matched": "SAARFUNK 1",
+    "url": "https://station-images-prod.radio-assets.com/630/saarfunk1.jpeg?version=c52671e4c2575e15341796bd1c59f922ad5869a4",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "1FBD": {
+    "name": "SAARFUNK_3",
+    "muxes": 1,
+    "raw_key": "DAB_1FBD",
+    "source": "radiode",
+    "matched": "Saarfunk 3",
+    "url": "https://station-images-prod.radio-assets.com/300/saarfunk3.png?version=94efa23c25f65f8a1de4681d217ac62a2854940d",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "1FC2": {
+    "name": "LEIPZIG BEATZZ",
+    "muxes": 1,
+    "raw_key": "DAB_1FC2",
+    "source": "radiode",
+    "matched": "Leipzig Beatzz",
+    "url": "https://station-images-prod.radio-assets.com/630/leipzigbeatzz.jpeg?version=ebe7638633a6aaf6f96ff4bf7aa388114ab004a5",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D01B": {
+    "name": "HIT RADIO N1",
+    "muxes": 1,
+    "raw_key": "DAB_D01B",
+    "source": "radiode",
+    "matched": "Hit Radio N1",
+    "url": "https://station-images-prod.radio-assets.com/630/hitradion1.png?version=36dedd15b568392cfd6055f0bcda9edd5c1249a6",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D01C": {
+    "name": "radio horeb",
+    "muxes": 1,
+    "raw_key": "DAB_D01C",
+    "source": "radiode",
+    "matched": "radio horeb",
+    "url": "https://station-images-prod.radio-assets.com/630/radiohoreb.jpeg?version=51ad0c4ea2ad4b562fb05c9610efcb7038dd3084",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D07B": {
+    "name": "RADIO WUPPERTAL",
+    "muxes": 1,
+    "raw_key": "DAB_D07B",
+    "source": "override_radiode",
+    "matched": "radiode:radiowuppertal",
+    "url": "https://station-images-prod.radio-assets.com/630/radiowuppertal.png?version=c8c27f85558562c25a29c4d838fce7df529a9173",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D07E": {
+    "name": "Radio Leverkusen",
+    "muxes": 1,
+    "raw_key": "DAB_D07E",
+    "source": "radiode",
+    "matched": "Radio Leverkusen",
+    "url": "https://station-images-prod.radio-assets.com/630/radioleverkusen.png?version=af99a2dd4a3d7aa62968d78fa506ad1f7665ca9e",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D09C": {
+    "name": "RADIO 90.1 MG",
+    "muxes": 1,
+    "raw_key": "DAB_D09C",
+    "source": "override_radiode",
+    "matched": "radiode:radio901",
+    "url": "https://station-images-prod.radio-assets.com/630/radio901.png?version=a8095812d762741df35c6b085d253764333cd1a8",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D09E": {
+    "name": "ANTENNE D",
+    "muxes": 1,
+    "raw_key": "DAB_D09E",
+    "source": "override_radiode",
+    "matched": "radiode:antenneduesseldorf",
+    "url": "https://station-images-prod.radio-assets.com/630/antenneduesseldorf.jpeg?version=e494a4a0fa2c6ce13884bb6ceaf444cd97a48fef",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D0DB": {
+    "name": "89.0 RTL",
+    "muxes": 14,
+    "raw_key": "DAB_D0DB",
+    "source": "radiode",
+    "matched": "89.0 RTL",
+    "url": "https://station-images-prod.radio-assets.com/630/890rtl.png?version=36e4fa1fbbb9fb331278f176f2b10f40838ea45d",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D308": {
+    "name": "RADIO REGENBOGEN",
+    "muxes": 1,
+    "raw_key": "DAB_D308",
+    "source": "radiode",
+    "matched": "Radio Regenbogen",
+    "url": "https://station-images-prod.radio-assets.com/630/radioregenbogende.png?version=dcacb05e5036a175480ea850def74e15dd341a0a",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D30A": {
+    "name": "antenne1",
+    "muxes": 1,
+    "raw_key": "DAB_D30A",
+    "source": "override_radiode",
+    "matched": "radiode:antenne1",
+    "url": "https://station-images-prod.radio-assets.com/630/antenne1.png?version=d2ceca29b2aaf3287c39d3d989f9b0fc1625d7a0",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D30B": {
+    "name": "RADIO 7",
+    "muxes": 1,
+    "raw_key": "DAB_D30B",
+    "source": "radiobrowser",
+    "matched": "RADIO 7",
+    "url": "https://upload.radio7.de/production/static/1769702945170/icons/icon_512.8w98E8w108y.png",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "D316": {
+    "name": "BR Schlager",
+    "muxes": 1,
+    "raw_key": "DAB_D316",
+    "source": "override_wiki",
+    "matched": "wiki:BR Schlager",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/BR_Schlager_Logo_2021.svg/960px-BR_Schlager_Logo_2021.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      366
+    ]
+  },
+  "D319": {
+    "name": "ROCK ANTENNE BAY",
+    "muxes": 6,
+    "raw_key": "DAB_D319",
+    "source": "radiode",
+    "matched": "ROCK ANTENNE",
+    "url": "https://station-images-prod.radio-assets.com/630/rockantenne.png?version=b8481496800b9238b74aeab1b2868fc2af92c717",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D321": {
+    "name": "rbb 88.8",
+    "muxes": 2,
+    "raw_key": "DAB_D321",
+    "source": "radiode",
+    "matched": "rbb 88.8",
+    "url": "https://station-images-prod.radio-assets.com/630/rbb888.png?version=b3d6a4aa02392dff2f5c161860e0f05c52c5cbd6",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D323": {
+    "name": "radio3 vom rbb",
+    "muxes": 2,
+    "raw_key": "DAB_D323",
+    "source": "radiode",
+    "matched": "radio3",
+    "url": "https://station-images-prod.radio-assets.com/630/rbbkultur.png?version=b7541110014ee67585145efadfea0c5dadc92159",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D32B": {
+    "name": "94.3 RS2",
+    "muxes": 1,
+    "raw_key": "DAB_D32B",
+    "source": "radiode",
+    "matched": "94,3 RS2. Berlins Beste Musik!",
+    "url": "https://station-images-prod.radio-assets.com/630/rs2.png?version=c786c3018807801d940221173b2cd275885599b3",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D332": {
+    "name": "radio1",
+    "muxes": 2,
+    "raw_key": "BRAND_RADIOEINS",
+    "source": "reuse_prefix"
+  },
+  "D333": {
+    "name": "Fritz",
+    "muxes": 2,
+    "raw_key": "DAB_D333",
+    "source": "radiode",
+    "matched": "Fritz vom rbb",
+    "url": "https://station-images-prod.radio-assets.com/630/rbbfritz.png?version=44cf28f2f362037dfc5d326e47ddea936469f8eb",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D335": {
+    "name": "rbb24 Inforadio",
+    "muxes": 2,
+    "raw_key": "DAB_D335",
+    "source": "radiode",
+    "matched": "rbb24 Inforadio",
+    "url": "https://station-images-prod.radio-assets.com/630/inforadio.png?version=d2744dc5735ff9837c5a5a8890fd82043de179bb",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D338": {
+    "name": "BB RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_D338",
+    "source": "override_radiode",
+    "matched": "radiode:bbradio",
+    "url": "https://station-images-prod.radio-assets.com/630/bbradio.png?version=a1494a6ee9254c2a9c88d370a37e0e5d1f258368",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D341": {
+    "name": "Bremen Eins",
+    "muxes": 1,
+    "raw_key": "DAB_D341",
+    "source": "radiode",
+    "matched": "Bremen Eins",
+    "url": "https://station-images-prod.radio-assets.com/630/bremeneins.jpeg?version=d59cdec932c4c6be0a38c64d9387477ba249eeeb",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D342": {
+    "name": "Bremen Zwei",
+    "muxes": 1,
+    "raw_key": "DAB_D342",
+    "source": "radiode",
+    "matched": "Bremen Zwei",
+    "url": "https://station-images-prod.radio-assets.com/630/bremenzwei.jpeg?version=dff39c45a544e7e163d0e89a35e7d898964d12e5",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D343": {
+    "name": "Cosmo",
+    "muxes": 1,
+    "raw_key": "DAB_D343",
+    "source": "radiode",
+    "matched": "COSMO",
+    "url": "https://station-images-prod.radio-assets.com/630/cosmo.png?version=b63e99015b7ee0d5231ecb1a76421e82d345d2ae",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D344": {
+    "name": "Bremen Vier",
+    "muxes": 1,
+    "raw_key": "DAB_D344",
+    "source": "radiode",
+    "matched": "Bremen Vier",
+    "url": "https://station-images-prod.radio-assets.com/630/bremenvier.jpeg?version=19441c699b04a19c290b74bac3b81068931c8b28",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D345": {
+    "name": "Bremen NEXT",
+    "muxes": 1,
+    "raw_key": "DAB_D345",
+    "source": "radiode",
+    "matched": "Bremen NEXT",
+    "url": "https://station-images-prod.radio-assets.com/630/bremennext.jpeg?version=9d60a20557c99d3c3074a41a509cb844c50ffc09",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D354": {
+    "name": "NDR Blue",
+    "muxes": 17,
+    "raw_key": "DAB_D354",
+    "source": "radiode",
+    "matched": "NDR Blue",
+    "url": "https://station-images-prod.radio-assets.com/630/ndrblue.png?version=1a7a5cef4b9b1e4735d0e8b5db1afba6240703f3",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D358": {
+    "name": "Radio Hamburg",
+    "muxes": 5,
+    "raw_key": "DAB_D358",
+    "source": "radiode",
+    "matched": "RADIO HAMBURG Live",
+    "url": "https://station-images-prod.radio-assets.com/630/radiohamburg.png?version=70348292eb0e54e64f2bd308f3e72181c3cd9ab5",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D359": {
+    "name": "ROCK ANTENNE HH",
+    "muxes": 5,
+    "raw_key": "DAB_D359",
+    "source": "radiode",
+    "matched": "ROCK ANTENNE",
+    "url": "https://station-images-prod.radio-assets.com/630/rockantenne.png?version=b8481496800b9238b74aeab1b2868fc2af92c717",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D387": {
+    "name": "NDR Schlager",
+    "muxes": 17,
+    "raw_key": "DAB_D387",
+    "source": "radiode",
+    "matched": "NDR Schlager",
+    "url": "https://station-images-prod.radio-assets.com/630/ndrschlager.png?version=1ad2de3376787e668142bf3aced27056d9c0e778",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D399": {
+    "name": "ANTENNE MÜNSTER",
+    "muxes": 1,
+    "raw_key": "DAB_D399",
+    "source": "radiode",
+    "matched": "Antenne Münster",
+    "url": "https://station-images-prod.radio-assets.com/630/antennemuenster.png?version=703a456e29558a73578ca79870c1d0cd810f890c",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D3A6": {
+    "name": "SWR Aktuell",
+    "muxes": 3,
+    "raw_key": "DAB_D3A6",
+    "source": "radiode",
+    "matched": "SWR Aktuell",
+    "url": "https://station-images-prod.radio-assets.com/300/swraktuell.png?version=09bf81d40127b5f3cfc03ca128b6a0c5b96b373f",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "D3AA": {
+    "name": "Rockland Radio",
+    "muxes": 1,
+    "raw_key": "DAB_D3AA",
+    "source": "radiode",
+    "matched": "Rockland Radio - national",
+    "url": "https://station-images-prod.radio-assets.com/630/rocklandnational.png?version=f9c28860fcae4d9ce48a94bcc5c47e6336a2a857",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D3B1": {
+    "name": "SR 1",
+    "muxes": 1,
+    "raw_key": "DAB_D3B1",
+    "source": "radiode",
+    "matched": "SR 1",
+    "url": "https://station-images-prod.radio-assets.com/300/sr1europawelle.png?version=d2bae379b7e92a4369733773d74631d978fd7af0",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "D3B2": {
+    "name": "SR kultur",
+    "muxes": 1,
+    "raw_key": "DAB_D3B2",
+    "source": "radiode",
+    "matched": "SR kultur",
+    "url": "https://station-images-prod.radio-assets.com/300/sr2kulturradio.png?version=1b6718013c6c66441f5102b505339401f9905cd4",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "D3B3": {
+    "name": "SR 3",
+    "muxes": 1,
+    "raw_key": "DAB_D3B3",
+    "source": "radiode",
+    "matched": "SR 3 SchlagerWelt",
+    "url": "https://station-images-prod.radio-assets.com/300/sr3schlagerwelt.png?version=a413d38a93b3a277ea69eb9b60ad77adcf942d27",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "D3B4": {
+    "name": "AntenneSaar",
+    "muxes": 1,
+    "raw_key": "DAB_D3B4",
+    "source": "radiode",
+    "matched": "AntenneSaar",
+    "url": "https://station-images-prod.radio-assets.com/300/antennesaar.png?version=e3476e2c40ee46345219d7547b96a421483e6b23",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "D3B5": {
+    "name": "SR UNSERDING",
+    "muxes": 1,
+    "raw_key": "DAB_D3B5",
+    "source": "override_radiode",
+    "matched": "radiode:dasdingvomsr",
+    "url": "https://station-images-prod.radio-assets.com/630/dasdingvomsr.png?version=3619f7b2fdee565502be02714f65a890f9ab5169",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D3C8": {
+    "name": "RADIO PSR (C)",
+    "muxes": 3,
+    "other_names": [
+      "RADIO PSR (DD)",
+      "RADIO PSR (L)"
+    ],
+    "raw_key": "DAB_D3C8",
+    "source": "radiode",
+    "matched": "RADIO PSR",
+    "url": "https://station-images-prod.radio-assets.com/630/radiopsr.png?version=4a9b5ce0e39a88a0c7ffb27e0483e8427802323c",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D3CE": {
+    "name": "ENERGY Sachsen C",
+    "muxes": 3,
+    "other_names": [
+      "ENERGY Sachsen D",
+      "ENERGY Sachsen L"
+    ],
+    "raw_key": "DAB_D3CE",
+    "source": "radiode",
+    "matched": "ENERGY Sachsen",
+    "url": "https://station-images-prod.radio-assets.com/300/energysachsen.png?version=848f3c8572d9d2c005de273940ec893edc95966b",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "D3D3": {
+    "name": "MDR TWEENS",
+    "muxes": 3,
+    "raw_key": "DAB_D3D3",
+    "source": "radiode",
+    "matched": "MDR Tweens",
+    "url": "https://station-images-prod.radio-assets.com/300/mdrtweens.png?version=fb515c0fa648aabc5e997be3417aa77d3402099b",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "D3D4": {
+    "name": "MDR SPUTNIK",
+    "muxes": 3,
+    "raw_key": "DAB_D3D4",
+    "source": "radiode",
+    "matched": "MDR SPUTNIK",
+    "url": "https://station-images-prod.radio-assets.com/630/mdrsputnik.png?version=16f8a3692412a69a7fdfd6decc071d39fdc1433e",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D3D8": {
+    "name": "Radio Brocken HA",
+    "muxes": 1,
+    "raw_key": "DAB_D3D8",
+    "source": "radiode",
+    "matched": "Radio Brocken",
+    "url": "https://station-images-prod.radio-assets.com/630/radiobrocken.png?version=6a585f2ba10496a494517574516bc816f7d1056d",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D3DA": {
+    "name": "ROCKLAND",
+    "muxes": 2,
+    "raw_key": "DAB_D3DA",
+    "source": "radiode",
+    "matched": "Rockland Radio - national",
+    "url": "https://station-images-prod.radio-assets.com/630/rocklandnational.png?version=f9c28860fcae4d9ce48a94bcc5c47e6336a2a857",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D3E8": {
+    "name": "R.SH",
+    "muxes": 6,
+    "raw_key": "DAB_D3E8",
+    "source": "override_wiki",
+    "matched": "wiki:R.SH",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Logo_R.SH.svg/960px-Logo_R.SH.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      605
+    ]
+  },
+  "D3E9": {
+    "name": "delta radio",
+    "muxes": 5,
+    "raw_key": "DAB_D3E9",
+    "source": "override_wiki",
+    "matched": "wiki:Delta Radio",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Delta_Radio_Logo_2024.svg/960px-Delta_Radio_Logo_2024.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      957
+    ]
+  },
+  "D40D": {
+    "name": "HITRADIO OHR",
+    "muxes": 1,
+    "raw_key": "DAB_D40D",
+    "source": "radiode",
+    "matched": "Hitradio Ohr",
+    "url": "https://station-images-prod.radio-assets.com/300/hitradioohr.png?version=2f9ba66e82f32649fc7223da99d6ebd1c0aeba2d",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "D411": {
+    "name": "BAYERN 1 Obb",
+    "muxes": 1,
+    "raw_key": "DE_D311_BAYERN_1",
+    "source": "reuse_prefix"
+  },
+  "D41C": {
+    "name": "KULMBACH P-BURG",
+    "muxes": 1,
+    "raw_key": "DAB_D41C",
+    "source": "override_radiode",
+    "matched": "radiode:radioplassenburg",
+    "url": "https://station-images-prod.radio-assets.com/630/radioplassenburg.png?version=c8bd0968aae8dde2db004deabebea9106772a6ee",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D41D": {
+    "name": "RADIO RAMASURI",
+    "muxes": 1,
+    "raw_key": "DAB_D41D",
+    "source": "radiode",
+    "matched": "Radio Ramasuri",
+    "url": "https://station-images-prod.radio-assets.com/630/radioramasuri.jpeg?version=c9d1400d40f934be05cd24064495c4d1193536c7",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D41E": {
+    "name": "RADIO 8",
+    "muxes": 1,
+    "raw_key": "DAB_D41E",
+    "source": "radiobrowser",
+    "matched": "RADIO 8",
+    "url": "https://www.radio8.de/storage/thumbs/270x270/f:png/r:1518431307/27773.png",
+    "size": [
+      270,
+      270
+    ]
+  },
+  "D42A": {
+    "name": "104.6RTL",
+    "muxes": 1,
+    "raw_key": "DAB_D42A",
+    "source": "radiode",
+    "matched": "104.6 RTL",
+    "url": "https://station-images-prod.radio-assets.com/630/1046rtl.jpeg?version=b0482b7aaac5f23f727f76481b26cd253a1f8d4f",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D431": {
+    "name": "Antenne P",
+    "muxes": 2,
+    "raw_key": "BRAND_ANTENNE_BRANDENBURG",
+    "source": "reuse_prefix"
+  },
+  "D451": {
+    "name": "NDR 90,3",
+    "muxes": 2,
+    "raw_key": "DAB_D451",
+    "source": "radiode",
+    "matched": "NDR 90,3",
+    "url": "https://station-images-prod.radio-assets.com/630/ndr903.png?version=6de391eece0baca2f73ac1142d4f804de7cd5bda",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D468": {
+    "name": "FFH KASSEL",
+    "muxes": 1,
+    "raw_key": "STOCK_D368",
+    "source": "reuse_prefix"
+  },
+  "D471": {
+    "name": "NDR 1 MV SN",
+    "muxes": 1,
+    "raw_key": "DE_D371_NDR_1_MV",
+    "source": "reuse_prefix"
+  },
+  "D47B": {
+    "name": "Radio Rur",
+    "muxes": 1,
+    "raw_key": "DAB_D47B",
+    "source": "override_radiode",
+    "matched": "radiode:radiorur",
+    "url": "https://station-images-prod.radio-assets.com/630/radiorur.png?version=7bae1c9f2bcef630b756a04d1de2dc110114dd73",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D47C": {
+    "name": "Radio Bonn",
+    "muxes": 1,
+    "raw_key": "DAB_D47C",
+    "source": "override_wiki",
+    "matched": "wiki:Radio Bonn/Rhein-Sieg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Radio_Bonn_Rhein-Sieg_Logo_2023.svg/960px-Radio_Bonn_Rhein-Sieg_Logo_2023.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      709
+    ]
+  },
+  "D47D": {
+    "name": "RADIO RSG",
+    "muxes": 1,
+    "raw_key": "DAB_D47D",
+    "source": "override_radiode",
+    "matched": "radiode:radiorsg",
+    "url": "https://station-images-prod.radio-assets.com/630/radiorsg.png?version=a9343599d4f856b5df37e54696c126002d652b7c",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D481": {
+    "name": "NDR 1 NDS HAN",
+    "muxes": 1,
+    "raw_key": "DE_D381_NDR1_NDS",
+    "source": "reuse_prefix"
+  },
+  "D48C": {
+    "name": "RT1 Augsburg",
+    "muxes": 1,
+    "raw_key": "BRAND_HITRADIO_RT1",
+    "source": "reuse_prefix"
+  },
+  "D48F": {
+    "name": ".RADIO OSNABRÜCK",
+    "muxes": 4,
+    "other_names": [
+      ".ROS. Oldenburg"
+    ],
+    "raw_key": "DAB_D48F",
+    "source": "radiode",
+    "matched": "Radio Osnabrück",
+    "url": "https://station-images-prod.radio-assets.com/630/radioosnabrueck.png?version=7b3522292f8450e25bb0e3ac2a1ebae384c08cb7",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D492": {
+    "name": "WDR 2 AACHEN",
+    "muxes": 1,
+    "raw_key": "STOCK_D392",
+    "source": "reuse_prefix"
+  },
+  "D494": {
+    "name": "WDR 4 AACHEN",
+    "muxes": 1,
+    "raw_key": "STOCK_D394",
+    "source": "reuse_prefix"
+  },
+  "D496": {
+    "name": "COSMO",
+    "muxes": 2,
+    "other_names": [
+      "WDRcosmo"
+    ],
+    "raw_key": "DAB_D343",
+    "source": "reuse_name"
+  },
+  "D49A": {
+    "name": "Radio Erft",
+    "muxes": 1,
+    "raw_key": "DAB_D49A",
+    "source": "radiode",
+    "matched": "Radio Erft",
+    "url": "https://station-images-prod.radio-assets.com/630/radioerft.png?version=f1258843eac5ac30cd3420ad35acad5a196dd6e4",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D49E": {
+    "name": "Radio Euskirchen",
+    "muxes": 1,
+    "raw_key": "DAB_D49E",
+    "source": "radiode",
+    "matched": "Radio Euskirchen",
+    "url": "https://station-images-prod.radio-assets.com/630/radioeuskirchen.png?version=35c9f2bbf0a2193888313ee5b90a8fb344080d0c",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D4C9": {
+    "name": "HITRADIO RTL Vgt",
+    "muxes": 1,
+    "raw_key": "BRAND_HITRADIO_RTL",
+    "source": "reuse_prefix"
+  },
+  "D4D1": {
+    "name": "MDR S-ANHALT MD",
+    "muxes": 1,
+    "raw_key": "BRAND_MDR_SACHSEN_ANHALT",
+    "source": "reuse_prefix"
+  },
+  "D4D7": {
+    "name": "MDR SchlagerW TH",
+    "muxes": 1,
+    "raw_key": "BRAND_MDR_SCHLAGERWELT",
+    "source": "reuse_prefix"
+  },
+  "D4D9": {
+    "name": "radio SAW",
+    "muxes": 3,
+    "other_names": [
+      "radio SAW HARZ"
+    ],
+    "raw_key": "STOCK_D3D9",
+    "source": "reuse_prefix"
+  },
+  "D4E1": {
+    "name": "NDR 1 SH KI",
+    "muxes": 1,
+    "raw_key": "BRAND_NDR1_WELLE_NORD",
+    "source": "reuse_prefix"
+  },
+  "D4F8": {
+    "name": "ANTENNETHÜ WEST",
+    "muxes": 1,
+    "raw_key": "STOCK_D3F8",
+    "source": "reuse_prefix"
+  },
+  "D4F9": {
+    "name": "LandesWelle-West",
+    "muxes": 1,
+    "raw_key": "STOCK_D3F9",
+    "source": "reuse_prefix"
+  },
+  "D50C": {
+    "name": "die neue welle",
+    "muxes": 1,
+    "raw_key": "DAB_D50C",
+    "source": "radiode",
+    "matched": "die neue welle",
+    "url": "https://station-images-prod.radio-assets.com/630/dieneuewelle.jpeg?version=872030f5018d1a4ef6d7da5ef44ac3ec8e8bca19",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D511": {
+    "name": "BAYERN 1 Franken",
+    "muxes": 1,
+    "raw_key": "DE_D311_BAYERN_1",
+    "source": "reuse_prefix"
+  },
+  "D519": {
+    "name": "ARABELLA BAYERN",
+    "muxes": 6,
+    "raw_key": "DAB_D519",
+    "source": "radiode",
+    "matched": "Arabella Bayern",
+    "url": "https://station-images-prod.radio-assets.com/630/arabellabayern.jpeg?version=553e32c23754415f6fa7cc8589d9f026da830061",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D52F": {
+    "name": "105'5 SPREERADIO",
+    "muxes": 1,
+    "raw_key": "DAB_D52F",
+    "source": "override_wiki",
+    "matched": "wiki:105’5 Spreeradio",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/105%275_Spreeradio_Logo_2024.svg/960px-105%275_Spreeradio_Logo_2024.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      573
+    ]
+  },
+  "D531": {
+    "name": "Antenne CB",
+    "muxes": 1,
+    "raw_key": "BRAND_ANTENNE_BRANDENBURG",
+    "source": "reuse_prefix"
+  },
+  "D532": {
+    "name": "radio1 CB",
+    "muxes": 1,
+    "raw_key": "BRAND_RADIOEINS",
+    "source": "reuse_prefix"
+  },
+  "D561": {
+    "name": "hr1 Nordhessen",
+    "muxes": 1,
+    "raw_key": "DE_D361_HR1",
+    "source": "reuse_prefix"
+  },
+  "D563": {
+    "name": "hr3 Nordhessen",
+    "muxes": 1,
+    "raw_key": "DE_D363_HR3",
+    "source": "reuse_prefix"
+  },
+  "D564": {
+    "name": "hr4 Nordhessen",
+    "muxes": 1,
+    "raw_key": "DE_D364_HR4",
+    "source": "reuse_prefix"
+  },
+  "D568": {
+    "name": "FFH GIESSEN",
+    "muxes": 1,
+    "raw_key": "STOCK_D368",
+    "source": "reuse_prefix"
+  },
+  "D571": {
+    "name": "NDR 1 MV HRO",
+    "muxes": 1,
+    "raw_key": "DE_D371_NDR_1_MV",
+    "source": "reuse_prefix"
+  },
+  "D57A": {
+    "name": "ANTENNE AC",
+    "muxes": 1,
+    "raw_key": "DAB_D57A",
+    "source": "radiode",
+    "matched": "Antenne AC",
+    "url": "https://station-images-prod.radio-assets.com/630/antenneac.png?version=478028b2eb032299f9a68e9e7ba72439e2835ce1",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D57C": {
+    "name": "Radio Vest",
+    "muxes": 1,
+    "raw_key": "DAB_1C9C",
+    "source": "reuse_name"
+  },
+  "D581": {
+    "name": "NDR 1 NDS LG",
+    "muxes": 2,
+    "raw_key": "DE_D381_NDR1_NDS",
+    "source": "reuse_prefix"
+  },
+  "D582": {
+    "name": "NDR 2 HH",
+    "muxes": 1,
+    "raw_key": "DE_D382_NDR_2",
+    "source": "reuse_prefix"
+  },
+  "D58C": {
+    "name": "RT1 ND-SOB",
+    "muxes": 1,
+    "raw_key": "BRAND_HITRADIO_RT1",
+    "source": "reuse_prefix"
+  },
+  "D592": {
+    "name": "WDR 2 OWL",
+    "muxes": 1,
+    "raw_key": "STOCK_D392",
+    "source": "reuse_prefix"
+  },
+  "D594": {
+    "name": "WDR 4 OWL",
+    "muxes": 1,
+    "raw_key": "STOCK_D394",
+    "source": "reuse_prefix"
+  },
+  "D599": {
+    "name": "Radio Koeln",
+    "muxes": 1,
+    "raw_key": "DAB_D599",
+    "source": "radiode",
+    "matched": "Radio Köln",
+    "url": "https://station-images-prod.radio-assets.com/630/radiokoeln.png?version=a6d017c0fb3ff5a459682439672101f6399aba86",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D5C9": {
+    "name": "HITRADIO RTL Lau",
+    "muxes": 1,
+    "raw_key": "BRAND_HITRADIO_RTL",
+    "source": "reuse_prefix"
+  },
+  "D5D1": {
+    "name": "MDR S-ANHALT HAL",
+    "muxes": 1,
+    "raw_key": "BRAND_MDR_SACHSEN_ANHALT",
+    "source": "reuse_prefix"
+  },
+  "D5D7": {
+    "name": "MDR SchlagerW ST",
+    "muxes": 1,
+    "raw_key": "BRAND_MDR_SCHLAGERWELT",
+    "source": "reuse_prefix"
+  },
+  "D5D8": {
+    "name": "Radio Brocken DE",
+    "muxes": 1,
+    "raw_key": "DAB_D5D8",
+    "source": "radiode",
+    "matched": "Radio Brocken",
+    "url": "https://station-images-prod.radio-assets.com/630/radiobrocken.png?version=6a585f2ba10496a494517574516bc816f7d1056d",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D5D9": {
+    "name": "radio SAW MAGDEB",
+    "muxes": 1,
+    "raw_key": "STOCK_D3D9",
+    "source": "reuse_prefix"
+  },
+  "D5E1": {
+    "name": "NDR 1 SH FL",
+    "muxes": 1,
+    "raw_key": "BRAND_NDR1_WELLE_NORD",
+    "source": "reuse_prefix"
+  },
+  "D5F9": {
+    "name": "LandesWelle-Ost",
+    "muxes": 1,
+    "raw_key": "STOCK_D3F9",
+    "source": "reuse_prefix"
+  },
+  "D609": {
+    "name": "DONAU 3 FM",
+    "muxes": 1,
+    "raw_key": "DAB_D609",
+    "source": "radiode",
+    "matched": "DONAU 3 FM",
+    "url": "https://station-images-prod.radio-assets.com/630/donau3fm.png?version=b66fe98bd103c94f44a1feb7dc5bf404106af1de",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D61A": {
+    "name": "UNSER RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_D61A",
+    "source": "override_radiode",
+    "matched": "radiode:unserradio",
+    "url": "https://station-images-prod.radio-assets.com/630/unserradio.png?version=38495d892295a7d69a230b2bbcb79d342da399d9",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D631": {
+    "name": "Antenne FFO",
+    "muxes": 1,
+    "raw_key": "BRAND_ANTENNE_BRANDENBURG",
+    "source": "reuse_prefix"
+  },
+  "D632": {
+    "name": "radio1 FFO",
+    "muxes": 1,
+    "raw_key": "BRAND_RADIOEINS",
+    "source": "reuse_prefix"
+  },
+  "D671": {
+    "name": "NDR 1 MV HGW",
+    "muxes": 2,
+    "raw_key": "DE_D371_NDR_1_MV",
+    "source": "reuse_prefix"
+  },
+  "D681": {
+    "name": "NDR 1 NDS OL",
+    "muxes": 2,
+    "other_names": [
+      "NDR1 NDS OL"
+    ],
+    "raw_key": "DE_D381_NDR1_NDS",
+    "source": "reuse_prefix"
+  },
+  "D68C": {
+    "name": "RT1 Nordschwaben",
+    "muxes": 1,
+    "raw_key": "BRAND_HITRADIO_RT1",
+    "source": "reuse_prefix"
+  },
+  "D692": {
+    "name": "WDR 2 RUHRGEBIET",
+    "muxes": 1,
+    "raw_key": "STOCK_D392",
+    "source": "reuse_prefix"
+  },
+  "D694": {
+    "name": "WDR 4 RUHRGEBIET",
+    "muxes": 1,
+    "raw_key": "STOCK_D394",
+    "source": "reuse_prefix"
+  },
+  "D6C9": {
+    "name": "HITRADIO RTL DD",
+    "muxes": 1,
+    "raw_key": "BRAND_HITRADIO_RTL",
+    "source": "reuse_prefix"
+  },
+  "D6D1": {
+    "name": "MDR S-ANHALT SDL",
+    "muxes": 1,
+    "raw_key": "BRAND_MDR_SACHSEN_ANHALT",
+    "source": "reuse_prefix"
+  },
+  "D6D7": {
+    "name": "MDR SchlagerW SN",
+    "muxes": 1,
+    "raw_key": "BRAND_MDR_SCHLAGERWELT",
+    "source": "reuse_prefix"
+  },
+  "D6D8": {
+    "name": "Radio Brocken",
+    "muxes": 1,
+    "raw_key": "DAB_D6D8",
+    "source": "radiode",
+    "matched": "Radio Brocken",
+    "url": "https://station-images-prod.radio-assets.com/630/radiobrocken.png?version=6a585f2ba10496a494517574516bc816f7d1056d",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D6D9": {
+    "name": "radio SAW HALLE",
+    "muxes": 1,
+    "raw_key": "STOCK_D3D9",
+    "source": "reuse_prefix"
+  },
+  "D6E1": {
+    "name": "NDR 1 SH HEI",
+    "muxes": 2,
+    "raw_key": "BRAND_NDR1_WELLE_NORD",
+    "source": "reuse_prefix"
+  },
+  "D6F8": {
+    "name": "ANTENNETHÜ MITTE",
+    "muxes": 1,
+    "raw_key": "STOCK_D3F8",
+    "source": "reuse_prefix"
+  },
+  "D70D": {
+    "name": "Radio Ton",
+    "muxes": 1,
+    "raw_key": "DAB_D70D",
+    "source": "radiobrowser",
+    "matched": "Radio Ton",
+    "url": "https://www.radioton.de/storage/thumbs/192x192/r:1693564697/95010.png",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "D711": {
+    "name": "BAYERN 1 Main",
+    "muxes": 6,
+    "raw_key": "DE_D311_BAYERN_1",
+    "source": "reuse_prefix"
+  },
+  "D71B": {
+    "name": "RADIO IN",
+    "muxes": 1,
+    "raw_key": "DAB_D71B",
+    "source": "radiobrowser",
+    "matched": "RADIO IN",
+    "url": "https://www.radio-in.de/storage/thumbs/600x/r:1704790346/453654.png",
+    "size": [
+      599,
+      199
+    ]
+  },
+  "D71D": {
+    "name": "106.4 TOP FM",
+    "muxes": 2,
+    "raw_key": "DAB_D71D",
+    "source": "radiobrowser",
+    "matched": "106.4 TOP FM",
+    "url": "https://topfm.imsueden.de/storage/thumbs/192x192/r:1677681996/1270.png",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "D731": {
+    "name": "Antenne PZL",
+    "muxes": 1,
+    "raw_key": "BRAND_ANTENNE_BRANDENBURG",
+    "source": "reuse_prefix"
+  },
+  "D761": {
+    "name": "hr1 Mittelhessen",
+    "muxes": 1,
+    "raw_key": "DE_D361_HR1",
+    "source": "reuse_prefix"
+  },
+  "D763": {
+    "name": "hr3 Mittelhessen",
+    "muxes": 1,
+    "raw_key": "DE_D363_HR3",
+    "source": "reuse_prefix"
+  },
+  "D764": {
+    "name": "hr4 Mittelhessen",
+    "muxes": 1,
+    "raw_key": "DE_D364_HR4",
+    "source": "reuse_prefix"
+  },
+  "D768": {
+    "name": "FFH DARMSTADT",
+    "muxes": 1,
+    "raw_key": "STOCK_D368",
+    "source": "reuse_prefix"
+  },
+  "D771": {
+    "name": "NDR 1 MV NB",
+    "muxes": 2,
+    "raw_key": "DE_D371_NDR_1_MV",
+    "source": "reuse_prefix"
+  },
+  "D781": {
+    "name": "NDR1 NDS OS",
+    "muxes": 1,
+    "raw_key": "DE_D381_NDR1_NDS",
+    "source": "reuse_prefix"
+  },
+  "D782": {
+    "name": "NDR 2 MV",
+    "muxes": 5,
+    "raw_key": "DE_D382_NDR_2",
+    "source": "reuse_prefix"
+  },
+  "D784": {
+    "name": "NDR Info MV",
+    "muxes": 3,
+    "raw_key": "DE_D384_NDR_INFO",
+    "source": "reuse_prefix"
+  },
+  "D78A": {
+    "name": "ARABELLA MÜNCHEN",
+    "muxes": 1,
+    "raw_key": "DAB_D78A",
+    "source": "radiode",
+    "matched": "Radio Arabella München",
+    "url": "https://station-images-prod.radio-assets.com/630/radioarabella.jpeg?version=59bd4f81d64bae87171a0bae69ee86b805f0d6c7",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D78C": {
+    "name": "GONG WUERZBURG",
+    "muxes": 1,
+    "raw_key": "DAB_D78C",
+    "source": "override_radiode",
+    "matched": "radiode:1069radiogong",
+    "url": "https://station-images-prod.radio-assets.com/630/1069radiogong.png?version=dd3e7914bb6ad0eb6d5024434d4bddb890dfdce3",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D792": {
+    "name": "WDR 2 RHEIN-RUHR",
+    "muxes": 1,
+    "raw_key": "STOCK_D392",
+    "source": "reuse_prefix"
+  },
+  "D794": {
+    "name": "WDR 4 RHEIN-RUHR",
+    "muxes": 1,
+    "raw_key": "STOCK_D394",
+    "source": "reuse_prefix"
+  },
+  "D79A": {
+    "name": "RADIO WMW",
+    "muxes": 1,
+    "raw_key": "DAB_D79A",
+    "source": "radiobrowser",
+    "matched": "RADIO WMW",
+    "url": "https://logos-der-nrwlokalradios.s3.eu-central-1.amazonaws.com/0146-36-13.png",
+    "size": [
+      288,
+      162
+    ]
+  },
+  "D79B": {
+    "name": "Radio Berg",
+    "muxes": 1,
+    "raw_key": "DAB_D79B",
+    "source": "radiode",
+    "matched": "Radio Berg",
+    "url": "https://station-images-prod.radio-assets.com/630/radioberg.png?version=545968f0e3da28affa528ae9cbd591db8d822337",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D7C4": {
+    "name": "MDR SACHSEN SORB",
+    "muxes": 1,
+    "raw_key": "DE_D4C1_MDR_SACH",
+    "source": "reuse_prefix"
+  },
+  "D7C9": {
+    "name": "HITRADIO RTL Che",
+    "muxes": 3,
+    "raw_key": "BRAND_HITRADIO_RTL",
+    "source": "reuse_prefix"
+  },
+  "D7D1": {
+    "name": "MDR S-ANHALT DE",
+    "muxes": 1,
+    "raw_key": "BRAND_MDR_SACHSEN_ANHALT",
+    "source": "reuse_prefix"
+  },
+  "D7D9": {
+    "name": "radio SAW DESSAU",
+    "muxes": 1,
+    "raw_key": "STOCK_D3D9",
+    "source": "reuse_prefix"
+  },
+  "D7E1": {
+    "name": "NDR 1 SH HL",
+    "muxes": 1,
+    "raw_key": "BRAND_NDR1_WELLE_NORD",
+    "source": "reuse_prefix"
+  },
+  "D811": {
+    "name": "BAYERN 1 NBy/Obf",
+    "muxes": 1,
+    "raw_key": "DE_D311_BAYERN_1",
+    "source": "reuse_prefix"
+  },
+  "D831": {
+    "name": "Antenne PBG",
+    "muxes": 1,
+    "raw_key": "BRAND_ANTENNE_BRANDENBURG",
+    "source": "reuse_prefix"
+  },
+  "D861": {
+    "name": "hr1 Rhein-Main",
+    "muxes": 1,
+    "raw_key": "DE_D361_HR1",
+    "source": "reuse_prefix"
+  },
+  "D863": {
+    "name": "hr3 Rhein-Main",
+    "muxes": 1,
+    "raw_key": "DE_D363_HR3",
+    "source": "reuse_prefix"
+  },
+  "D864": {
+    "name": "hr4 Rhein-Main",
+    "muxes": 1,
+    "raw_key": "DE_D364_HR4",
+    "source": "reuse_prefix"
+  },
+  "D868": {
+    "name": "FFH FULDA",
+    "muxes": 1,
+    "raw_key": "STOCK_D368",
+    "source": "reuse_prefix"
+  },
+  "D881": {
+    "name": "NDR 1 NDS BS",
+    "muxes": 1,
+    "raw_key": "DE_D381_NDR1_NDS",
+    "source": "reuse_prefix"
+  },
+  "D882": {
+    "name": "NDR 2 NDS",
+    "muxes": 6,
+    "raw_key": "DE_D382_NDR_2",
+    "source": "reuse_prefix"
+  },
+  "D888": {
+    "name": "ffn",
+    "muxes": 1,
+    "raw_key": "DAB_D888",
+    "source": "radiobrowser",
+    "matched": "ffn",
+    "url": "https://www.ffn.de/fileadmin/ffn.de/musik/streams/ffn.png",
+    "size": [
+      310,
+      278
+    ]
+  },
+  "D8C9": {
+    "name": "HITRADIO RTL Lpz",
+    "muxes": 1,
+    "raw_key": "BRAND_HITRADIO_RTL",
+    "source": "reuse_prefix"
+  },
+  "D8D1": {
+    "name": "MDR S-ANHALT EXT",
+    "muxes": 1,
+    "raw_key": "BRAND_MDR_SACHSEN_ANHALT",
+    "source": "reuse_prefix"
+  },
+  "D8D8": {
+    "name": "Radio Brocken AM",
+    "muxes": 1,
+    "raw_key": "DAB_D8D8",
+    "source": "radiode",
+    "matched": "Radio Brocken",
+    "url": "https://station-images-prod.radio-assets.com/630/radiobrocken.png?version=6a585f2ba10496a494517574516bc816f7d1056d",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D8E1": {
+    "name": "NDR 1 SH NOR",
+    "muxes": 2,
+    "raw_key": "BRAND_NDR1_WELLE_NORD",
+    "source": "reuse_prefix"
+  },
+  "D8F8": {
+    "name": "ANTENNETHÜ OST",
+    "muxes": 1,
+    "raw_key": "STOCK_D3F8",
+    "source": "reuse_prefix"
+  },
+  "D8F9": {
+    "name": "LandesWelle-Mit.",
+    "muxes": 1,
+    "raw_key": "STOCK_D3F9",
+    "source": "reuse_prefix"
+  },
+  "D911": {
+    "name": "BAYERN 1 Schw",
+    "muxes": 6,
+    "raw_key": "DE_D311_BAYERN_1",
+    "source": "reuse_prefix"
+  },
+  "D91A": {
+    "name": "Primavera",
+    "muxes": 1,
+    "raw_key": "DAB_D91A",
+    "source": "radiode",
+    "matched": "Radio Primavera",
+    "url": "https://station-images-prod.radio-assets.com/630/radioprimavera.jpeg?version=c74b9d3bd372254c1a432596ee16f5daf7796404",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D91B": {
+    "name": "RT1 MEMMINGEN",
+    "muxes": 1,
+    "raw_key": "BRAND_HITRADIO_RT1",
+    "source": "reuse_prefix"
+  },
+  "D91E": {
+    "name": "RADIO OBERLAND",
+    "muxes": 1,
+    "raw_key": "DAB_D91E",
+    "source": "radiode",
+    "matched": "Radio Oberland",
+    "url": "https://station-images-prod.radio-assets.com/630/radiooberland.png?version=1",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D98C": {
+    "name": "GONG SCHWEINFURT",
+    "muxes": 1,
+    "raw_key": "DAB_D98C",
+    "source": "radiode",
+    "matched": "Radio Gong Schweinfurt",
+    "url": "https://station-images-prod.radio-assets.com/630/radiogongschweinfurt.png?version=c798db91248cb1ee64ff391264ffe10ec7095ac7",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "D992": {
+    "name": "WDR 2 RHEINLAND",
+    "muxes": 1,
+    "raw_key": "STOCK_D392",
+    "source": "reuse_prefix"
+  },
+  "D994": {
+    "name": "WDR 4 RHEINLAND",
+    "muxes": 1,
+    "raw_key": "STOCK_D394",
+    "source": "reuse_prefix"
+  },
+  "D9C1": {
+    "name": "MDRSACHSEN EXTRA",
+    "muxes": 1,
+    "raw_key": "DE_D4C1_MDR_SACH",
+    "source": "reuse_prefix"
+  },
+  "D9D8": {
+    "name": "Radio Brocken MD",
+    "muxes": 1,
+    "raw_key": "DAB_D9D8",
+    "source": "radiode",
+    "matched": "Radio Brocken",
+    "url": "https://station-images-prod.radio-assets.com/630/radiobrocken.png?version=6a585f2ba10496a494517574516bc816f7d1056d",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DA08": {
+    "name": "DONAU 3 FM",
+    "muxes": 1,
+    "raw_key": "DAB_D609",
+    "source": "reuse_name"
+  },
+  "DA19": {
+    "name": "gong fm",
+    "muxes": 1,
+    "raw_key": "DAB_DA19",
+    "source": "radiode",
+    "matched": "gong fm",
+    "url": "https://station-images-prod.radio-assets.com/630/gongfm.png?version=aee7634e88df813587099c6ceb216ec15c761e22",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DA1A": {
+    "name": "EUROHERZ",
+    "muxes": 1,
+    "raw_key": "DAB_DA1A",
+    "source": "radiode",
+    "matched": "Radio Euroherz",
+    "url": "https://station-images-prod.radio-assets.com/630/euroherz.png?version=b97b7b85d08161a04f2026166a598532385dea5b",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DA1B": {
+    "name": "BAMBERG",
+    "muxes": 1,
+    "raw_key": "DAB_DA1B",
+    "source": "radiode",
+    "matched": "Radio Bamberg",
+    "url": "https://station-images-prod.radio-assets.com/630/radiobamberg.png?version=536aceef87ae0fbb7cc8b3e2de82010d05b72e6e",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DA1C": {
+    "name": "BAYERNWELLE",
+    "muxes": 1,
+    "raw_key": "DAB_DA1C",
+    "source": "radiode",
+    "matched": "Bayernwelle",
+    "url": "https://station-images-prod.radio-assets.com/300/bayernwelle.png?version=b0882cea38b28425ef6b68ecae9cec1a23c16851",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "DA39": {
+    "name": "RT1 in the mix",
+    "muxes": 2,
+    "raw_key": "DAB_DA39",
+    "source": "radiode",
+    "matched": "RT1 IN THE MIX ",
+    "url": "https://station-images-prod.radio-assets.com/630/rt1inthemix.png?version=86f2d5d05fe7017c8a79017831cab32a87f675c5",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DA78": {
+    "name": "RADIO KIEPENKERL",
+    "muxes": 1,
+    "raw_key": "DAB_DA78",
+    "source": "radiode",
+    "matched": "Radio Kiepenkerl",
+    "url": "https://station-images-prod.radio-assets.com/630/radiokiepenkerl.png?version=5207423b3907a05b396c86fd8891e7a770dffcd9",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DA7A": {
+    "name": "Radio Paradiso",
+    "muxes": 1,
+    "raw_key": "DAB_1021",
+    "source": "reuse_name"
+  },
+  "DA92": {
+    "name": "WDR 2 MÜNSTERL.",
+    "muxes": 1,
+    "raw_key": "STOCK_D392",
+    "source": "reuse_prefix"
+  },
+  "DA94": {
+    "name": "WDR 4 MÜNSTERL.",
+    "muxes": 1,
+    "raw_key": "STOCK_D394",
+    "source": "reuse_prefix"
+  },
+  "DA9A": {
+    "name": "Radio WAF",
+    "muxes": 1,
+    "raw_key": "DAB_DA9A",
+    "source": "override_wiki",
+    "matched": "wiki:Radio WAF",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Radio_WAF_logo.svg/960px-Radio_WAF_logo.svg.png?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      677
+    ]
+  },
+  "DA9D": {
+    "name": "RADIO RST",
+    "muxes": 1,
+    "raw_key": "DAB_DA9D",
+    "source": "override_radiode",
+    "matched": "radiode:radiorst",
+    "url": "https://station-images-prod.radio-assets.com/630/radiorst.png?version=75ba450ae86e7175cf7df648f8e36e1b277bfe17",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DB19": {
+    "name": "Radio ISW",
+    "muxes": 1,
+    "raw_key": "DAB_DB19",
+    "source": "override_radiode",
+    "matched": "radiode:radioisw",
+    "url": "https://station-images-prod.radio-assets.com/630/radioisw.png?version=25d6b8e9f18ce125f911d142a1c6e090b94e2544",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DB1A": {
+    "name": "ALPENWELLE",
+    "muxes": 1,
+    "raw_key": "DAB_DB1A",
+    "source": "radiode",
+    "matched": "Alpenwelle",
+    "url": "https://station-images-prod.radio-assets.com/300/alpenwelle.png?version=ee1d0fb05e0e0dcf5caeff19f7b4bb8bc5a352f4",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "DB92": {
+    "name": "WDR 2 SÜDWESTF",
+    "muxes": 1,
+    "raw_key": "STOCK_D392",
+    "source": "reuse_prefix"
+  },
+  "DB94": {
+    "name": "WDR 4 SÜDWESTF",
+    "muxes": 1,
+    "raw_key": "STOCK_D394",
+    "source": "reuse_prefix"
+  },
+  "DB98": {
+    "name": "WELLE NR",
+    "muxes": 1,
+    "raw_key": "DAB_DB98",
+    "source": "override_radiode",
+    "matched": "radiode:welleniederrhein",
+    "url": "https://station-images-prod.radio-assets.com/630/welleniederrhein.png?version=4494854a660d79341ff530bd608e9686cfd37476",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DC1A": {
+    "name": "Absolut HOT",
+    "muxes": 1,
+    "raw_key": "DAB_DC1A",
+    "source": "radiode",
+    "matched": "Absolut HOT",
+    "url": "https://station-images-prod.radio-assets.com/630/absoluthot.png?version=93b6f58818c415a6c0be2ed813ac3ec5bdae3238",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DC1E": {
+    "name": "MAINWELLE",
+    "muxes": 1,
+    "raw_key": "DAB_DC1E",
+    "source": "radiode",
+    "matched": "Radio Mainwelle",
+    "url": "https://station-images-prod.radio-assets.com/630/mainwelle.png?version=d9a849bec0d442ac033c688d96dddcfbd368e0aa",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DC92": {
+    "name": "WDR 2 BERG.-LAND",
+    "muxes": 1,
+    "raw_key": "STOCK_D392",
+    "source": "reuse_prefix"
+  },
+  "DD1B": {
+    "name": "MAXIMAL RADIONBY",
+    "muxes": 1,
+    "raw_key": "DAB_DD1B",
+    "source": "radiode",
+    "matched": "maximal Radio Niederbayern",
+    "url": "https://station-images-prod.radio-assets.com/630/trausnitz.jpeg?version=5429edb0674041502987097e1cf1381cf52a8774",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DD9F": {
+    "name": "NEWS 89.4",
+    "muxes": 1,
+    "raw_key": "DAB_DD9F",
+    "source": "override_radiode",
+    "matched": "radiode:news894",
+    "url": "https://station-images-prod.radio-assets.com/630/news894.png?version=b0602aef50e916016eec04b332ea8634477e86ad",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DDF8": {
+    "name": "Dorfkindradio",
+    "muxes": 1,
+    "raw_key": "DAB_DDF8",
+    "source": "radiobrowser",
+    "matched": "Dorfkindradio",
+    "url": "https://static.mytuner.mobi/media/tvos_radios/859/antenne-thuringen-dorfkindradio.8ca98938.png",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "DE19": {
+    "name": "ENERGY NUERNBERG",
+    "muxes": 1,
+    "raw_key": "DAB_DE19",
+    "source": "radiode",
+    "matched": "ENERGY Nürnberg",
+    "url": "https://station-images-prod.radio-assets.com/300/energynuernberg.png?version=91bbcab9eb8cb00928a47108b3439cdc3f0adbe7",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "DE1E": {
+    "name": "MAXIMAL RADIO SR",
+    "muxes": 1,
+    "raw_key": "DAB_DE1E",
+    "source": "radiode",
+    "matched": "maximal Radio Niederbayern",
+    "url": "https://station-images-prod.radio-assets.com/630/trausnitz.jpeg?version=5429edb0674041502987097e1cf1381cf52a8774",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DE82": {
+    "name": "NDR 2 SH",
+    "muxes": 5,
+    "raw_key": "DE_D382_NDR_2",
+    "source": "reuse_prefix"
+  },
+  "DE84": {
+    "name": "NDR Info SH",
+    "muxes": 1,
+    "raw_key": "DE_D384_NDR_INFO",
+    "source": "reuse_prefix"
+  },
+  "DEF8": {
+    "name": "ANT.THU.CLASSICS",
+    "muxes": 1,
+    "raw_key": "DAB_DEF8",
+    "source": "override_radiode",
+    "matched": "radiode:antennethueringenclassics",
+    "url": "https://station-images-prod.radio-assets.com/630/antennethueringenclassics.png?version=ea862c782b5de394c4f3bd71f917ddd918428415",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DEF9": {
+    "name": "antenne OSTALGIE",
+    "muxes": 1,
+    "raw_key": "DAB_DEF9",
+    "source": "radiode",
+    "matched": "antenne OSTALGIE",
+    "url": "https://station-images-prod.radio-assets.com/630/antenneostalgie.png?version=1bca3896d74c718f33cdb87b2fb816c3dfad4e6a",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DF0B": {
+    "name": "RADIO 7",
+    "muxes": 1,
+    "raw_key": "DAB_D30B",
+    "source": "reuse_name"
+  },
+  "DF15": {
+    "name": "BR24live",
+    "muxes": 3,
+    "other_names": [
+      "chillout antenne"
+    ],
+    "raw_key": "DE_D315_B5_AKT",
+    "source": "reuse_prefix"
+  },
+  "DF16": {
+    "name": "BR Heimat",
+    "muxes": 2,
+    "raw_key": "DAB_DF16",
+    "source": "radiode",
+    "matched": "BR Heimat",
+    "url": "https://station-images-prod.radio-assets.com/630/brheimat.png?version=1",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DF84": {
+    "name": "NDR Info Spezial",
+    "muxes": 17,
+    "raw_key": "DE_D384_NDR_INFO",
+    "source": "reuse_prefix"
+  },
+  "DF91": {
+    "name": "1LIVE diGGi",
+    "muxes": 1,
+    "raw_key": "DAB_DF91",
+    "source": "radiode",
+    "matched": "1LIVE diggi",
+    "url": "https://station-images-prod.radio-assets.com/630/1livediggi.png?version=772862a63e0bdedcbdab0d60affde65a6e53d0f0",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DF95": {
+    "name": "WDR Maus",
+    "muxes": 4,
+    "other_names": [
+      "Die Maus"
+    ],
+    "raw_key": "DAB_DF95",
+    "source": "radiode",
+    "matched": "Die Maus",
+    "url": "https://station-images-prod.radio-assets.com/630/diemaus.jpeg?version=1bd2cc42c1dc28cb5933f1b43221fb4c26a80d4e",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "DF96": {
+    "name": "WDR Event",
+    "muxes": 1,
+    "raw_key": "DAB_DF96",
+    "source": "radiode",
+    "matched": "WDR Event",
+    "url": "https://station-images-prod.radio-assets.com/300/wdrevent.png?version=1608a4eb34ff714063ecc832cac9b86c50a64345",
+    "size": [
+      300,
+      300
+    ]
+  }
+}

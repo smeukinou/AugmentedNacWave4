@@ -1,40 +1,40 @@
 #!/usr/bin/env python3
 """
-Vérifie l'intégrité des 94 paires PNG/TGA générées dans new_radio_icons/stationLogos/FRA/.
+Vérifie l'intégrité des paires PNG/TGA générées dans new_radio_icons/stationLogos/<PAYS>/.
+
+Checks the generated PNG/TGA pairs of one country:
+    python3 verify_logos.py                # France (FRA), default
+    python3 verify_logos.py --country DE   # Germany (DEU)
+
+Logos kept unchanged from the firmware are accepted in their original formats
+(palette PNG, 8-bit colour-mapped TGA), since the NAC ships them that way.
 """
-import csv
 import json
 import struct
 import sys
-from pathlib import Path
 from PIL import Image
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-CSV_PATH = (
-    REPO_ROOT
-    / "extracted_firmware/app-resources/radio-app-data-resource/media/datastore/radio/stationLogos/PI_Code_List.csv"
-)
-FRA_DIR = REPO_ROOT / "new_radio_icons/stationLogos/FRA"
-EXTRA_MANIFEST = REPO_ROOT / "new_radio_icons/extra_dab_sids.json"
+from countries import country_from_args, stock_rows
+
+TGA_SIZE_24BIT = 196652
 
 
 def main() -> int:
-    expected_pis = []
-    with CSV_PATH.open(encoding="utf-8") as f:
-        for row in csv.reader(f):
-            if len(row) >= 4 and row[1] == "FR":
-                expected_pis.append(row[2].upper())
+    country = country_from_args(__doc__)
+    out_dir = country.out_dir
 
-    if EXTRA_MANIFEST.exists():
-        extra = json.loads(EXTRA_MANIFEST.read_text(encoding="utf-8"))
+    expected_pis = [pi for pi, _ in stock_rows(country)]
+    if country.manifest.exists():
+        extra = json.loads(country.manifest.read_text(encoding="utf-8"))
         for sid in sorted(extra.keys()):
             if sid.upper() not in expected_pis:
                 expected_pis.append(sid.upper())
 
     errors = []
+    kept_stock = 0
     for pi in expected_pis:
-        png_path = FRA_DIR / f"{pi}.png"
-        tga_path = FRA_DIR / f"{pi}.tga"
+        png_path = out_dir / f"{pi}.png"
+        tga_path = out_dir / f"{pi}.tga"
         if not png_path.exists():
             errors.append(f"Missing PNG: {png_path.name}")
             continue
@@ -42,13 +42,23 @@ def main() -> int:
             errors.append(f"Missing TGA: {tga_path.name}")
             continue
 
+        stock_png, stock_tga = country.stock_dir / f"{pi}.png", country.stock_dir / f"{pi}.tga"
+        if (
+            stock_png.exists()
+            and stock_tga.exists()
+            and png_path.read_bytes() == stock_png.read_bytes()
+            and tga_path.read_bytes() == stock_tga.read_bytes()
+        ):
+            kept_stock += 1
+            continue
+
         with Image.open(png_path) as im:
             if im.size != (256, 256) or im.mode != "RGBA":
                 errors.append(f"Invalid PNG {pi}.png: size={im.size}, mode={im.mode}")
 
         raw_tga = tga_path.read_bytes()
-        if len(raw_tga) != 196652:
-            errors.append(f"Invalid TGA size {pi}.tga: {len(raw_tga)} bytes (expected 196652)")
+        if len(raw_tga) != TGA_SIZE_24BIT:
+            errors.append(f"Invalid TGA size {pi}.tga: {len(raw_tga)} bytes (expected {TGA_SIZE_24BIT})")
         else:
             img_type = raw_tga[2]
             w, h, bpp, desc = struct.unpack("<HHBB", raw_tga[12:18])
@@ -60,8 +70,9 @@ def main() -> int:
             print("ERROR:", e)
         return 1
 
-    all_files = list(FRA_DIR.iterdir())
-    print(f"OK: {len(expected_pis)}/{len(expected_pis)} pairs verified ({len(all_files)} files total, 0 errors).")
+    all_files = list(out_dir.iterdir())
+    kept = f", {kept_stock} kept from firmware" if kept_stock else ""
+    print(f"OK: {len(expected_pis)}/{len(expected_pis)} pairs verified ({len(all_files)} files total{kept}, 0 errors).")
     return 0
 
 
