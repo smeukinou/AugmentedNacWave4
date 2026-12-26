@@ -71,6 +71,9 @@ Screenshot directory: [`screenshots/`](screenshots/)
 
 ### How to install safely
 
+> [!TIP]
+> **Easier installation (Beta):** to make installing modules on your NAC Wave 4 easier, you can try the companion project currently in beta testing: [**OpenMyNacWider**](https://github.com/smeukinou/OpenMyNacWider).
+
 0. **Get the project:** download the ZIP from GitHub ([AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) → **Code → Download ZIP**) and extract it, or clone it with `git clone https://github.com/smeukinou/AugmentedNacWave4.git`.
 1. **Check compatibility:** follow the module's compatibility check before changing anything. It only reads information and tells you whether the module is suitable for your system.
 2. **Back up:** save the original state using the module's backup step.
@@ -169,6 +172,9 @@ Dossier des captures : [`screenshots/`](screenshots/)
 ---
 
 ### Installation sans risque
+
+> [!TIP]
+> **Installation simplifiée (Bêta) :** pour faciliter l'installation des modules sur votre NAC Wave 4, vous pouvez essayer le projet compagnon actuellement en bêta-test : [**OpenMyNacWider**](https://github.com/smeukinou/OpenMyNacWider).
 
 0. **Récupérer le projet :** téléchargez le ZIP depuis GitHub ([AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) → **Code → Download ZIP**) puis décompressez-le, ou clonez-le avec `git clone https://github.com/smeukinou/AugmentedNacWave4.git`.
 1. **Vérifier la compatibilité :** suivez la vérification de compatibilité du module avant toute modification. Elle se contente de lire les informations et vous indique si le module convient à votre système.
