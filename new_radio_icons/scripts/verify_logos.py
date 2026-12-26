@@ -10,10 +10,7 @@ from pathlib import Path
 from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-CSV_PATH = (
-    REPO_ROOT
-    / "extracted_firmware/app-resources/radio-app-data-resource/media/datastore/radio/stationLogos/PI_Code_List.csv"
-)
+CSV_PATH = REPO_ROOT / "new_radio_icons/PI_Code_List.csv"
 FRA_DIR = REPO_ROOT / "new_radio_icons/stationLogos/FRA"
 EXTRA_MANIFEST = REPO_ROOT / "new_radio_icons/extra_dab_sids.json"
 

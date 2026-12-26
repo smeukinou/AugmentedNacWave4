@@ -9,10 +9,7 @@ import json
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-CSV_PATH = (
-    REPO_ROOT
-    / "extracted_firmware/app-resources/radio-app-data-resource/media/datastore/radio/stationLogos/PI_Code_List.csv"
-)
+CSV_PATH = REPO_ROOT / "new_radio_icons/PI_Code_List.csv"
 EXTRA_MANIFEST = REPO_ROOT / "new_radio_icons/extra_dab_sids.json"
 OUT_HTML = REPO_ROOT / "new_radio_icons/preview.html"
 
@@ -24,16 +21,20 @@ def main() -> None:
             if len(row) >= 4 and row[1] == "FR":
                 rows.append((row[2].upper(), row[3]))
 
+    old_fra_dir = REPO_ROOT / "extracted_firmware/app-resources/radio-app-data-resource/media/datastore/radio/stationLogos/FRA"
+    has_old_logos = old_fra_dir.exists()
+
     cards = []
     for pi, name in rows:
         old_rel = f"../extracted_firmware/app-resources/radio-app-data-resource/media/datastore/radio/stationLogos/FRA/{pi}.png"
         new_rel = f"stationLogos/FRA/{pi}.png"
+        old_box = f'<div class="box"><div class="lbl">Ancien</div><img src="{old_rel}" alt="old {pi}"></div>' if has_old_logos else ""
         cards.append(
             f"""
             <div class="card">
               <div class="hdr"><span class="pi">{html.escape(pi)}</span><span class="name">{html.escape(name)}</span></div>
               <div class="pair">
-                <div class="box"><div class="lbl">Ancien</div><img src="{old_rel}" alt="old {pi}"></div>
+                {old_box}
                 <div class="box new"><div class="lbl">Nouveau</div><img src="{new_rel}" alt="new {pi}"></div>
               </div>
             </div>

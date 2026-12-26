@@ -16,6 +16,7 @@
 
 ### Latest changes
 
+- **2026-12-26 — Dark-zone readability & standalone build:** transparent logos with dark/black areas are now automatically placed on a rounded **Graphite Dark Glass** tile (`#4B5563` → `#334155` with a subtle border) so they remain clearly readable on the NAC's dark background without using a white background (opaque and already high-contrast logos are unchanged). `PI_Code_List.csv` is also now bundled directly in `new_radio_icons/` so the scripts run without `extracted_firmware/`.
 - **2026-12-18 — DAB+ corrections:** adds MTI (`F83A`) and Radio Mega (`F8A8`) for Valence/Montélimar, updates Virgin Radio and Tsugi Radio logos, and fixes several incorrect station logo mappings.
 - **2026-12-14 — First release:** adds 587 French radio logo pairs (94 stock stations plus many additional DAB+/FM stations), a browser preview, and a step-by-step installation guide.
 
@@ -144,6 +145,7 @@ reboot
 
 ### Derniers changements
 
+- **26/12/2026 — Lisibilité sur fond sombre & autonomie des scripts :** les logos transparents contenant des zones noires/sombres sont désormais placés automatiquement sur une tuile arrondie **Graphite Dark Glass** (`#4B5563` → `#334155` avec fin liseré) pour rester parfaitement lisibles sur le fond noir du NAC sans recourir à un fond blanc (les logos opaques et ceux déjà contrastés restent inchangés). `PI_Code_List.csv` est également intégré directement dans `new_radio_icons/` afin que les scripts fonctionnent sans `extracted_firmware/`.
 - **18/12/2026 — Corrections DAB+ :** ajout de MTI (`F83A`) et Radio Mega (`F8A8`) pour Valence/Montélimar, mise à jour des logos Virgin Radio et Tsugi Radio, et correction de plusieurs associations de logos erronées.
 - **14/12/2026 — Première version :** ajout de 587 paires de logos radio françaises (94 stations d'origine et de nombreuses stations DAB+/FM supplémentaires), d'un aperçu dans le navigateur et d'un guide d'installation pas-à-pas.
 

@@ -53,6 +53,7 @@ Screenshot directory: [`screenshots/`](screenshots/)
 
 ### Latest changes
 
+- **`new_radio_icons`** (2026-12-26): **dark-zone readability & standalone build** — transparent logos with dark/black areas are now automatically placed on a rounded **Graphite Dark Glass** tile (`#4B5563` → `#334155`) for crisp readability on the NAC's dark background without a white background (opaque and already high-contrast logos stay unchanged), and `PI_Code_List.csv` is now bundled in `new_radio_icons/`.
 - **`better_icockpit_cp`** (2026-12-24): first release — **dual-screen Apple CarPlay & native i-Cockpit Turn-by-Turn** (`44.07.33.32_NAC-r0`, Cirocco cluster). Runs a 100% hardware-accelerated dual VPU H.264 + zero-copy Vivante GLES2 pipeline up to 60 FPS, adapts dynamically to *Navigation*, *Personal*, *Popup*, and *Driving / Dials* views (auto-hiding in *Dials* when no maneuver is imminent), exports native Turn-by-Turn arrows, street names, and ETA to the cluster, and enables High-Fidelity Touch on the central screen.
 
 - **`better_camera`** (2026-12-23): **massive speed improvement (up to +50% FPS — solid 30 FPS in fullscreen)** on VisioPark 2 (jumping from 15–20 FPS to a locked 30 FPS even with sharpening and full color grading enabled), new defaults (`fullscreen=2`, `shader=sharp`, `rcas=70`, `light_360=1`), and new tuning options (`fullscreen=2` fast fullscreen, `light_360`, and `rcas_taps=2|3`).
@@ -150,6 +151,7 @@ Dossier des captures : [`screenshots/`](screenshots/)
 
 ### Derniers changements
 
+- **`new_radio_icons`** (26/12/2026) : **lisibilité sur fond sombre et autonomie des scripts** — les logos transparents comportant des zones noires/sombres sont désormais placés automatiquement sur une tuile arrondie **Graphite Dark Glass** (`#4B5563` → `#334155`) pour rester bien lisibles sur le fond noir du NAC sans fond blanc (les logos opaques et ceux déjà contrastés restent inchangés), et `PI_Code_List.csv` est désormais inclus dans `new_radio_icons/`.
 - **`better_icockpit_cp`** (24/12/2026) : première version — **CarPlay double écran et Turn-by-Turn natif sur combiné i-Cockpit** (`44.07.33.32_NAC-r0`, combiné Cirocco). Pipeline 100 % matériel double VPU H.264 + Vivante GLES2 zero-copy jusqu'à 60 FPS, adaptation dynamique aux vues *Navigation*, *Personnel*, *Popup* et *Conduite / Cadrans* (masquage automatique en vue *Cadrans* hors manœuvre imminente), export natif des flèches Turn-by-Turn, noms de rues et ETA vers le combiné, et tactile haute précision sur l'écran central.
 
 - **`better_camera`** (23/12/2026) : **amélioration massive de la vitesse (jusqu'à +50 % de FPS — 30 FPS constants en plein écran)** sur VisioPark 2 (passage de 15–20 FPS à 30 FPS constants même avec la netteté et la colorimétrie complète activées), nouveaux réglages par défaut (`fullscreen=2`, `shader=sharp`, `rcas=70`, `light_360=1`), et nouvelles options (`fullscreen=2` plein écran rapide, `light_360` et `rcas_taps=2|3`).

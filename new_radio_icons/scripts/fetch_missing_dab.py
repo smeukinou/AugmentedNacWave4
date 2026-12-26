@@ -18,10 +18,7 @@ import openpyxl
 from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-CSV_PATH = (
-    REPO_ROOT
-    / "extracted_firmware/app-resources/radio-app-data-resource/media/datastore/radio/stationLogos/PI_Code_List.csv"
-)
+CSV_PATH = REPO_ROOT / "new_radio_icons/PI_Code_List.csv"
 WOHNORT_HTML = REPO_ROOT / "scratch/wohnort_fr.html"
 ARCOM_XLSX = REPO_ROOT / "scratch/arcom_rds.xlsx"
 RB_JSON = REPO_ROOT / "scratch/rb_fr.json"

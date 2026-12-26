@@ -12,10 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-CSV_PATH = (
-    REPO_ROOT
-    / "extracted_firmware/app-resources/radio-app-data-resource/media/datastore/radio/stationLogos/PI_Code_List.csv"
-)
+CSV_PATH = REPO_ROOT / "new_radio_icons" / "PI_Code_List.csv"
 OUT_ROOT = REPO_ROOT / "new_radio_icons"
 RAW_DIR = OUT_ROOT / "sources_raw"
 FRA_DIR = OUT_ROOT / "stationLogos" / "FRA"
@@ -24,6 +21,7 @@ EXTRA_MANIFEST = OUT_ROOT / "extra_dab_sids.json"
 SIZE = 256
 INNER_SIZE = 228  # 14px margin around logo inside 256x256 tile
 DARK_BG = (11, 17, 30)  # #0B111E (better_radio IVI tile background)
+_GRAPHITE_TILE: Image.Image | None = None
 
 # Aliases in PI_Code_List.csv that share the same station logo
 LOGO_ALIASES = {
@@ -46,6 +44,54 @@ def has_transparency(im: Image.Image) -> bool:
         extrema = alpha.getextrema()
         return extrema[0] < 250
     return False
+
+
+def has_dark_zones(rgba: Image.Image) -> bool:
+    """Return True if >10% of visible pixels have low luminance (< 65)."""
+    visible = 0
+    dark = 0
+    for r, g, b, a in rgba.getdata():
+        if a > 32:
+            visible += 1
+            if (0.299 * r + 0.587 * g + 0.114 * b) < 65:
+                dark += 1
+    return visible > 0 and (dark / visible) > 0.10
+
+
+def get_graphite_tile() -> Image.Image:
+    """Return cached 256x256 dark-glass graphite tile for low-contrast transparent logos."""
+    global _GRAPHITE_TILE
+    if _GRAPHITE_TILE is not None:
+        return _GRAPHITE_TILE
+
+    pad = 6
+    w = SIZE - 2 * pad
+    strip = Image.new("RGBA", (1, w))
+    for y in range(w):
+        t = y / max(1, w - 1)
+        r = round(75 + (51 - 75) * t)
+        g = round(85 + (65 - 85) * t)
+        b = round(99 + (85 - 99) * t)
+        strip.putpixel((0, y), (r, g, b, 255))
+    grad = strip.resize((w, w), Image.Resampling.NEAREST)
+
+    rad = max(12, w // 8)
+    mask = Image.new("L", (w, w), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, w - 1), radius=rad, fill=255)
+    grad.putalpha(mask)
+
+    border = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    ImageDraw.Draw(border).rounded_rectangle(
+        (0, 0, w - 1, w - 1),
+        radius=rad,
+        outline=(148, 163, 184, 90),
+        width=2,
+    )
+    tile = Image.alpha_composite(grad, border)
+    canvas = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    canvas.paste(tile, (pad, pad), tile)
+    _GRAPHITE_TILE = canvas
+    return _GRAPHITE_TILE
 
 
 def render_256_rgba(src_path: Path) -> Image.Image:
@@ -71,6 +117,9 @@ def render_256_rgba(src_path: Path) -> Image.Image:
     offset_x = (SIZE - new_w) // 2
     offset_y = (SIZE - new_h) // 2
     canvas.paste(resized, (offset_x, offset_y), resized)
+
+    if transparent and has_dark_zones(resized):
+        return Image.alpha_composite(get_graphite_tile(), canvas)
     return canvas
 
 
