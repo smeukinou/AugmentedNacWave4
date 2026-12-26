@@ -52,13 +52,16 @@ check_sha256 /usr/lib/ovip/Vehicle/DriveHMILib/libDriveHMILib.so.1.0.0 \
              03b6472bcb1bad9db5e9ed1c9e8315f31e80defd60f7a535bee4751df21cd248 \
              20e4c51c54d2407971939907a64c003b38eccb3274a5dd1d074a96539c3c76e8
 
-QML=/mnt/mmc_ovip/media/datastore/ui/HMIApplications/Vehicle/DriveHMILib/qml/DriveHMILib/DRIVE_0158SkinLogic.qml
-if [ -f "$QML" ]; then
-    echo "[OK]   $QML présent"
-else
-    echo "[FAIL] $QML introuvable"
-    ERR=1
-fi
+QML_DIR=/mnt/mmc_ovip/media/datastore/ui/HMIApplications/Vehicle/DriveHMILib/qml/DriveHMILib
+for qml_name in DRIVE_0158SkinLogic.qml DRIVE_0166SkinLogic.qml DRIVE_0167SkinLogic.qml DRIVE_3644SkinLogic.qml DRIVE_3783SkinLogic.qml; do
+    QML="$QML_DIR/$qml_name"
+    if [ -f "$QML" ]; then
+        echo "[OK]   $QML présent"
+    else
+        echo "[FAIL] $QML introuvable"
+        ERR=1
+    fi
+done
 
 echo ""
 echo "=== 4. Zéro patch binaire & compatibilité Extended CarPlay ==="

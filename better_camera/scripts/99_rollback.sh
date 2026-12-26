@@ -10,7 +10,8 @@ LIB_BC=/usr/lib/ovip/Vehicle/libbetter_camera.so
 LIB_HMI=/usr/lib/ovip/Vehicle/libbetter_camera_hmi.so
 LIB_DRIVE_HOOK=/usr/lib/ovip/Vehicle/libbetter_camera_drive.so
 LIB_DRIVE=/usr/lib/ovip/Vehicle/DriveHMILib/libDriveHMILib.so.1.0.0
-QML=/mnt/mmc_ovip/media/datastore/ui/HMIApplications/Vehicle/DriveHMILib/qml/DriveHMILib/DRIVE_0158SkinLogic.qml
+QML_DIR=/mnt/mmc_ovip/media/datastore/ui/HMIApplications/Vehicle/DriveHMILib/qml/DriveHMILib
+QML_FILES="DRIVE_0158SkinLogic.qml DRIVE_0166SkinLogic.qml DRIVE_0167SkinLogic.qml DRIVE_3644SkinLogic.qml DRIVE_3783SkinLogic.qml"
 CONF=/etc/better_camera.conf
 
 mount -o remount,rw /
@@ -26,12 +27,20 @@ if [ -f "$BACKUP_DIR/libDriveHMILib.so.1.0.0" ]; then
     echo "[OK] Restauré : $LIB_DRIVE"
 fi
 
-if [ -f "$BACKUP_DIR/DRIVE_0158SkinLogic.qml" ]; then
-    mount -o remount,rw /mnt/mmc_ovip
-    cp -a "$BACKUP_DIR/DRIVE_0158SkinLogic.qml" "$QML"
+restored_qml=0
+for qml_name in $QML_FILES; do
+    if [ -f "$BACKUP_DIR/$qml_name" ]; then
+        if [ "$restored_qml" -eq 0 ]; then
+            mount -o remount,rw /mnt/mmc_ovip
+            restored_qml=1
+        fi
+        cp -a "$BACKUP_DIR/$qml_name" "$QML_DIR/$qml_name"
+        echo "[OK] Restauré : $QML_DIR/$qml_name"
+    fi
+done
+if [ "$restored_qml" -eq 1 ]; then
     sync
     mount -o remount,ro /mnt/mmc_ovip 2>/dev/null || true
-    echo "[OK] Restauré : $QML"
 fi
 
 sync

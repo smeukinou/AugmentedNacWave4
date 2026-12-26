@@ -16,6 +16,8 @@
 
 ### Latest changes
 
+- **2026-12-26:**
+  - **Fix for the Park Assist view in fullscreen:** removes the black bars during active Park Assist maneuvers (`DRIVE_0166`, `DRIVE_0167`, `DRIVE_3644`, `DRIVE_3783`), hides the two climate sidebars in Park Assist mode, and keeps the 360° panel and all Park Assist guidance overlays properly aligned in `1920×720` (`fullscreen=2` & `fullscreen=1`).
 - **2026-12-23:**
   - **Massive speed improvement (up to +50% FPS — solid 30 FPS in fullscreen):** fullscreen rendering is dramatically faster on VisioPark 2, jumping from 15–20 FPS up to a rock-solid **30 FPS** even with sharpening (`sharp` + `rcas=70`) and full color grading enabled.
   - **New default configuration (`fullscreen=2`, `shader=sharp`, `rcas=70`, `light_360=1`):** delivers sharper fullscreen picture quality at a locked **30 FPS**.
@@ -25,15 +27,6 @@
   - **Double-click Car piano key → Front Camera (VisioPark 2):** press the physical Car piano key twice quickly to open the front camera directly; a single press still opens the Car menu as usual.
   - **Fixed VisioPark 1 color artifacts on 360° and zoomed views.**
   - **Updated defaults** for fluid **30 FPS** rendering with stronger contrast, vibrance, and limited-range expansion.
-- **2026-12-19:**
-  - VisioPark 1 now applies all image modes (`sharp`, `easu`, and `bicubic`) properly.
-  - Added optional denoising, optional limited-range expansion, and a more accurate side-by-side comparison mode.
-  - Improved sizing of the VisioPark 1 zoomed rear view with an option to keep it native for smoothness or upscale it fully.
-- **2026-12-16:**
-  - New **fast high-quality camera mode** becomes the default, with **2× to 3× less graphics work** than the previous enhanced mode, for better fluidity.
-  - VisioPark 2 image processing is optimised when sharpening is off.
-  - All image modes and the **deinterlacing** option are now clearly documented so you can adjust the picture to your taste.
-- **2026-12-15:** first release of the module and addition of deinterlacing control.
 
 ### What you can adjust in the car
 
@@ -189,6 +182,8 @@ reboot
 
 ### Derniers changements
 
+- **26/12/2026 :**
+  - **Fix pour la vue Park Assist en plein écran :** suppression des bandes noires pendant les manœuvres Park Assist (`DRIVE_0166`, `DRIVE_0167`, `DRIVE_3644`, `DRIVE_3783`), masquage des deux bandeaux latéraux de climatisation et alignement du panneau 360° ainsi que de toutes les indications Park Assist en `1920×720` (`fullscreen=2` et `fullscreen=1`).
 - **23/12/2026 :**
   - **Amélioration massive de la vitesse (jusqu'à +50 % de FPS — 30 FPS constants en plein écran) :** le rendu plein écran en VisioPark 2 passe de 15–20 FPS à **30 FPS constants**, y compris avec l'accentuation de netteté (`sharp` + `rcas=70`) et la colorimétrie complète activées.
   - **Nouvelle configuration par défaut (`fullscreen=2`, `shader=sharp`, `rcas=70`, `light_360=1`) :** offre une image plein écran nettement plus piquée tout en maintenant **30 FPS** sans ralentissement.
@@ -198,15 +193,6 @@ reboot
   - **Double-clic sur la touche piano Voiture → Caméra avant (VisioPark 2) :** appuyer deux fois rapidement sur la touche piano physique Voiture ouvre directement la caméra avant ; un appui simple continue d'ouvrir le menu Voiture comme d'origine.
   - **Correction des défauts de couleurs en VisioPark 1 sur les vues 360° et zoomée.**
   - **Nouveaux réglages par défaut** pour une fluidité constante à **30 FPS** avec un rendu plus contrasté et vibrant.
-- **19/12/2026 :**
-  - VisioPark 1 applique désormais correctement tous les modes d'image (`sharp`, `easu` et `bicubic`).
-  - Ajout du débruitage optionnel, de l'extension de plage limitée optionnelle et d'un mode comparaison côte à côte plus fidèle.
-  - Amélioration du dimensionnement de la vue arrière zoomée VisioPark 1 (native par défaut pour la fluidité, ou agrandie en option).
-- **16/12/2026 :**
-  - Le nouveau **mode caméra rapide de haute qualité** devient le mode par défaut, avec **2× à 3× moins de travail graphique** que le mode amélioré précédent, pour une meilleure fluidité.
-  - Le traitement d'image VisioPark 2 est optimisé lorsque la netteté est désactivée.
-  - Tous les modes d'image et l'option de **désentrelacement** sont désormais clairement documentés pour ajuster l'image à votre goût.
-- **15/12/2026 :** première version du module et ajout du contrôle du désentrelacement.
 
 ### Ce que vous pouvez régler dans la voiture
 

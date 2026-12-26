@@ -25,7 +25,7 @@ flowchart TD
 | **FBO vue principale (`s4_lut`)** | `512×390` (perte verticale `480/576 → 390`) ; vue zoomée `512×288` | **`819×624`** (`scale=1.6`, 1:1 avec l'écran) ; vue zoomée native par défaut (`hires_zoom=0`), ou normalisée `819×624` avec `hires_zoom=1` |
 | **FBO panneau 360° (`s4_lut`)** | `208×390` | **`333×624`** (`scale=1.6`, 1:1 avec l'écran) |
 | **Fenêtre Wayland `parkaid`** | `1280×720` (centrée `x=320..1600`) | **`1920×720`** plein écran WHD (`fullscreen=1`, bandeaux clim Z5 masqués via `libbetter_camera_hmi.so` sans modifier `libHMIInternalApplication.so`) |
-| **Zones affichées (QML `DRIVE_0158`)** | `819×624` (gauche) + `333×624` (droite) | **`1536×624`** (vue principale `x=12..1548`, lignes de trajectoire verrouillées pixel-pour-pixel) + **`333×624`** (panneau 360° natif 1:1, `x=1575..1908`) ; barre du bas `96 px` préservée |
+| **Zones affichées (QML `DRIVE_0158` & Park Assist `0166`/`0167`/`3644`/`3783`)** | `819×624` (gauche) + `333×624` (droite) | **`1536×624`** (vue principale `x=12..1548`, lignes de trajectoire verrouillées pixel-pour-pixel) + **`333×624`** (panneau 360° natif 1:1, `x=1575..1908`) ; barre du bas `96 px` et overlays Park Assist préservés |
 | **Correction couleurs VP1 (360° & zoom)** | — | L'upscaling `hires` s'applique **uniquement** dans `glFramebufferTexture2D` sur les vrais FBO (jamais sur les LUT `s4_lut` ni les textures uploadées via `glTexSubImage2D`) |
 
 ---
@@ -67,6 +67,10 @@ flowchart TD
 | `/usr/lib/ovip/Vehicle/DriveHMILib/libDriveHMILib.so.1.0.0` (stock, non modifié) | `03b6472bcb1bad9db5e9ed1c9e8315f31e80defd60f7a535bee4751df21cd248` |
 | `DRIVE_0158SkinLogic.qml` (stock) | `7e98c33d35bcdbb65cea18cd7afc046ef8594cbd00448af4f764211478f1fe50` |
 | `DRIVE_0158SkinLogic.qml` (plein écran `1920×720`) | `5cb648bd6f0af2a6ecde8b409649486ac04ee1bc771a8bd7fe518d8b777b998f` |
+| `DRIVE_0166SkinLogic.qml` (Park Assist + VisioPark, plein écran `1920×720`) | `b85070c9d9db82b17be59224337c476dfe537f69ff09e47469233ff1a885df13` |
+| `DRIVE_0167SkinLogic.qml` (Park Assist + VisioPark, plein écran `1920×720`) | `e104a5adae94946d34bf51ff68895c76cd1e0c7002c09e2437783fd218c771d5` |
+| `DRIVE_3644SkinLogic.qml` (Full Park Assist ACPK, plein écran `1920×720`) | `dd2686750d70a2dd5203e694e4ecf6d2c7f741c85cab7ae18465f103f71e99eb` |
+| `DRIVE_3783SkinLogic.qml` (Park Assist Gen2, plein écran `1920×720`) | `ce3f8ebde52119b62d0efa502941a38e38b3c341fd88e4b817bcc9460342bb26` |
 | `libbetter_camera.so` (compilé GLIBC 2.4/2.17, VP1+VP2, shaders spécialisés + vertex-UV + `lowp` + `light_360` + `fullscreen=2` + profileur `eglSwapBuffers`) | `c2d5eb46a921e351a4dcd040b73a148d183c4350ae324fc4a1a8f1229f5b795c` |
-| `libbetter_camera_hmi.so` (compilé GLIBC 2.4, masquage Z5 sur `DRIVE_0158`) | `1a86c39719752832238ecb007bf84b82f8e016d3e7352722743d6f515188e24a` |
+| `libbetter_camera_hmi.so` (compilé GLIBC 2.4, masquage Z5 sur `DRIVE_0158` & Park Assist `0166`/`0167`/`3644`/`3783`) | `3ec14191cafe1a408b9790c2bcf56d859c556af28a2841fddb70eaeabb42de83` |
 | `libbetter_camera_drive.so` (compilé GLIBC 2.4/2.17, `getVisibleArea` 1920×720 + double-clic VP2) | `b974e96b451fbeec34ba819913af62f89b65c49eee1d56419dc8dfbf267fcae8` |
