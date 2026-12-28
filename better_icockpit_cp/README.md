@@ -127,7 +127,7 @@ This removes all module files, systemd services/drop-ins, and regenerates the st
 
 ### Configuration (`/etc/better_icockpit_cp.conf`)
 
-All runtime options can be adjusted in `/etc/better_icockpit_cp.conf`. Changes to `carplay_cluster_url` and `carplay_personal_cluster_url` take effect simply by unplugging and replugging the iPhone (no reboot required); other options apply after restarting the service (`systemctl restart better-icockpit-cp.service`) or rebooting.
+All runtime options can be adjusted in `/etc/better_icockpit_cp.conf`. Changes to `carplay_cluster_url`, `carplay_cluster_url_notbt`, `carplay_personal_cluster_url`, `safe_area_*`, `tbt_enabled`, and `tbt_eta_enabled` take effect simply by unplugging and replugging the iPhone (no reboot required); other options apply after restarting the service (`systemctl restart better-icockpit-cp.service`) or rebooting.
 
 | Parameter | Default | Description |
 |---|---|---|
@@ -137,9 +137,13 @@ All runtime options can be adjusted in `/etc/better_icockpit_cp.conf`. Changes t
 | `cluster_hide_when_inactive` | `1` | `1` = hides the cluster CarPlay stream in *Driving / Dials* view when no maneuver is imminent (`<= 200 m`) so the stock 3D view remains visible; `0` = always keeps the cluster CarPlay stream active. |
 | `carplay_hifi_touch` | `1` | `1` = enables High-Fidelity Touch on the main screen; `0` = keeps stock Low-Fidelity Touch. |
 | `cluster_profile` | `auto` | Cluster geometry profile (`auto`, `cirocco`, `visteon`). `auto` probes NAC sources and falls back to `cirocco` (`visteon` currently mirrors `cirocco` pending vehicle calibration). |
-| `carplay_cluster_url` | `maps:/car/instrumentcluster?showETA=no&showSpeedLimit=yes&showCompass=user&maneuverLayout=rightAligned` | CarPlay URL for the *Navigation* (full) cluster view. Path: `maps:/car/instrumentcluster` (map + maneuver cards) or `maps:/car/instrumentcluster/map` (map only). Query options: `showETA=yes\|no\|user`, `showSpeedLimit=yes\|no\|user`, `showCompass=yes\|no\|user`, `maneuverLayout=rightAligned\|leftAligned\|topAligned`. |
+| `safe_area_full` | *(commented: `200,130,600,346`)* | Optional override (`x,y,w,h` in `800×480` source coordinates) for the *Navigation / Full* view `safeArea`. Defaults shown are Cirocco's built-in values. |
+| `safe_area_personal` | *(commented: `140,100,520,312`)* | Optional override (`x,y,w,h` in `800×480` source coordinates) for the *Personal* view `safeArea`. Defaults shown are Cirocco's built-in values. |
+| `safe_area_popup` | *(commented: `204,150,392,255`)* | Optional override (`x,y,w,h` in `800×480` source coordinates) for the *Popup* view `safeArea`. Defaults shown are Cirocco's built-in values. |
+| `carplay_cluster_url` | `maps:/car/instrumentcluster/map?showETA=no&showSpeedLimit=user&showCompass=user` | CarPlay URL for the *Navigation* (full) cluster view when `tbt_enabled=1` (defaults to map-only `/map` since native TBT handles maneuvers). Path: `maps:/car/instrumentcluster` (map + maneuver cards) or `maps:/car/instrumentcluster/map` (map only). Query options: `showETA=yes\|no\|user`, `showSpeedLimit=yes\|no\|user`, `showCompass=yes\|no\|user`, `maneuverLayout=rightAligned\|leftAligned\|topAligned`. |
+| `carplay_cluster_url_notbt` | `maps:/car/instrumentcluster?showETA=no&showSpeedLimit=user&showCompass=user&maneuverLayout=rightAligned` | CarPlay URL for the *Navigation* (full) cluster view when `tbt_enabled=0` (defaults to CarPlay maneuver cards on the right). Uses the same path and query options as `carplay_cluster_url`. |
 | `carplay_personal_cluster_url` | `maps:/car/instrumentcluster/map?showETA=no&showSpeedLimit=no&showCompass=no` | CarPlay URL for the *Personal* and *Popup* (reduced) cluster views. Uses the same path and query options as `carplay_cluster_url`. |
-| `tbt_enabled` | `1` | `1` = enables Turn-by-Turn maneuver instructions on the i-Cockpit cluster (arrows, distances, street names, popup); `0` = disables them. |
+| `tbt_enabled` | `1` | Applies **only** to the *Navigation / Full* view (`1` = enables native Turn-by-Turn maneuver instructions; `0` = disables them in *Navigation / Full* view and switches CarPlay to `carplay_cluster_url_notbt`). All other views (*Personal*, *Popup*, *Driving / Dials*) **always** keep native Turn-by-Turn enabled. |
 | `tbt_eta_enabled` | `1` | `1` = displays ETA and remaining distance to destination on the cluster (remains active even when `tbt_enabled=0`). |
 | `tbt_min_interval_ms` | `200` | Minimum interval in milliseconds between Turn-by-Turn updates sent to the cluster. |
 
@@ -268,7 +272,7 @@ Le script supprime tous les fichiers, services et drop-ins systemd du module, pu
 
 ### Configuration (`/etc/better_icockpit_cp.conf`)
 
-Tous les réglages sont centralisés dans `/etc/better_icockpit_cp.conf`. Les modifications sur `carplay_cluster_url` et `carplay_personal_cluster_url` sont prises en compte en débranchant puis rebranchant simplement l'iPhone (sans reboot) ; les autres paramètres s'appliquent après redémarrage du service (`systemctl restart better-icockpit-cp.service`) ou reboot.
+Tous les réglages sont centralisés dans `/etc/better_icockpit_cp.conf`. Les modifications sur `carplay_cluster_url`, `carplay_cluster_url_notbt`, `carplay_personal_cluster_url`, `safe_area_*`, `tbt_enabled` et `tbt_eta_enabled` sont prises en compte en débranchant puis rebranchant simplement l'iPhone (sans reboot) ; les autres paramètres s'appliquent après redémarrage du service (`systemctl restart better-icockpit-cp.service`) ou reboot.
 
 | Paramètre | Défaut | Description |
 |---|---|---|
@@ -278,8 +282,12 @@ Tous les réglages sont centralisés dans `/etc/better_icockpit_cp.conf`. Les mo
 | `cluster_hide_when_inactive` | `1` | `1` = masque le second écran CarPlay en vue *Conduite / Cadrans* hors manœuvre imminente (`<= 200 m`) pour retrouver la vue 3D d'origine ; `0` = laisse toujours le second écran CarPlay actif. |
 | `carplay_hifi_touch` | `1` | `1` = active le tactile haute précision sur l'écran central ; `0` = conserve le mode tactile d'origine. |
 | `cluster_profile` | `auto` | Profil de géométrie du combiné (`auto`, `cirocco`, `visteon`). `auto` interroge le NAC puis retombe sur `cirocco` (`visteon` reprend actuellement les valeurs `cirocco` en attente de calibration sur véhicule). |
-| `carplay_cluster_url` | `maps:/car/instrumentcluster?showETA=no&showSpeedLimit=yes&showCompass=user&maneuverLayout=rightAligned` | URL CarPlay utilisée en vue *Navigation* (plein écran). Chemin : `maps:/car/instrumentcluster` (carte + manœuvres) ou `maps:/car/instrumentcluster/map` (carte seule). Paramètres : `showETA=yes\|no\|user`, `showSpeedLimit=yes\|no\|user`, `showCompass=yes\|no\|user`, `maneuverLayout=rightAligned\|leftAligned\|topAligned`. |
+| `safe_area_full` | *(commenté : `200,130,600,346`)* | Surcharge optionnelle (`x,y,w,h` en repère source `800×480`) de la `safeArea` en vue *Navigation / Full*. Les valeurs indiquées sont les défauts Cirocco. |
+| `safe_area_personal` | *(commenté : `140,100,520,312`)* | Surcharge optionnelle (`x,y,w,h` en repère source `800×480`) de la `safeArea` en vue *Personnel*. Les valeurs indiquées sont les défauts Cirocco. |
+| `safe_area_popup` | *(commenté : `204,150,392,255`)* | Surcharge optionnelle (`x,y,w,h` en repère source `800×480`) de la `safeArea` en vue *Popup*. Les valeurs indiquées sont les défauts Cirocco. |
+| `carplay_cluster_url` | `maps:/car/instrumentcluster/map?showETA=no&showSpeedLimit=user&showCompass=user` | URL CarPlay utilisée en vue *Navigation* (plein écran) lorsque `tbt_enabled=1` (carte seule `/map` par défaut car le TBT natif gère les manœuvres). Chemin : `maps:/car/instrumentcluster` (carte + manœuvres) ou `maps:/car/instrumentcluster/map` (carte seule). Paramètres : `showETA=yes\|no\|user`, `showSpeedLimit=yes\|no\|user`, `showCompass=yes\|no\|user`, `maneuverLayout=rightAligned\|leftAligned\|topAligned`. |
+| `carplay_cluster_url_notbt` | `maps:/car/instrumentcluster?showETA=no&showSpeedLimit=user&showCompass=user&maneuverLayout=rightAligned` | URL CarPlay utilisée en vue *Navigation* (plein écran) lorsque `tbt_enabled=0` (manœuvres CarPlay à droite par défaut). Accepte les mêmes chemins et paramètres que `carplay_cluster_url`. |
 | `carplay_personal_cluster_url` | `maps:/car/instrumentcluster/map?showETA=no&showSpeedLimit=no&showCompass=no` | URL CarPlay utilisée en vues *Personnel* et *Popup* (fenêtre réduite). Accepte les mêmes chemins et paramètres que `carplay_cluster_url`. |
-| `tbt_enabled` | `1` | `1` = active les instructions Turn-by-Turn sur le combiné i-Cockpit (flèches, distances, noms de rues, popup) ; `0` = les désactive. |
+| `tbt_enabled` | `1` | Ne concerne **que** la vue *Navigation / Full* (`1` = active les instructions Turn-by-Turn natives ; `0` = les désactive en vue *Navigation / Full* et bascule CarPlay sur `carplay_cluster_url_notbt`). Les autres vues (*Personnel*, *Popup*, *Conduite / Cadrans*) conservent **toujours** le Turn-by-Turn natif actif. |
 | `tbt_eta_enabled` | `1` | `1` = affiche l'heure d'arrivée (ETA) et la distance restante jusqu'à destination (reste actif même si `tbt_enabled=0`). |
 | `tbt_min_interval_ms` | `200` | Intervalle minimum en millisecondes entre deux rafraîchissements des trames Turn-by-Turn. |

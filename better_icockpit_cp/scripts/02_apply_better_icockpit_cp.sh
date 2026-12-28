@@ -116,28 +116,28 @@ for f in "$BIN_SRC" "$HOOK_SRC" "$NAVHOOK_SRC" "$MEDIAHOOK_SRC" "$CONF_SRC"; do
     fi
 done
 
-EXPECTED_SHA="ec398aa565c801d7b9498f70790bbac348c7f3950bb0190dad01e72f6760d7c7"
+EXPECTED_SHA="7d329966f00c2369b8c65b57dda2038424a44a6841c121f23a906fbfd150c296"
 ACTUAL_SHA=$(sha256sum "$BIN_SRC" | awk '{print $1}')
 if [ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]; then
     echo "[ERREUR] SHA-256 inattendu pour $BIN_SRC ($ACTUAL_SHA != $EXPECTED_SHA)"
     exit 1
 fi
 
-EXPECTED_HOOK_SHA="e9569262777acbee6f01f78a5d5e498eb28e75142117c79607ee104998242b00"
+EXPECTED_HOOK_SHA="76335775a8297e09d2ee020e14ceb9c266129ac10de8d49e6ed201aa785c0dad"
 ACTUAL_HOOK_SHA=$(sha256sum "$HOOK_SRC" | awk '{print $1}')
 if [ "$ACTUAL_HOOK_SHA" != "$EXPECTED_HOOK_SHA" ]; then
     echo "[ERREUR] SHA-256 inattendu pour $HOOK_SRC ($ACTUAL_HOOK_SHA != $EXPECTED_HOOK_SHA)"
     exit 1
 fi
 
-EXPECTED_NAVHOOK_SHA="ca642293e7e8e18a8be4a6ca2212caa88b5c545a7ae4520191600db55b39de07"
+EXPECTED_NAVHOOK_SHA="485d859a84dc007412599511bd433fb8fa6d53f0df067a616233737c0bb28d68"
 ACTUAL_NAVHOOK_SHA=$(sha256sum "$NAVHOOK_SRC" | awk '{print $1}')
 if [ "$ACTUAL_NAVHOOK_SHA" != "$EXPECTED_NAVHOOK_SHA" ]; then
     echo "[ERREUR] SHA-256 inattendu pour $NAVHOOK_SRC ($ACTUAL_NAVHOOK_SHA != $EXPECTED_NAVHOOK_SHA)"
     exit 1
 fi
 
-EXPECTED_MEDIAHOOK_SHA="6f2ac2e5728c8dc4ef679332ec23db4869eb126a9f6c6f3d97c143c18484791c"
+EXPECTED_MEDIAHOOK_SHA="10f52043d7d6e1bd081940e15b3c9038f86533f38911733653f08a26e7c4bb55"
 ACTUAL_MEDIAHOOK_SHA=$(sha256sum "$MEDIAHOOK_SRC" | awk '{print $1}')
 if [ "$ACTUAL_MEDIAHOOK_SHA" != "$EXPECTED_MEDIAHOOK_SHA" ]; then
     echo "[ERREUR] SHA-256 inattendu pour $MEDIAHOOK_SRC ($ACTUAL_MEDIAHOOK_SHA != $EXPECTED_MEDIAHOOK_SHA)"
@@ -200,10 +200,11 @@ if [ ! -f /etc/better_icockpit_cp.conf ]; then
 else
     # Nettoyage des anciennes clés inutilisées ou codées en dur (profil / WM / fb2).
     sed -i '/^log_file=/d; /^main_width=/d; /^main_height=/d; /^main_phys_width_mm=/d; /^main_phys_height_mm=/d; /^main_max_fps=/d; /^view_area_x=/d; /^view_area_y=/d; /^view_area_w=/d; /^view_area_h=/d; /^safe_top=/d; /^safe_bottom=/d; /^safe_left=/d; /^safe_right=/d; /^vpu_device=/d; /^vpu_main_reorder=/d; /^vpu_cluster_reorder=/d; /^carplay_ctrl_port=/d; /^carplay_main_port=/d; /^carplay_cluster_port=/d; /^iap2_rtsp_port=/d; /^carplay_show_eta=/d; /^carplay_show_speed_limit=/d; /^carplay_show_compass=/d; /^carplay_maneuver_layout=/d; /^carplay_maps_presentation=/d; /^carplay_cluster_url_options=/d; /^wm_client_name=/d; /^wm_priority=/d; /^auto_fb2=/d; /^fb2_device=/d; /^cluster_width=/d; /^cluster_height=/d; /^cluster_phys_width_mm=/d; /^cluster_phys_height_mm=/d' /etc/better_icockpit_cp.conf
-    sed -i 's|^carplay_cluster_url=maps:/car/instrumentcluster\(/map\)\?$|carplay_cluster_url=maps:/car/instrumentcluster?showETA=no\&showSpeedLimit=yes\&showCompass=user\&maneuverLayout=rightAligned|' /etc/better_icockpit_cp.conf
+    sed -i 's|^carplay_cluster_url=maps:/car/instrumentcluster\(/map\)\?$|carplay_cluster_url=maps:/car/instrumentcluster/map?showETA=no\&showSpeedLimit=user\&showCompass=user|; s|^carplay_cluster_url=maps:/car/instrumentcluster?showETA=no&showSpeedLimit=yes&showCompass=user&maneuverLayout=rightAligned$|carplay_cluster_url=maps:/car/instrumentcluster/map?showETA=no\&showSpeedLimit=user\&showCompass=user|; s|^carplay_cluster_url=maps:/car/instrumentcluster?showETA=no&showSpeedLimit=user&showCompass=user&maneuverLayout=rightAligned$|carplay_cluster_url=maps:/car/instrumentcluster/map?showETA=no\&showSpeedLimit=user\&showCompass=user|' /etc/better_icockpit_cp.conf
     grep -q '^cluster_max_fps=' /etc/better_icockpit_cp.conf || echo 'cluster_max_fps=30' >> /etc/better_icockpit_cp.conf
     grep -q '^cluster_hide_when_inactive=' /etc/better_icockpit_cp.conf || echo 'cluster_hide_when_inactive=1' >> /etc/better_icockpit_cp.conf
-    grep -q '^carplay_cluster_url=' /etc/better_icockpit_cp.conf || echo 'carplay_cluster_url=maps:/car/instrumentcluster?showETA=no&showSpeedLimit=yes&showCompass=user&maneuverLayout=rightAligned' >> /etc/better_icockpit_cp.conf
+    grep -q '^carplay_cluster_url=' /etc/better_icockpit_cp.conf || echo 'carplay_cluster_url=maps:/car/instrumentcluster/map?showETA=no&showSpeedLimit=user&showCompass=user' >> /etc/better_icockpit_cp.conf
+    grep -q '^carplay_cluster_url_notbt=' /etc/better_icockpit_cp.conf || echo 'carplay_cluster_url_notbt=maps:/car/instrumentcluster?showETA=no&showSpeedLimit=user&showCompass=user&maneuverLayout=rightAligned' >> /etc/better_icockpit_cp.conf
     grep -q '^carplay_personal_cluster_url=' /etc/better_icockpit_cp.conf || echo 'carplay_personal_cluster_url=maps:/car/instrumentcluster/map?showETA=no&showSpeedLimit=no&showCompass=no' >> /etc/better_icockpit_cp.conf
     grep -q '^cluster_profile=' /etc/better_icockpit_cp.conf || echo 'cluster_profile=auto' >> /etc/better_icockpit_cp.conf
     sed -i 's|^log_max_kb=1024$|log_max_kb=512|' /etc/better_icockpit_cp.conf
