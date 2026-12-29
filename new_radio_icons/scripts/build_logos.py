@@ -79,7 +79,7 @@ def border_colour(rgb: Image.Image) -> tuple[int, int, int]:
     return max(set(best), key=best.count)
 
 
-def render_full_tile(im: Image.Image, transparent: bool, rgba: Image.Image) -> Image.Image:
+def render_full_tile(im: Image.Image, transparent: bool, rgba: Image.Image, background: str | None = None) -> Image.Image:
     """Opaque 256x256 tile filled edge to edge, square corners (firmware look)."""
     if not transparent:
         rgb = rgba.convert("RGB")
@@ -94,20 +94,25 @@ def render_full_tile(im: Image.Image, transparent: bool, rgba: Image.Image) -> I
     # white behind dark logos, the radio screen's dark blue behind light ones.
     bbox = rgba.getchannel("A").getbbox()
     logo = rgba.crop(bbox) if bbox else rgba
-    bg = (255, 255, 255, 255) if is_mostly_dark(logo) else DARK_BG + (255,)
+    # Manifest "background": "white" | "dark" overrides the choice (for dark text next to
+    # bright colours, which the dark-pixel share alone gets wrong).
+    white = background == "white" or (background is None and is_mostly_dark(logo))
+    bg = (255, 255, 255, 255) if white else DARK_BG + (255,)
     logo = fit(logo, SIZE - 2 * TILE_PADDING)
     canvas = Image.new("RGBA", (SIZE, SIZE), bg)
     canvas.alpha_composite(logo, ((SIZE - logo.width) // 2, (SIZE - logo.height) // 2))
     return canvas
 
 
-def render_256_rgba(src_path: Path, light_tile_for_dark: bool = False, full_tile: bool = False) -> Image.Image:
+def render_256_rgba(
+    src_path: Path, light_tile_for_dark: bool = False, full_tile: bool = False, background: str | None = None
+) -> Image.Image:
     im = Image.open(src_path)
     transparent = has_transparency(im)
     rgba = im.convert("RGBA")
 
     if full_tile:
-        return render_full_tile(im, transparent, rgba)
+        return render_full_tile(im, transparent, rgba, background)
 
     if transparent and light_tile_for_dark and is_mostly_dark(rgba):
         # Dark logo on transparent background: place it on a white rounded tile.
@@ -175,21 +180,28 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     pi_rows = stock_rows(country)
-    rendered_cache: dict[str, Image.Image] = {}
+    rendered_cache: dict[tuple[str, str | None], Image.Image] = {}
     built = 0
     kept_stock = []
     missing = []
 
-    def render(logo_key: str) -> Image.Image | None:
+    def render(logo_key: str, background: str | None = None) -> Image.Image | None:
         canonical = country.aliases.get(logo_key, logo_key)
-        if canonical not in rendered_cache:
+        cache_key = (canonical, background)
+        if cache_key not in rendered_cache:
             raw_path = find_raw_file(country, canonical)
             if raw_path is None:
                 return None
-            rendered_cache[canonical] = render_256_rgba(raw_path, country.light_tile_for_dark, country.full_tile)
-        return rendered_cache[canonical]
+            rendered_cache[cache_key] = render_256_rgba(
+                raw_path, country.light_tile_for_dark, country.full_tile, background
+            )
+        return rendered_cache[cache_key]
+
+    extra = json.loads(country.manifest.read_text(encoding="utf-8")) if country.manifest.exists() else {}
 
     for pi, logo_key in pi_rows:
+        if pi in extra:
+            continue  # built from the manifest below
         rgba = render(logo_key)
         if rgba is None:
             stock_png, stock_tga = country.stock_dir / f"{pi}.png", country.stock_dir / f"{pi}.tga"
@@ -205,21 +217,21 @@ def main() -> None:
         built += 1
 
     extra_built = 0
-    if country.manifest.exists():
-        extra = json.loads(country.manifest.read_text(encoding="utf-8"))
-        for sid, info in sorted(extra.items()):
-            rgba = render(info["raw_key"])
-            if rgba is None:
-                missing.append((sid, info["raw_key"]))
-                continue
-            rgba.save(out_dir / f"{sid}.png", format="PNG", optimize=True)
-            write_nac_tga(rgba, out_dir / f"{sid}.tga")
-            extra_built += 1
+    for sid, info in sorted(extra.items()):
+        rgba = render(info["raw_key"], info.get("background"))
+        if rgba is None:
+            missing.append((sid, info["raw_key"]))
+            continue
+        rgba.save(out_dir / f"{sid}.png", format="PNG", optimize=True)
+        write_nac_tga(rgba, out_dir / f"{sid}.tga")
+        extra_built += 1
 
     stock_total = built + len(kept_stock)
+    overridden = sum(1 for pi, _ in pi_rows if pi in extra)
+    from_list = f" ({overridden} of them firmware-list codes)" if overridden else ""
     print(
-        f"Built {stock_total}/{len(pi_rows)} original PI ({built} new logos, {len(kept_stock)} kept from firmware)"
-        f" + {extra_built} new DAB+ SId pairs ({stock_total + extra_built} total) in {out_dir}"
+        f"Built {stock_total}/{len(pi_rows) - overridden} original PI ({built} new logos, {len(kept_stock)} kept from firmware)"
+        f" + {extra_built} manifest pairs{from_list} ({stock_total + extra_built} total) in {out_dir}"
     )
     print(f"Checksums: {write_checksums(out_dir)}")
     if missing:

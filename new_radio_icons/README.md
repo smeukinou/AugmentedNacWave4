@@ -16,6 +16,7 @@
 
 ### Latest changes
 
+- **2026-12-29 — Türkiye (`TUR`):** 64 logo pairs: 15 firmware codes updated (5 of them now used by another station), 41 new codes from the FM-DX transmitter database. See [STATIONS_TUR.md](STATIONS_TUR.md).
 - **2026-12-29 — Install scripts:** `scripts/install_logos.sh <COUNTRY>` and `scripts/rollback_logos.sh <COUNTRY>` on the NAC, and `scripts/deploy_logos.sh <COUNTRY>` to do everything from a computer in one command; each country's folder now comes with a `<COUNTRY>.sha256` checksum file.
 - **2026-12-18 — DAB+ corrections:** adds MTI (`F83A`) and Radio Mega (`F8A8`) for Valence/Montélimar, updates Virgin Radio and Tsugi Radio logos, and fixes several incorrect station logo mappings.
 - **2026-12-14 — First release:** adds 587 French radio logo pairs (94 stock stations plus many additional DAB+/FM stations), a browser preview, and a step-by-step installation guide.
@@ -24,7 +25,7 @@
 
 - **Final logos** ready to copy to the NAC, in PNG and TGA formats.
 - **Browser preview** to check the logos before installing.
-- **Install and rollback scripts** for one country at a time (`FRA`, `DEU`), with file checksums, a persistent backup and a check of the copy.
+- **Install and rollback scripts** for one country at a time (`FRA`, `DEU`, `TUR`), with file checksums, a persistent backup and a check of the copy.
 - **Verification tools** to check that every logo is present and valid.
 
 ### Screenshot
@@ -44,7 +45,7 @@
 
 ### Installation
 
-The module only replaces image files. Two scripts do the work, for **one country at a time**: you name the country by its logo folder (`FRA` for France, `DEU` for Germany, see `stationLogos/`). Only that country's files are copied to the NAC, and only that country's logo folder is changed.
+The module only replaces image files. Two scripts do the work, for **one country at a time**: you name the country by its logo folder (`FRA` for France, `DEU` for Germany, `TUR` for Türkiye, see `stationLogos/`). Only that country's files are copied to the NAC, and only that country's logo folder is changed.
 
 - `scripts/install_logos.sh <COUNTRY>` runs **on the NAC**. It checks the files against `stationLogos/<COUNTRY>.sha256`, checks free space, backs up the original logos once to `/Data/mnt-wt/radio_logos_backup/<COUNTRY>`, copies the new ones, checks the copy and sets the logo partition back to read-only.
 - `scripts/rollback_logos.sh <COUNTRY>` runs **on the NAC** and restores the original logos.
@@ -95,6 +96,8 @@ The rollback puts the original logos back and removes the logos the module added
 ### Documentation
 
 - [preview.html](preview.html) — browser preview of all logos.
+- Germany: [STATIONS_DEU.md](STATIONS_DEU.md) (station list) and [preview_DEU.html](preview_DEU.html).
+- Türkiye: [STATIONS_TUR.md](STATIONS_TUR.md) (station list) and [preview_TUR.html](preview_TUR.html).
 
 ---
 
@@ -112,6 +115,7 @@ The rollback puts the original logos back and removes the logos the module added
 
 ### Derniers changements
 
+- **29/12/2026 — Turquie (`TUR`) :** 64 paires de logos : 15 codes du firmware mis à jour (dont 5 désormais utilisés par une autre station), 41 nouveaux codes issus de la base d'émetteurs FM-DX. Voir [STATIONS_TUR.md](STATIONS_TUR.md).
 - **29/12/2026 — Scripts d'installation :** `scripts/install_logos.sh <PAYS>` et `scripts/rollback_logos.sh <PAYS>` sur le NAC, et `scripts/deploy_logos.sh <PAYS>` pour tout faire depuis un ordinateur en une commande ; chaque dossier de pays est accompagné d'un fichier de sommes de contrôle `<PAYS>.sha256`.
 - **18/12/2026 — Corrections DAB+ :** ajout de MTI (`F83A`) et Radio Mega (`F8A8`) pour Valence/Montélimar, mise à jour des logos Virgin Radio et Tsugi Radio, et correction de plusieurs associations de logos erronées.
 - **14/12/2026 — Première version :** ajout de 587 paires de logos radio françaises (94 stations d'origine et de nombreuses stations DAB+/FM supplémentaires), d'un aperçu dans le navigateur et d'un guide d'installation pas-à-pas.
@@ -120,7 +124,7 @@ The rollback puts the original logos back and removes the logos the module added
 
 - **Les logos finaux** prêts à copier sur le NAC, aux formats PNG et TGA.
 - **Un aperçu navigateur** pour vérifier les logos avant l'installation.
-- **Des scripts d'installation et de rollback** pour un pays à la fois (`FRA`, `DEU`), avec sommes de contrôle des fichiers, sauvegarde persistante et vérification de la copie.
+- **Des scripts d'installation et de rollback** pour un pays à la fois (`FRA`, `DEU`, `TUR`), avec sommes de contrôle des fichiers, sauvegarde persistante et vérification de la copie.
 - **Des outils de vérification** pour contrôler que chaque logo est présent et valide.
 
 ### Capture d'écran
@@ -140,7 +144,7 @@ The rollback puts the original logos back and removes the logos the module added
 
 ### Installation
 
-Le module remplace uniquement des fichiers image. Deux scripts s'en chargent, **pour un seul pays à la fois** : le pays est désigné par le nom de son dossier de logos (`FRA` pour la France, `DEU` pour l'Allemagne, voir `stationLogos/`). Seuls les fichiers de ce pays sont copiés sur le NAC, et seul le dossier de logos de ce pays est modifié.
+Le module remplace uniquement des fichiers image. Deux scripts s'en chargent, **pour un seul pays à la fois** : le pays est désigné par le nom de son dossier de logos (`FRA` pour la France, `DEU` pour l'Allemagne, `TUR` pour la Turquie, voir `stationLogos/`). Seuls les fichiers de ce pays sont copiés sur le NAC, et seul le dossier de logos de ce pays est modifié.
 
 - `scripts/install_logos.sh <PAYS>` s'exécute **sur le NAC**. Il vérifie les fichiers avec `stationLogos/<PAYS>.sha256`, contrôle l'espace libre, sauvegarde une fois les logos d'origine dans `/Data/mnt-wt/radio_logos_backup/<PAYS>`, copie les nouveaux, vérifie la copie et repasse la partition des logos en lecture seule.
 - `scripts/rollback_logos.sh <PAYS>` s'exécute **sur le NAC** et restaure les logos d'origine.
@@ -191,3 +195,5 @@ Le rollback remet les logos d'origine et supprime les logos ajoutés par le modu
 ### Documentation
 
 - [preview.html](preview.html) — aperçu navigateur de tous les logos.
+- Allemagne : [STATIONS_DEU.md](STATIONS_DEU.md) (liste des stations) et [preview_DEU.html](preview_DEU.html).
+- Turquie : [STATIONS_TUR.md](STATIONS_TUR.md) (liste des stations) et [preview_TUR.html](preview_TUR.html).

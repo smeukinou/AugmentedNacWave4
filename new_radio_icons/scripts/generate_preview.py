@@ -46,6 +46,25 @@ TEXT = {
         "added": "added",
         "none": "no logo",
     },
+    "TR": {
+        "lang": "tr",
+        "old": "Firmware",
+        "new": "New",
+        "new_dab": "New",
+        "title": "Preview — Radio logos {iso3} ({total} PI/SId codes)",
+        "h1": "Radio logos Türkiye ({iso3}) — {total} PI/SId codes ({stock} from the firmware list + {extra} new)",
+        "intro": (
+            "Dark IVI background (<code>#0B111E</code>). Firmware list codes are marked "
+            "<b>kept</b> (firmware logo unchanged) or <b>updated</b> (new logo). The new codes are FM PI "
+            "codes (most also used as DAB+ service IDs in Istanbul). See <code>STATIONS_TUR.md</code>."
+        ),
+        "h2_stock": "1. Codes from the firmware list ({n})",
+        "h2_extra": "2. New codes ({n})",
+        "kept": "kept",
+        "updated": "updated",
+        "added": "added",
+        "none": "no logo",
+    },
 }
 
 
@@ -89,7 +108,10 @@ def main() -> None:
 
     extra_cards = []
     extra = json.loads(country.manifest.read_text(encoding="utf-8")) if country.manifest.exists() else {}
+    stock_codes = {pi for pi, _ in rows}
     for sid, info in sorted(extra.items()):
+        if sid in stock_codes:
+            continue  # shown with the firmware list above
         new_rel = f"stationLogos/{iso3}/{sid}.png"
         lbl = t["new_dab"].format(muxes=info.get("muxes", 1))
         extra_cards.append(

@@ -23,21 +23,27 @@ import collections
 import concurrent.futures
 import difflib
 import html
-import io
 import json
 import re
 import shutil
-import threading
 import time
 import unicodedata
-import urllib.error
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 from PIL import Image
 
 from countries import COUNTRIES, REPO_ROOT, stock_rows
+from fetch_common import (
+    API_HEADERS,
+    BROWSER_HEADERS,
+    RADIODE_API,
+    download_image,
+    http_get,
+    radiode_logo,
+    radiode_station,
+    wiki_image,
+)
 
 COUNTRY = COUNTRIES["DE"]
 RAW_DIR = COUNTRY.raw_dir
@@ -52,14 +58,6 @@ WOHNORT_PAGES = [
     "nrw", "rp", "saar", "sachsen", "sa", "sh", "thueringen",
 ]
 
-BROWSER_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-    )
-}
-API_HEADERS = {"User-Agent": "NAC-Radio-Logos/1.0 (https://github.com/smeukinou/AugmentedNacWave4)"}
-RADIODE_API = "https://prod.radio-api.net/stations"
 
 # Service labels that are not radio programmes (tests, data, warning channels).
 EXCLUDE_NAME = re.compile(r"\btest\b|^irt\b|krekel|warnkanal|^asa\b|dokdeb", re.IGNORECASE)
@@ -262,29 +260,6 @@ LABEL_OVERRIDES: dict[str, tuple[str, str] | None] = {
 }
 
 
-WIKI_LOCK = threading.Lock()  # Wikimedia rate-limits parallel clients: one request at a time
-
-
-def http_get(url: str, headers: dict[str, str], timeout: int = 15) -> bytes:
-    wiki = "wikimedia.org" in url or "wikipedia.org" in url
-    for attempt in range(6):
-        try:
-            req = urllib.request.Request(url, headers=headers)
-            if wiki:
-                with WIKI_LOCK:
-                    time.sleep(0.3)
-                    with urllib.request.urlopen(req, timeout=timeout) as r:
-                        return r.read()
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 500, 502, 503, 504) or attempt == 5:
-                raise
-            retry_after = e.headers.get("Retry-After", "")
-            time.sleep(min(60, int(retry_after)) if retry_after.isdigit() else 2 ** (attempt + 1))
-    raise RuntimeError("unreachable")
-
-
 def norm(s: str) -> str:
     s = html.unescape(s).replace("\xa0", " ").replace("ß", "ss").lower()
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
@@ -341,21 +316,6 @@ def radiode_search(query: str) -> list[dict]:
         p for p in data.get("playables", [])
         if p.get("country") == "Germany" and not p.get("id", "").startswith("lautfm-")
     ]
-
-
-def radiode_station(station_id: str) -> dict | None:
-    try:
-        data = json.loads(http_get(f"{RADIODE_API}/details?stationIds={station_id}", BROWSER_HEADERS))
-    except Exception:
-        return None
-    return data[0] if data else None
-
-
-def radiode_logo(p: dict) -> str | None:
-    for k in ("logo630x630", "logo300x300"):
-        if p.get(k):
-            return p[k]
-    return None
 
 
 def name_match(query: str, cand: str) -> int:
@@ -415,35 +375,6 @@ class RadioBrowser:
             if score >= 3 and (best is None or (score, s["clickcount"]) > best[0]):
                 best = ((score, s["clickcount"]), s["favicon"])
         return best[1] if best else None
-
-
-def download_image(url: str, min_px: int = 96) -> tuple[bytes, str, int, int] | None:
-    try:
-        hdrs = API_HEADERS if "wikimedia.org" in url or "wikipedia.org" in url else BROWSER_HEADERS
-        raw = http_get(url, hdrs)
-        im = Image.open(io.BytesIO(raw))
-        im.load()
-    except Exception:
-        return None
-    if min(im.width, im.height) < min_px:
-        return None
-    ext = {"PNG": ".png", "JPEG": ".jpg", "WEBP": ".webp", "GIF": ".gif", "ICO": ".ico"}.get(im.format or "", ".png")
-    return raw, ext, im.width, im.height
-
-
-def wiki_image(title: str) -> str | None:
-    url = (
-        "https://de.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages"
-        "&pithumbsize=640&pilicense=any&redirects=1&titles=" + urllib.parse.quote(title)
-    )
-    try:
-        pages = json.loads(http_get(url, API_HEADERS))["query"]["pages"]
-    except Exception:
-        return None
-    for p in pages.values():
-        if p.get("thumbnail", {}).get("source"):
-            return p["thumbnail"]["source"]
-    return None
 
 
 # Raw logos cut to a part of the downloaded image: raw key -> (left, top, right, bottom),

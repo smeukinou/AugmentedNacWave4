@@ -69,6 +69,17 @@ COUNTRIES = {
         keep_stock_fallback=True,
         full_tile=True,
     ),
+    "TR": Country(
+        cc="TR",
+        iso3="TUR",
+        raw_dir=MODULE_ROOT / "sources_raw_TUR",
+        # Every Turkish code is listed here by code, firmware codes too: the firmware
+        # gives 3200/3202 and 322E/4141 the same logo key, but they need different logos.
+        manifest=MODULE_ROOT / "extra_codes_TUR.json",
+        light_tile_for_dark=True,
+        keep_stock_fallback=True,
+        full_tile=True,
+    ),
 }
 
 

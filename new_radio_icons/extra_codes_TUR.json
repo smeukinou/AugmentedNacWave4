@@ -1,0 +1,774 @@
+{
+  "31BD": {
+    "name": "Radyo Trafik İstanbul",
+    "transmitters": 1,
+    "raw_key": "TR_31BD",
+    "spec": [
+      "wiki",
+      "tr:Radyo Trafik"
+    ],
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Trafik_logo.png/960px-Trafik_logo.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      960
+    ],
+    "background": "white"
+  },
+  "3201": {
+    "name": "TRT FM",
+    "transmitters": 425,
+    "raw_key": "TR_3201",
+    "spec": [
+      "wiki",
+      "tr:TRT FM"
+    ],
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/TRT_FM_logo.svg/960px-TRT_FM_logo.svg.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      795
+    ],
+    "background": "white"
+  },
+  "3202": {
+    "name": "TRT Radyo 1",
+    "transmitters": 297,
+    "raw_key": "TR_3202",
+    "spec": [
+      "wiki",
+      "tr:TRT Radyo 1"
+    ],
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_Radyo_1_logo.svg/960px-TRT_Radyo_1_logo.svg.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      634
+    ],
+    "background": "white"
+  },
+  "3203": {
+    "name": "TRT Radyo 3",
+    "transmitters": 84,
+    "raw_key": "TR_3203",
+    "spec": [
+      "wiki",
+      "tr:TRT Radyo 3"
+    ],
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/TRT_Radyo_3_logo.svg/960px-TRT_Radyo_3_logo.svg.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      630
+    ],
+    "background": "white"
+  },
+  "3207": {
+    "name": "TRT Türkü",
+    "transmitters": 274,
+    "raw_key": "TR_3207",
+    "spec": [
+      "wiki",
+      "tr:TRT Türkü"
+    ],
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/TRT_T%C3%BCrk%C3%BC_logo.svg/960px-TRT_T%C3%BCrk%C3%BC_logo.svg.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      707
+    ],
+    "background": "white"
+  },
+  "3208": {
+    "name": "TRT Nağme",
+    "transmitters": 221,
+    "raw_key": "TR_3208",
+    "spec": [
+      "wiki",
+      "tr:TRT Nağme"
+    ],
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/TRT_Na%C4%9Fme_logo.svg/960px-TRT_Na%C4%9Fme_logo.svg.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      686
+    ],
+    "background": "white"
+  },
+  "3209": {
+    "name": "TRT Radyo Haber",
+    "transmitters": 126,
+    "raw_key": "TR_3209",
+    "spec": [
+      "wiki",
+      "tr:TRT Radyo Haber"
+    ],
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/TRT_Radyo_Haber_logo.svg/960px-TRT_Radyo_Haber_logo.svg.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      702
+    ],
+    "background": "white"
+  },
+  "3211": {
+    "name": "A Spor Radyo",
+    "transmitters": 33,
+    "raw_key": "TR_3211",
+    "spec": [
+      "radiode",
+      "a-spor-radyo"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/a-spor-radyo.jpeg?version=f4cf1f2f019788f6f5691b40f3621effea53a6b4",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3212": {
+    "name": "Joy Türk",
+    "transmitters": 28,
+    "raw_key": "TR_3212",
+    "spec": [
+      "radiode",
+      "joyturk"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/joyturk.png?version=a8ebc5509b43bc7887b8e1fe6aaff15149162b36",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3213": {
+    "name": "Fenomen Türk",
+    "transmitters": 15,
+    "raw_key": "TR_3213",
+    "spec": [
+      "radiode",
+      "fenomenturk"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/fenomenturk.png?version=8449c4812560ffd7db4f3daa4a1247c94a0f0b08",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3214": {
+    "name": "Kral Pop",
+    "transmitters": 25,
+    "raw_key": "TR_3214",
+    "spec": [
+      "radiode",
+      "kralpop"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/630/kralpop.png?version=ee9b6fa4222d0e93934b738a89c65fcde942c3cf",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "3217": {
+    "name": "Akra FM",
+    "transmitters": 85,
+    "raw_key": "TR_3217",
+    "spec": [
+      "radiode",
+      "akra-fm"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/630/akra-fm.png?version=0",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "3219": {
+    "name": "Alem FM",
+    "transmitters": 43,
+    "raw_key": "TR_3219",
+    "spec": [
+      "radiode",
+      "radyolandalemfm"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/radyolandalemfm.png?version=361baa00d9fe2cd3e00c0744d3c0519fa0792888",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "321B": {
+    "name": "Radyo 45'lik",
+    "transmitters": 43,
+    "raw_key": "TR_321B",
+    "spec": [
+      "radiode",
+      "radyo45lik"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/radyo45lik.png?version=d9f2f0029201bc6d7f613473f0af49f00c55db0d",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "321D": {
+    "name": "Best FM",
+    "transmitters": 17,
+    "raw_key": "TR_321D",
+    "spec": [
+      "radiode",
+      "bestfm"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/bestfm.png?version=253749c30ee9fe4ee440ef4fe46468864afe0aa5",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "321E": {
+    "name": "Show Radyo",
+    "transmitters": 23,
+    "raw_key": "TR_321E",
+    "spec": [
+      "radiode",
+      "showradyo"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/showradyo.png?version=65ba043a11d4870b2270a6665165acd26ed49d3f",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3220": {
+    "name": "Diyanet Radyo",
+    "transmitters": 59,
+    "raw_key": "TR_3220",
+    "spec": [
+      "radiode",
+      "diyanet-radyo-resmi"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/630/diyanet-radyo-resmi.jpeg?version=e899ace2aeea3ab832879f8f74eb13a56905b6d7",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "3222": {
+    "name": "Slow Türk",
+    "transmitters": 14,
+    "raw_key": "TR_3222",
+    "spec": [
+      "radiode",
+      "slowturk"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/630/slowturk.png?version=af0da007e30bc426e187c9147cf9b25c3bb3d7fa",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "3227": {
+    "name": "Power Türk",
+    "transmitters": 23,
+    "raw_key": "TR_3227",
+    "spec": [
+      "radiode",
+      "powerturk"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/powerturk.png?version=49cc990aa57b68f9330a868274273a2436cee52e",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "322A": {
+    "name": "Radyo D",
+    "transmitters": 27,
+    "raw_key": "TR_322A",
+    "spec": [
+      "radiode",
+      "radyod104"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/630/radyod104.jpeg?version=970438ccf233fa4cb68dab4d04cbf69d63d5473a",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "322C": {
+    "name": "Vav Radyo",
+    "transmitters": 4,
+    "raw_key": "TR_323C",
+    "spec": [
+      "same",
+      "323C"
+    ]
+  },
+  "322D": {
+    "name": "A Haber Radyo",
+    "transmitters": 151,
+    "raw_key": "TR_322D",
+    "spec": [
+      "wiki",
+      "tr:A Haber"
+    ],
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Ahaber_Logo.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": [
+      200,
+      227
+    ],
+    "background": "white"
+  },
+  "322F": {
+    "name": "Radyo Spor",
+    "transmitters": 15,
+    "raw_key": "TR_322F",
+    "spec": [
+      "radiode",
+      "radyo-spor"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/630/radyo-spor.png?version=0937082a6c29c40da1e262916062ba4586db98d4",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "3230": {
+    "name": "Kral FM",
+    "transmitters": 27,
+    "raw_key": "TR_3230",
+    "spec": [
+      "radiode",
+      "kralfm"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/kralfm.png?version=73fe7cbbd55e6f5a592e4bc52a17190805b6ce7c",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3231": {
+    "name": "Semerkand Radyo",
+    "transmitters": 25,
+    "raw_key": "TR_3231",
+    "spec": [
+      "radiode",
+      "semerkand"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/semerkand.png?version=70fe7f60fd8a9b22284c00a78330f862bf2109b3",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3233": {
+    "name": "Erkam Radyo",
+    "transmitters": 37,
+    "raw_key": "TR_3233",
+    "spec": [
+      "url",
+      "https://www.erkamradyo.com/images/mobil.png"
+    ],
+    "url": "https://www.erkamradyo.com/images/mobil.png",
+    "size": [
+      100,
+      100
+    ]
+  },
+  "3234": {
+    "name": "Radyo 7",
+    "transmitters": 38,
+    "raw_key": "TR_3234",
+    "spec": [
+      "radiode",
+      "radyo7"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/radyo7.png?version=17505f1254ccdc279be952b122cce7dab009de90",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "323C": {
+    "name": "Vav Radyo",
+    "transmitters": 118,
+    "raw_key": "TR_323C",
+    "spec": [
+      "url",
+      "https://i.tmgrup.com.tr/vavradyo/site/v2/c/i/apple-touch-icon-new-120x120.png"
+    ],
+    "url": "https://i.tmgrup.com.tr/vavradyo/site/v2/c/i/apple-touch-icon-new-120x120.png",
+    "size": [
+      120,
+      120
+    ]
+  },
+  "3294": {
+    "name": "Radyo Turkuvaz",
+    "transmitters": 45,
+    "raw_key": "TR_3294",
+    "spec": [
+      "radiode",
+      "radyoturkuvaz"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/radyoturkuvaz.png?version=0520ffbe2c0c1c7a79c92e67bbc7aeae9fb9b97c",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "32BE": {
+    "name": "Diyanet Kur'an Radyo",
+    "transmitters": 28,
+    "raw_key": "TR_32BE",
+    "spec": [
+      "stock",
+      "91FF"
+    ],
+    "url": "firmware TUR/91FF.png",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "32CC": {
+    "name": "Türkiye Polis Radyosu",
+    "transmitters": 142,
+    "raw_key": "TR_32CC",
+    "spec": [
+      "wiki",
+      "tr:Polis Radyosu"
+    ],
+    "url": "https://upload.wikimedia.org/wikipedia/tr/b/bb/Polis-Radyosulogo2.gif?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": [
+      150,
+      208
+    ]
+  },
+  "32FB": {
+    "name": "Diyanet Risalet Radyo",
+    "transmitters": 46,
+    "raw_key": "TR_32FB",
+    "spec": [
+      "radiode",
+      "diyanet-risalet-radyo"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/630/diyanet-risalet-radyo.jpeg?version=1cb220337fef385989e98ad2bc74e1896cb6b686",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "340C": {
+    "name": "CNN Türk Radyo",
+    "transmitters": 19,
+    "raw_key": "TR_340C",
+    "spec": [
+      "wiki",
+      "tr:CNN Türk Radyo"
+    ],
+    "url": "https://upload.wikimedia.org/wikipedia/tr/d/d5/Cnnturkradyo.jpg?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": [
+      250,
+      147
+    ]
+  },
+  "340E": {
+    "name": "Baba Radyo",
+    "transmitters": 1,
+    "raw_key": "TR_340E",
+    "spec": [
+      "radiode",
+      "babaradyo"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/babaradyo.png?version=e4eb4b05d8c92b3fa8234b44caae4a37568a672c",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3415": {
+    "name": "Karadeniz FM",
+    "transmitters": 1,
+    "raw_key": "TR_3415",
+    "spec": [
+      "radiode",
+      "karadenizfm"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/630/karadenizfm.jpeg?version=6d5d64ff78ce00354c86f85af1855787b1c18655",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "3443": {
+    "name": "Star Artı",
+    "transmitters": 2,
+    "raw_key": "TR_3443",
+    "spec": [
+      "radiode",
+      "star-arti-988-fm"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/star-arti-988-fm.png?version=a553b37599abb6ff4b0c0a8e867174e2a85b5a5e",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3449": {
+    "name": "Radyo 2000",
+    "transmitters": 1,
+    "raw_key": "TR_3449",
+    "spec": [
+      "radiode",
+      "radyo2000"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/radyo2000.png?version=68cf8065b442b5ed816f4da392f3157df1c50515",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "345A": {
+    "name": "Pal FM",
+    "transmitters": 1,
+    "raw_key": "TR_345A",
+    "spec": [
+      "radiode",
+      "palfm"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/palfm.png?version=b5028c1a3806e35ba948dd6d2380ca8f1949ae9a",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "345C": {
+    "name": "Joy FM",
+    "transmitters": 3,
+    "raw_key": "TR_345C",
+    "spec": [
+      "radiode",
+      "joyfm"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/630/joyfm.png?version=a919599430e15021f97338015e193d0dbac2a6ff",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "3460": {
+    "name": "Virgin Radio Türkiye",
+    "transmitters": 9,
+    "raw_key": "TR_3460",
+    "spec": [
+      "wiki",
+      "tr:Virgin Radio (Türkiye)"
+    ],
+    "url": "https://upload.wikimedia.org/wikipedia/tr/b/ba/Virgin_Radio.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "size": [
+      256,
+      180
+    ]
+  },
+  "3468": {
+    "name": "Radyo Mastika",
+    "transmitters": 14,
+    "raw_key": "TR_3468",
+    "spec": [
+      "radiode",
+      "radyo-mastika-1030-fm"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/radyo-mastika-1030-fm.png?version=443564d21bc9faa41a647cc26b79bb66092f8937",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "346E": {
+    "name": "Habertürk Radyo",
+    "transmitters": 63,
+    "raw_key": "TR_346E",
+    "spec": [
+      "wiki",
+      "tr:Habertürk Radyo"
+    ],
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Habert%C3%BCrk_TV_logo.svg/960px-Habert%C3%BCrk_TV_logo.svg.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "size": [
+      960,
+      478
+    ]
+  },
+  "3470": {
+    "name": "Lig Radyo",
+    "transmitters": 6,
+    "raw_key": "TR_3470",
+    "spec": [
+      "radiode",
+      "ligradyo"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/ligradyo.png?version=f110d8537caa54be6d5b5dabca54dcbe204a27fa",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3474": {
+    "name": "Radyo Fenomen",
+    "transmitters": 16,
+    "raw_key": "TR_3474",
+    "spec": [
+      "radiode",
+      "fenomen"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/fenomen.png?version=9d392f3e4724af4f1e3fcd1935184fc6b8bd7007",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3481": {
+    "name": "Radyo Seymen",
+    "transmitters": 22,
+    "raw_key": "TR_3481",
+    "spec": [
+      "radiode",
+      "radyoseymen"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/radyoseymen.png?version=e9a5b98cbbec5e61b1a2389199c2d02b233595a4",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3484": {
+    "name": "Radyo Eksen",
+    "transmitters": 1,
+    "raw_key": "TR_3484",
+    "spec": [
+      "radiode",
+      "radioeksen"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/radioeksen.png?version=6b8c5b4c5f3d51c910a6c15b9d0e22fbc67c15e1",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "348D": {
+    "name": "Radyo Alaturka",
+    "transmitters": 1,
+    "raw_key": "TR_348D",
+    "spec": [
+      "radiode",
+      "radyoalaturka"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/radyoalaturka.png?version=c7d3e7d883720b0f9665ce5465958632e3dfe1de",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3492": {
+    "name": "Bloomberg HT Radyo",
+    "transmitters": 1,
+    "raw_key": "TR_3492",
+    "spec": [
+      "radiode",
+      "bloomberg-ht-radyo"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/630/bloomberg-ht-radyo.png?version=181a38c5f0957d9bde6eaca71ba1d82f59bd0955",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "3493": {
+    "name": "Küpe FM",
+    "transmitters": 14,
+    "raw_key": "TR_3493",
+    "spec": [
+      "radiode",
+      "kupe-fm"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/630/kupe-fm.jpeg?version=a1884a953d41a37cdba39381af78e2314985e9d2",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "3498": {
+    "name": "Best FM (DAB+ Istanbul)",
+    "transmitters": 0,
+    "raw_key": "TR_321D",
+    "spec": [
+      "same",
+      "321D"
+    ]
+  },
+  "349D": {
+    "name": "Radyo Gol",
+    "transmitters": 1,
+    "raw_key": "TR_349D",
+    "spec": [
+      "radiode",
+      "radyo-gol"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/630/radyo-gol.png?version=0e819a408650810b6f583d1bcc27d5c335fd3234",
+    "size": [
+      630,
+      630
+    ]
+  },
+  "34FA": {
+    "name": "Kafa Radyo",
+    "transmitters": 48,
+    "raw_key": "TR_34FA",
+    "spec": [
+      "radiode",
+      "kafaradyo"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/kafaradyo.png?version=7badbb4744e73df1e8541a36099535021f81634b",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3540": {
+    "name": "Radyo Voyage",
+    "transmitters": 1,
+    "raw_key": "TR_3540",
+    "spec": [
+      "radiode",
+      "radiovoyage"
+    ],
+    "url": "https://station-images-prod.radio-assets.com/300/radiovoyage.png?version=9d52b35013e30cb7b8b7383c1ab145c9b001d8aa",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "3596": {
+    "name": "İstanbul FM",
+    "transmitters": 4,
+    "raw_key": "TR_3596",
+    "spec": [
+      "stock",
+      "347B"
+    ],
+    "url": "firmware TUR/347B.png",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "91FF": {
+    "name": "Diyanet Radyo",
+    "transmitters": 19,
+    "raw_key": "TR_3220",
+    "spec": [
+      "same",
+      "3220"
+    ]
+  },
+  "92FF": {
+    "name": "Diyanet Radyo",
+    "transmitters": 22,
+    "raw_key": "TR_3220",
+    "spec": [
+      "same",
+      "3220"
+    ]
+  }
+}
