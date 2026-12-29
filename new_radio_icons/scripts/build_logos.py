@@ -8,6 +8,7 @@ Converts downloaded raw logos into NAC Wave 4 PNG/TGA pairs for one country:
     python3 build_logos.py                # France (FRA), default
     python3 build_logos.py --country DE   # Germany (DEU)
 """
+import hashlib
 import json
 import shutil
 import struct
@@ -154,6 +155,18 @@ def write_nac_tga(rgba: Image.Image, out_path: Path) -> None:
     out_path.write_bytes(header + bgr_bytes + footer)
 
 
+def write_checksums(out_dir: Path) -> Path:
+    """stationLogos/<ISO3>.sha256 next to the folder, in sha256sum format; install_logos.sh checks it."""
+    lines = [
+        f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
+        for p in sorted(out_dir.iterdir())
+        if p.is_file()
+    ]
+    sums = out_dir.parent / f"{out_dir.name}.sha256"
+    sums.write_text("".join(lines), encoding="ascii")
+    return sums
+
+
 def main() -> None:
     country = country_from_args(__doc__)
     out_dir = country.out_dir
@@ -208,6 +221,7 @@ def main() -> None:
         f"Built {stock_total}/{len(pi_rows)} original PI ({built} new logos, {len(kept_stock)} kept from firmware)"
         f" + {extra_built} new DAB+ SId pairs ({stock_total + extra_built} total) in {out_dir}"
     )
+    print(f"Checksums: {write_checksums(out_dir)}")
     if missing:
         print("Missing:", missing)
 
