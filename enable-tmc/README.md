@@ -1,4 +1,4 @@
-﻿# Enable Pay-TMC — Permanently re-enable Pay-TMC on NAC Wave4
+﻿# Enable Pay-TMC + BetterTrafic — Re-enable Pay-TMC and force traffic information activation on NAC Wave4
 
 > **English** · [Français](#français)
 
@@ -6,22 +6,28 @@
 
 ### Executive summary
 
-**Enable Pay-TMC** makes **Pay-TMC traffic information** available again on a **Continental NAC Wave 4** after every startup. At stock, the system deliberately disables the traffic data file on boot, so traffic information stays unavailable. This module removes that forced disabling and restores the data so the navigation system can use it normally.
+**Enable Pay-TMC + BetterTrafic** combines two complementary changes for **Continental NAC Wave 4** in a single module:
 
-- **Stability:** the change is small and targeted. The module checks compatibility before installation, keeps a backup, and can be fully undone with a rollback.
-- **Performance:** nothing extra runs in the background. The traffic service simply loads its normal data as originally intended.
-- **No side effects:** navigation, radio, phone, cameras, and other functions are untouched. Only the automatic disabling of traffic data is removed.
+- **Enable Pay-TMC** makes **Pay-TMC traffic information** available again after every startup by removing the forced disabling of `mctx.dat` in `NavKitApp`.
+- **BetterTrafic** forces `mLiveServicesAllowed` to `true` in `libNavigationAppLogicLib.so.1.0.0` so the NAC attempts to start the traffic service through `GenKit` and `libConnector.so`.
+
+- **Stability:** the changes are small and targeted. The module checks compatibility before installation, keeps a backup, and can be fully undone with a rollback.
+- **Performance:** nothing extra runs in the background. The traffic service loads its normal data and is started only under the usual conditions.
+- **No side effects:** navigation, radio, phone, cameras, and other functions are untouched.
+- **Fully reversible:** restoring the backup returns both original binaries and the original behaviour.
 
 ### Latest changes
 
+- **2026-12-19 — BetterTrafic integration:** adds local activation of the traffic service, combined preflight, backup, installation and rollback scripts, and updated bilingual documentation.
 - **2026-12-14 — First release:** adds the module with compatibility check, backup, installation, and rollback procedures, plus installation and technical documentation. Traffic information is now restored at every startup.
 
 ### What changes in the car
 
-- **Traffic information is re-enabled** after each start instead of being disabled automatically.
-- **Traffic events appear where available:** actual traffic display depends on active FM Pay-TMC transmitters in your country/region and on the priority of the traffic service you use (for example when TomTom HD Traffic is connected).
+- **Pay-TMC:** `mctx.dat` is kept after each start instead of being renamed to `disabled_mctx.dat`, so `tmcserver` can load its Pay-TMC service table.
+- **BetterTrafic:** the local `mLiveServicesAllowed` lock is bypassed. When user consent/privacy, Internet connectivity and certificate checks pass, the NAC calls `StartService(1)` on `GenKit`, which runs `ConnectorMain()` and enables `libConnector` connectivity.
+- **Traffic events appear where available:** actual traffic display still depends on active FM Pay-TMC transmitters in your country/region, on the traffic service response, and on the priority of the traffic service you use.
 - **No change to menus or other features:** navigation guidance, radio, phone, cameras, and climate controls behave as usual.
-- **Fully reversible:** restoring the backup returns the system to its original behaviour.
+- **Fully reversible:** restoring the backup returns both binaries and the system to its original behaviour.
 
 ### Screenshot
 
@@ -30,14 +36,17 @@
 ### Good to know
 
 - **Target firmware:** verified for **`44.07.33.32_NAC-r0`**. Run the compatibility check before installation.
-- **Reversibility:** all changes can be undone at any time from the backup created during installation.
+- **Reversibility:** all changes can be undone at any time from the backup created during installation in `/Data/mnt-wt/enable_tmc_backup`.
+- **BetterTrafic does not provide a subscription to the traffic service:** it only removes the local NAC gate. Actual access to traffic feeds depends on the service response. Without a valid entitlement, the service may refuse the session or return no usable traffic data.
+- **BetterTrafic does not directly unlock FM RDS-TMC:** RDS-TMC remains a local path (`FM tuner → tmcserver → CRDSTMCServiceLinux → CTrafficProviderRDS → CTrafficSupply`). If `libConnector` starts and advertises its traffic provider while the traffic service provides no usable traffic, that provider can take priority over the local RDS-TMC provider. If your goal is only FM RDS-TMC without a subscription to the traffic service, keep this limitation in mind before applying BetterTrafic.
+- **Unified installation:** the provided scripts apply both patches together.
 
 ### Installation
 
 The module is installed from a computer connected to the same network as the NAC. You only need to copy the module folder to the NAC with a file-transfer client, then run the provided scripts in order.
 
 > [!IMPORTANT]
-> Your NAC Wave 4 must already be rooted with SSH/SFTP access. The first script checks that the firmware is `44.07.33.32_NAC-r0` before changing anything.
+> Your NAC Wave 4 must already be rooted with SSH/SFTP access. The first script checks that the firmware is `44.07.33.32_NAC-r0` and that both binaries match the expected original state before changing anything.
 
 #### 1. Copy the `enable-tmc` folder to the NAC (SCP/SFTP)
 
@@ -75,16 +84,16 @@ Then run the scripts one by one:
    ```sh
    ./01_backup.sh
    ```
-3. **Installation:** applies the change:
+3. **Installation:** applies both Pay-TMC and BetterTrafic changes:
    ```sh
    ./02_apply_enable_tmc.sh
    ```
-   Wait for `Patch Pay-TMC appliqué avec succès` and the expected SHA-256 value.
+   Wait for `Patchs Enable Pay-TMC + BetterTrafic appliqués avec succès` and both expected SHA-256 values.
 4. **Restart the NAC:**
    ```sh
    reboot
    ```
-   The SSH connection closes; this is normal. After the restart, traffic information appears wherever FM Pay-TMC is broadcast and enabled.
+   The SSH connection closes; this is normal. After the restart, Pay-TMC and the BetterTrafic activation attempt are active according to the conditions described above.
 
 > [!NOTE]
 > `/tmp` is cleared when the NAC restarts. If you need to roll back later, copy the module folder to `/tmp` again with WinSCP first; the backup itself stays in `/Data/mnt-wt/enable_tmc_backup`.
@@ -110,22 +119,28 @@ reboot
 
 ### Résumé exécutif
 
-**Enable Pay-TMC** rend de nouveau disponible l'**information trafic Pay-TMC** sur un **Continental NAC Wave 4** après chaque démarrage. En configuration d'origine, le système désactive volontairement le fichier de données trafic au démarrage, ce qui empêche l'information trafic de fonctionner. Ce module supprime cette désactivation forcée et restaure les données pour que le système de navigation les utilise normalement.
+**Enable Pay-TMC + BetterTrafic** regroupe deux modifications complémentaires pour **Continental NAC Wave 4** dans un seul module :
 
-- **Stabilité :** la modification est ciblée et de faible ampleur. Le module vérifie la compatibilité avant l'installation, conserve une sauvegarde et peut être entièrement annulé par un rollback.
-- **Performance :** rien de supplémentaire ne tourne en arrière-plan. Le service trafic charge simplement ses données normales comme prévu à l'origine.
-- **Absence d'effets de bord :** la navigation, la radio, le téléphone, les caméras et les autres fonctions ne sont pas touchés. Seule la désactivation automatique des données trafic est supprimée.
+- **Enable Pay-TMC** rend de nouveau disponible l'**information trafic Pay-TMC** après chaque démarrage en supprimant la désactivation forcée de `mctx.dat` dans `NavKitApp`.
+- **BetterTrafic** force `mLiveServicesAllowed` à `true` dans `libNavigationAppLogicLib.so.1.0.0` afin que le NAC tente de démarrer le service trafic via `GenKit` et `libConnector.so`.
+
+- **Stabilité :** les modifications sont ciblées et de faible ampleur. Le module vérifie la compatibilité avant l'installation, conserve une sauvegarde et peut être entièrement annulé par un rollback.
+- **Performance :** rien de supplémentaire ne tourne en arrière-plan. Le service trafic charge ses données normales et n'est démarré que dans les conditions habituelles.
+- **Absence d'effets de bord :** la navigation, la radio, le téléphone, les caméras et les autres fonctions ne sont pas touchés.
+- **Entièrement réversible :** restaurer la sauvegarde remet les deux binaires et le comportement d'origine.
 
 ### Derniers changements
 
+- **19/12/2026 — Intégration de BetterTrafic :** ajout de l'activation locale du service trafic, scripts de préflight, sauvegarde, installation et rollback combinés, et documentation bilingue mise à jour.
 - **14/12/2026 — Première version :** ajout du module avec vérification de compatibilité, sauvegarde, installation et rollback, ainsi que la documentation d'installation et technique. L'information trafic est désormais restaurée à chaque démarrage.
 
 ### Ce qui change dans la voiture
 
-- **L'information trafic est réactivée** après chaque démarrage au lieu d'être désactivée automatiquement.
-- **Les événements trafic s'affichent là où ils sont disponibles :** l'affichage effectif dépend de la présence d'émetteurs Pay-TMC FM actifs dans votre pays/région et de la priorité du service trafic utilisé (par exemple quand TomTom HD Traffic est connecté).
+- **Pay-TMC :** `mctx.dat` est conservé après chaque démarrage au lieu d'être renommé en `disabled_mctx.dat`, afin que `tmcserver` puisse charger sa table de services Pay-TMC.
+- **BetterTrafic :** le verrou local `mLiveServicesAllowed` est levé. Si le consentement/Vie Privée, la connexion Internet et la vérification du certificat sont valides, le NAC appelle `StartService(1)` sur `GenKit`, qui lance `ConnectorMain()` et active la connectivité de `libConnector`.
+- **Les événements trafic s'affichent là où ils sont disponibles :** l'affichage effectif dépend toujours de la présence d'émetteurs Pay-TMC FM actifs dans votre pays/région, de la réponse du service trafic et de la priorité du service trafic utilisé.
 - **Aucun changement de menu ni d'autre fonction :** le guidage, la radio, le téléphone, les caméras et la climatisation fonctionnent comme d'habitude.
-- **Entièrement réversible :** restaurer la sauvegarde remet le système dans son comportement d'origine.
+- **Entièrement réversible :** restaurer la sauvegarde remet les deux binaires et le système dans son comportement d'origine.
 
 ### Capture d'écran
 
@@ -134,14 +149,17 @@ reboot
 ### Bon à savoir
 
 - **Firmware cible :** vérifié pour **`44.07.33.32_NAC-r0`**. Lancez la vérification de compatibilité avant l'installation.
-- **Réversibilité :** toutes les modifications peuvent être annulées à tout moment depuis la sauvegarde créée à l'installation.
+- **Réversibilité :** toutes les modifications peuvent être annulées à tout moment depuis la sauvegarde créée à l'installation dans `/Data/mnt-wt/enable_tmc_backup`.
+- **BetterTrafic ne fournit pas d'abonnement au service trafic :** il lève uniquement le verrou local du NAC. L'accès effectif aux flux trafic dépend de la réponse du service. Sans droit valide, le service peut refuser la session ou ne renvoyer aucune donnée trafic exploitable.
+- **BetterTrafic ne débloque pas directement le RDS-TMC FM :** le RDS-TMC reste un chemin local (`tuner FM → tmcserver → CRDSTMCServiceLinux → CTrafficProviderRDS → CTrafficSupply`). Si `libConnector` démarre et annonce son provider trafic alors que le service trafic ne fournit aucun trafic exploitable, ce provider peut prendre la priorité sur le provider RDS-TMC local. Si votre objectif est uniquement le RDS-TMC FM sans abonnement au service trafic, tenez compte de cette limite avant d'appliquer BetterTrafic.
+- **Installation unifiée :** les scripts fournis appliquent les deux patchs ensemble.
 
 ### Installation
 
 Le module s'installe depuis un ordinateur connecté au même réseau que le NAC. Il suffit de copier le dossier du module sur le NAC avec un client de transfert de fichiers, puis d'exécuter les scripts fournis dans l'ordre.
 
 > [!IMPORTANT]
-> Votre NAC Wave 4 doit déjà être rooté avec un accès SSH/SFTP. Le premier script vérifie que le firmware est bien `44.07.33.32_NAC-r0` avant toute modification.
+> Votre NAC Wave 4 doit déjà être rooté avec un accès SSH/SFTP. Le premier script vérifie que le firmware est bien `44.07.33.32_NAC-r0` et que les deux binaires correspondent à l'état d'origine attendu avant toute modification.
 
 #### 1. Copier le dossier `enable-tmc` sur le NAC (SCP/SFTP)
 
@@ -179,16 +197,16 @@ Puis exécutez les scripts un par un :
    ```sh
    ./01_backup.sh
    ```
-3. **Installation :** applique la modification :
+3. **Installation :** applique les modifications Pay-TMC et BetterTrafic :
    ```sh
    ./02_apply_enable_tmc.sh
    ```
-   Attendez le message `Patch Pay-TMC appliqué avec succès` et la valeur SHA-256 attendue.
+   Attendez le message `Patchs Enable Pay-TMC + BetterTrafic appliqués avec succès` et les deux valeurs SHA-256 attendues.
 4. **Redémarrer le NAC :**
    ```sh
    reboot
    ```
-   La connexion SSH se ferme, c'est normal. Après le redémarrage, les informations trafic s'affichent là où le Pay-TMC FM est diffusé et activé.
+   La connexion SSH se ferme, c'est normal. Après le redémarrage, le Pay-TMC et la tentative d'activation BetterTrafic sont actifs selon les conditions décrites ci-dessus.
 
 > [!NOTE]
 > `/tmp` est vidé lorsque le NAC redémarre. Si vous devez faire un rollback plus tard, copiez d'abord de nouveau le dossier du module dans `/tmp` avec WinSCP ; la sauvegarde, elle, reste dans `/Data/mnt-wt/enable_tmc_backup`.
